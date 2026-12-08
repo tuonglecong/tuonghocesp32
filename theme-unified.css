@@ -2046,8 +2046,10 @@ html body:not(#__flat):not(#__flat):not(#__flat) .foot-links :is(a,button){
     text-overflow:ellipsis;
   }
   html body:not(#__flat):not(#__flat):not(#__flat) .sidebar{
-    top:60px;
-    height:calc(100vh - 60px);
+    position:static;
+    top:auto;
+    height:auto;
+    max-height:none;
   }
 }
 @media (max-width:600px){
