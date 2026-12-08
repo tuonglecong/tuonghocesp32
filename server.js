@@ -88,7 +88,9 @@ const PUBLIC_FILES = new Set([
   '/manifest.webmanifest',
   '/sw.js',
   '/icon-192.png',
-  '/icon-512.png'
+  '/icon-512.png',
+  '/esp32-3d-viewer.js',
+  '/esp32-devkit.glb'
 ]);
 
 // Bản build của app SylvaHero (ThreeUI): /sylva/ + /landing-pages/.
@@ -112,7 +114,8 @@ const MIME = {
   '.woff': 'font/woff',
   '.csv': 'text/csv; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
-  '.xml': 'application/xml; charset=utf-8'
+  '.xml': 'application/xml; charset=utf-8',
+  '.glb': 'model/gltf-binary'
 };
 
 fs.mkdirSync(DATA_DIR, { recursive: true });

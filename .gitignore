@@ -13,3 +13,5 @@ sylva-hero/node_modules
 node_modules/
 *.log
 cloudflared.exe
+cad/*.glb
+cad/snap*.png
