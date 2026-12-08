@@ -117,8 +117,13 @@ h1, h2, h3, h4, p, li, b, strong {
   text-shadow: none !important;
 }
 
-body *:not(.sim-stage):not(.sim-stage *):not(canvas):not(.lb-sim-frame):not(.rpbar i) {
+body *:not(.sim-stage):not(.sim-stage *):not(canvas):not(.lb-sim-frame):not(.rpbar i):not(.confetti) {
   animation: none !important;
+}
+
+/* Cho phép pháo giấy .confetti bay và biến mất khi bấm "Đã học" (thắng bit-theme.css) */
+html body:not(#__flat) i.confetti {
+  animation: conf .95s cubic-bezier(.2,.7,.3,1) forwards !important;
 }
 
 /* 2. 3 thanh điều hướng trên cùng: kính lỏng trong suốt iOS cố định đầu trang,
