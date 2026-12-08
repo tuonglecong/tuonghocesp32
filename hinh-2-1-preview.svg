@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="Bản xem trước Hình 2.1: mạch pull-up và pull-down đã sửa">
+  <rect x="0" y="0" width="760" height="340" fill="#ffffff"/>
+  <g font-family="Segoe UI, system-ui, sans-serif" font-size="15" fill="#1f1812">
+    <!-- Tiêu đề -->
+    <text x="190" y="40" text-anchor="middle" font-weight="700">Cách 1 · Pull-up (phổ biến)</text>
+    <text x="570" y="40" text-anchor="middle" font-weight="700">Cách 2 · Pull-down</text>
+
+    <!-- ===== PULL-UP (trái) ===== -->
+    <g stroke="#1f1812" stroke-width="2.5" fill="none">
+      <path d="M190 60 V80"/>
+      <rect x="178" y="80" width="24" height="60" fill="#f3ece1"/>
+      <path d="M190 140 V160 H300"/>
+      <circle cx="190" cy="160" r="3" fill="#1f1812"/>
+      <path d="M190 160 V210"/>
+      <!-- nút bấm: 2 tiếp điểm + khe hở + thanh gạt -->
+      <circle cx="178" cy="210" r="3" fill="#1f1812"/>
+      <circle cx="202" cy="210" r="3" fill="#1f1812"/>
+      <path d="M178 210 L198 202"/>
+      <path d="M202 210 V250"/>
+      <!-- GND 3 vạch -->
+      <path d="M190 250 H214"/><path d="M194 257 H210"/><path d="M198 264 H206"/>
+    </g>
+    <text x="174" y="58" text-anchor="end">3V3</text>
+    <text x="212" y="115">10 kΩ</text>
+    <text x="306" y="164">GPIO</text>
+    <text x="215" y="214">nhấn</text>
+    <text x="190" y="312" text-anchor="middle" font-weight="600">Không nhấn = 1 · Nhấn = 0</text>
+
+    <!-- ===== PULL-DOWN (phải) ===== -->
+    <g stroke="#1f1812" stroke-width="2.5" fill="none">
+      <path d="M570 60 V90"/>
+      <!-- nút bấm -->
+      <circle cx="558" cy="90" r="3" fill="#1f1812"/>
+      <circle cx="582" cy="90" r="3" fill="#1f1812"/>
+      <path d="M558 90 L578 82"/>
+      <path d="M582 90 V160"/>
+      <circle cx="582" cy="160" r="3" fill="#1f1812"/>
+      <path d="M582 160 H490"/>
+      <path d="M582 160 V180"/>
+      <rect x="570" y="180" width="24" height="60" fill="#f3ece1"/>
+      <path d="M582 240 V270"/>
+      <path d="M570 270 H594"/><path d="M574 277 H590"/><path d="M578 284 H586"/>
+    </g>
+    <text x="552" y="58" text-anchor="end">3V3</text>
+    <text x="604" y="215">10 kΩ</text>
+    <text x="482" y="164" text-anchor="end">GPIO</text>
+    <text x="595" y="94">nhấn</text>
+    <text x="570" y="312" text-anchor="middle" font-weight="600">Không nhấn = 0 · Nhấn = 1</text>
+  </g>
+</svg>

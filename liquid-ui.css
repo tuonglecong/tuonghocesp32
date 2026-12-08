@@ -1,0 +1,1036 @@
+   liquid-ui.css � LỚP "K�NH LỎNG" D�NG CHUNG
+   ------------------------------------------------------------
+   Mục ti�u:
+   1) Vi�n k�nh mục lục trượt MƯỢT ở cả desktop (dọc) v�  mobile (ngang).
+   2) Thẻ chủ đề / đồ �n / khung m� phỏng d�ng chung chất liệu k�nh,
+      bo tr�n lớn, viền s�ng, b�ng mềm.
+   3) Phản hồi chuột: nhấc nhẹ, l�n nhẹ khi bấm, gợn s�ng tại điểm bấm.
+
+   Kh�ng đổi nội dung, thứ tự mục, href hay logic m� phỏng.
+   Chỉ chỉnh giao diện. Mọi t�n mới c� tiền tố lg- / --lg-.
+   ============================================================ */
+
+:root{
+  --lg-ease:cubic-bezier(.22,.61,.36,1);
+  --lg-ease-out:cubic-bezier(.16,1,.3,1);
+  --lg-ease-spring:cubic-bezier(.22,1,.36,1);
+  --lg-dur:.32s;
+  --lg-dur-fast:.16s;
+  --lg-radius-card:22px;
+  --lg-radius-pill:999px;
+  --lg-card-bg:
+    linear-gradient(135deg,
+      rgba(255,255,255,.62) 0%,
+      rgba(255,250,242,.38) 46%,
+      rgba(255,255,255,.22) 100%);
+  --lg-card-edge:rgba(255,255,255,.72);
+  --lg-card-shadow:
+    0 10px 32px rgba(90,55,20,.12),
+    0 2px 8px rgba(90,55,20,.06),
+    inset 0 1px 0 rgba(255,255,255,.88),
+    inset 0 -1px 0 rgba(120,80,40,.06);
+  --lg-card-shadow-up:
+    0 18px 44px rgba(90,55,20,.18),
+    0 4px 12px rgba(90,55,20,.09),
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -1px 0 rgba(120,80,40,.07);
+}
+
+/* ============================================================
+   1. A � THANH TAB MỤC LỤC #toc
+   Desktop (>900px): cột dọc k�nh, c�ng chất liệu với thẻ B.
+   Mobile (≤900px) : thanh ngang cuộn được, snap + indicator trượt.
+   ============================================================ */
+
+html body .sidebar nav#toc#toc#toc{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  gap:var(--tab-gap);
+  padding:6px;
+  margin:0 !important;
+  border:var(--glass-border);
+  border-radius:var(--radius-card);
+  background-color:var(--glass-bg);
+  background-image:none;
+  box-shadow:var(--glass-shadow);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  overflow:visible !important;
+  isolation:isolate;
+  scrollbar-width:none;
+}
+
+/* Mỗi tab l�  một vi�n thuốc k�nh. Selector lặp ID để thắng
+   readability.css / bit-theme.css vốn đặt nền phẳng cho #toc. */
+html body .sidebar nav#toc#toc#toc > a{
+  position:relative !important;
+  z-index:1;
+  flex:0 0 auto !important;
+  display:flex !important;
+  align-items:center !important;
+  width:100% !important;
+  min-height:42px !important;
+  padding:10px 14px;
+  margin:0 !important;
+  border:1px solid transparent;
+  border-radius:var(--radius-pill);
+  background-color:transparent;
+  background-image:none;
+  box-shadow:none;
+  color:var(--text);
+  -webkit-text-fill-color:currentColor !important;
+  font:600 14.5px/1.25 "Segoe UI",system-ui,sans-serif;
+  letter-spacing:0;
+  text-decoration:none !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  isolation:isolate;
+  transform:none;
+  -webkit-tap-highlight-color:transparent;
+  scroll-snap-align:center;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur) var(--ease) !important;
+}
+
+/* M� chặng 00 / M0�M11 / PL � chip nhỏ, kh�ng hard-code m� u. */
+html body .sidebar nav#toc#toc#toc > a .num{
+  flex:0 0 auto;
+  min-width:0 !important;
+  margin:0 8px 0 0 !important;
+  padding:2px 7px;
+  border:var(--glass-border);
+  border-radius:var(--radius-pill);
+  background:var(--glass-bg-hover);
+  box-shadow:none;
+  color:var(--text-muted);
+  -webkit-text-fill-color:var(--text-muted) !important;
+  font:600 11px/1.2 ui-monospace,Consolas,"SF Mono",Menlo,monospace;
+  letter-spacing:.01em;
+  opacity:1;
+}
+
+/* Hover / focus: k�nh s�ng hơn + nhấc 1px. */
+html body .sidebar nav#toc#toc#toc > a:hover,
+html body .sidebar nav#toc#toc#toc > a:focus-visible{
+  background-color:var(--glass-bg-hover);
+  background-image:none;
+  border-color:transparent;
+  color:var(--text);
+  -webkit-text-fill-color:var(--text) !important;
+  transform:translateY(-1px) !important;
+  box-shadow:none;
+}
+html body .sidebar nav#toc#toc#toc > a:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+
+/* Bấm: l�n 4% trong 90ms. */
+html body .sidebar nav#toc#toc#toc > a:active{
+  transform:scale(.96) !important;
+  transition-duration:var(--dur-press) !important;
+}
+
+/* Tab được chọn � fallback khi JS chưa kịp vẽ indicator. */
+html body .sidebar nav#toc#toc#toc > a.active,
+html body .sidebar nav#toc#toc#toc > a.is-active,
+html body .sidebar nav#toc#toc#toc > a[aria-selected="true"]{
+  background-color:var(--accent-soft);
+  background-image:none;
+  border-color:var(--accent-border);
+  color:var(--accent-ink);
+  -webkit-text-fill-color:var(--accent-ink) !important;
+  box-shadow:
+    0 4px 14px var(--accent-glow),
+    inset 0 1px 0 rgba(255,255,255,.7);
+}
+html body .sidebar nav#toc#toc#toc > a.active .num,
+html body .sidebar nav#toc#toc#toc > a.is-active .num,
+html body .sidebar nav#toc#toc#toc > a[aria-selected="true"] .num{
+  color:var(--accent-ink);
+  -webkit-text-fill-color:var(--accent-ink) !important;
+}
+
+/* Khi indicator đã vẽ: bỏ nền tĩnh của tab để kh�ng bị "hai vi�n". */
+html body .sidebar nav#toc#toc#toc.gn-has-pill > a.active,
+html body .sidebar nav#toc#toc#toc.gn-has-pill > a.is-active,
+html body .sidebar nav#toc#toc#toc.gn-has-pill > a[aria-selected="true"]{
+  background-color:transparent;
+  border-color:transparent;
+  box-shadow:none;
+}
+
+/* Vi�n cam trượt � glass-nav.js cập nhật left/top/width/height. */
+#toc#toc#toc .gn-pill{
+  display:block !important;
+  position:absolute !important;
+  left:0;
+  top:0;
+  width:0;
+  height:0;
+  border-radius:var(--radius-pill);
+  background-color:var(--accent-soft);
+  background-image:none;
+  border:1px solid var(--accent-border);
+  box-shadow:
+    0 4px 14px var(--accent-glow),
+    inset 0 1px 0 rgba(255,255,255,.7);
+  backdrop-filter:blur(10px) saturate(160%);
+  -webkit-backdrop-filter:blur(10px) saturate(160%);
+  opacity:0;
+  pointer-events:none;
+  z-index:0;
+  will-change:left,top,width,height,opacity;
+  transition:
+    left var(--dur-slide) var(--ease),
+    top var(--dur-slide) var(--ease),
+    width var(--dur-slide) var(--ease),
+    height var(--dur-slide) var(--ease),
+    opacity 160ms var(--ease) !important;
+}
+#toc.gn-has-pill .gn-pill{opacity:1}
+#toc.gn-no-anim .gn-pill{transition:none !important}
+
+/* --- Mobile: thanh ngang, cuộn bằng vuốt, snap + fade hai đầu --- */
+@media (max-width:900px){
+  /* Vỏ sidebar chỉ c�n l�  khung định vị; k�nh nằm tr�n ch�nh #toc. */
+  html body .layout > .sidebar:not(#__flat):not(#__flat):not(#__flat){
+    margin:0 12px 10px !important;
+    padding:0;
+    background:transparent;
+    background-image:none;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    overflow:visible !important;
+  }
+
+  html body .sidebar nav#toc#toc#toc{
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    gap:var(--tab-gap);
+    margin:0 !important;
+    padding:6px;
+    border-radius:var(--radius-pill);
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    scroll-snap-type:x proximity !important;
+    scroll-padding-inline:12px;
+    scrollbar-width:none !important;
+    -webkit-overflow-scrolling:touch;
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+  /* Fade hai m�p chỉ khi c�n nội dung để cuộn � đầu/cuối danh s�ch
+     kh�ng bị cắt mất vi�n đang chọn. glass-nav.js bật/tắt class. */
+  html body .sidebar nav#toc#toc#toc.gn-fade-r{
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),transparent 100%);
+  }
+  html body .sidebar nav#toc#toc#toc.gn-fade-l{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 100%);
+  }
+  html body .sidebar nav#toc#toc#toc.gn-fade-l.gn-fade-r{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);
+    mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);
+  }
+  html body .sidebar nav#toc#toc#toc::-webkit-scrollbar{
+    display:none !important;
+    width:0 !important;
+    height:0 !important;
+  }
+
+  html body .sidebar nav#toc#toc#toc > a{
+    width:auto !important;
+    min-height:44px !important;
+    padding:var(--tab-pad);
+    scroll-snap-align:center !important;
+  }
+  /* LOI 2: thanh tab sticky */
+  html body .sidebar nav#toc#toc#toc{
+    position:sticky !important;
+    top:12px !important;
+    z-index:50 !important;
+    background-color:rgba(255,250,242,0.82);
+    backdrop-filter:blur(20px) saturate(170%);
+    -webkit-backdrop-filter:blur(20px) saturate(170%);
+  }
+  html body .sidebar nav#toc#toc#toc::before{
+    content:'' !important;
+    position:fixed !important;
+    top:0 !important;
+    left:0 !important;
+    right:0 !important;
+    height:12px !important;
+    background:linear-gradient(180deg, rgba(251,248,243,1) 0%, rgba(251,248,243,0) 100%);
+    pointer-events:none !important;
+    z-index:51 !important;
+  }
+}
+
+/* Desktop: cột dọc, tab trải hết bề ngang tấm k�nh. */
+@media (min-width:901px){
+  html body .sidebar nav#toc#toc#toc{
+    position:relative !important;
+    overflow:visible !important;
+  }
+  html body .sidebar nav#toc#toc#toc > a{
+    width:100% !important;
+  }
+}
+
+/* ============================================================
+   2. THANH TAB TRONG LAB � vi�n thuốc k�nh, chuyển cảnh mượt
+   ============================================================ */
+
+#labOverlay#labOverlay .lab-top-tabs{
+  gap:4px;
+  padding:4px;
+  border-radius:var(--lg-radius-pill);
+  background:rgba(255,255,255,.22);
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:
+    0 4px 16px rgba(90,55,20,.08),
+    inset 0 1px 0 rgba(255,255,255,.65);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+}
+
+#labOverlay .ltab-btn{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:var(--lg-radius-pill);
+  padding:8px 14px;
+  background:transparent;
+  border:1px solid transparent;
+  color:#5b3a13;
+  -webkit-tap-highlight-color:transparent;
+  transition:
+    background-color .28s var(--lg-ease),
+    color .28s var(--lg-ease),
+    border-color .28s var(--lg-ease),
+    box-shadow .28s var(--lg-ease),
+    transform .28s var(--lg-ease) !important;
+}
+#labOverlay .ltab-btn:hover{
+  background:rgba(255,255,255,.52);
+  border-color:rgba(255,255,255,.7);
+  box-shadow:0 3px 10px rgba(90,55,20,.10);
+  transform:translateY(-1px);
+}
+#labOverlay .ltab-btn:active,
+#labOverlay .ltab-btn.lg-pressed{
+  transform:scale(.965) !important;
+  transition-duration:.09s !important;
+}
+#labOverlay .ltab-btn.active{
+  background:linear-gradient(180deg,rgba(255,199,148,.94),rgba(255,170,96,.82));
+  border-color:rgba(255,170,90,.88);
+  color:#6b2f00;
+  box-shadow:
+    0 4px 14px rgba(139,69,19,.20),
+    inset 0 1px 0 rgba(255,255,255,.75);
+}
+
+/* Trạng th�i đang chọn của segmented control.
+   bit-theme.css c� rule `:is(...,button.on,...)` với !important phủ nền
+   m� u đ� o nhạt l�n mọi n�t .on; rule dưới đây trả lại gradient accent.
+   Ba ID + !important để thắng cả rule m� u chữ chung của bit-theme. */
+html body #labOverlay#labOverlay#labOverlay .sim-seg button.on,
+html body #labOverlay#labOverlay#labOverlay .sim-seg button[aria-pressed="true"]{
+  background-color:transparent;
+  background-image:linear-gradient(180deg,var(--accent-light),var(--accent));
+  color:#fff;
+  -webkit-text-fill-color:#fff !important;
+  border-color:transparent;
+  box-shadow:
+    0 4px 12px var(--accent-glow),
+    inset 0 1px 0 rgba(255,255,255,.35);
+}
+html body #labOverlay#labOverlay#labOverlay .sim-seg button.on:hover,
+html body #labOverlay#labOverlay#labOverlay .sim-seg button[aria-pressed="true"]:hover{
+  background-image:linear-gradient(180deg,var(--accent-light),var(--accent));
+  color:#fff;
+  -webkit-text-fill-color:#fff !important;
+}
+html body #labOverlay#labOverlay#labOverlay .sim-audio-toggle[aria-pressed="true"]{
+  color:#fff;
+  -webkit-text-fill-color:#fff !important;
+}
+/* bit-theme.css �p .sim-note l�n line-height 1.8; trả về nhịp 1.65 của bản thiết kế. */
+html body #labOverlay#labOverlay#labOverlay .sim-note{
+  line-height:1.65;
+}
+
+/* N�t tắt/mở lab + hai lối v� o lớn ở sidebar ch�nh */
+#labOverlay .lab-nav-toggle,
+.side-lab,
+.side-adv{
+  -webkit-tap-highlight-color:transparent;
+  transition:
+    background-color .26s var(--lg-ease),
+    color .26s var(--lg-ease),
+    border-color .26s var(--lg-ease),
+    box-shadow .26s var(--lg-ease),
+    transform .26s var(--lg-ease) !important;
+}
+.side-lab,
+.side-adv{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:14px;
+}
+.side-lab:hover,
+.side-adv:hover{
+  transform:translateX(2px);
+  box-shadow:0 6px 18px rgba(90,55,20,.12);
+}
+.side-lab:active,
+.side-adv:active,
+.side-lab.lg-pressed,
+.side-adv.lg-pressed{
+  transform:scale(.985) !important;
+  transition-duration:.09s !important;
+}
+
+/* Mục lục b� i học trong sidebar lab */
+#labOverlay .ls-item,
+#labOverlay .ls-group-head,
+#labOverlay .ls-qbtn{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:12px;
+  -webkit-tap-highlight-color:transparent;
+  transition:
+    background-color .26s var(--lg-ease),
+    color .26s var(--lg-ease),
+    border-color .26s var(--lg-ease),
+    box-shadow .26s var(--lg-ease),
+    transform .26s var(--lg-ease) !important;
+}
+#labOverlay .ls-item:hover,
+#labOverlay .ls-group-head:hover{
+  transform:translateX(2px);
+}
+#labOverlay .ls-item:active,
+#labOverlay .ls-group-head:active,
+#labOverlay .ls-qbtn:active,
+#labOverlay .ls-item.lg-pressed,
+#labOverlay .ls-group-head.lg-pressed,
+#labOverlay .ls-qbtn.lg-pressed{
+  transform:scale(.985) !important;
+  transition-duration:.09s !important;
+}
+
+/* ============================================================
+   3. B � THẺ CHỦ ĐỀ #lbTopics
+   C�ng ng�n ngữ với thanh tab A: k�nh, cam, pill, 200ms.
+   ============================================================ */
+
+html body #labOverlay#labOverlay #lbTopics{
+  display:block !important;
+  padding:20px 0 34px;
+  min-height:480px; /* giữ chỗ khi danh s�ch được lọc/đổi nội dung */
+}
+
+html body #labOverlay#labOverlay #lbTopics .lb-topic-grid{
+  display:grid !important;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr)) !important;
+  gap:var(--card-gap);
+}
+
+html body #labOverlay#labOverlay #lbTopics .lb-topic{
+  position:relative !important;
+  display:flex !important;
+  flex-direction:column !important;
+  gap:8px;
+  text-align:left !important;
+  cursor:pointer !important;
+  padding:var(--card-pad);
+  border:var(--glass-border);
+  border-radius:var(--radius-card);
+  background-color:var(--glass-bg);
+  background-image:none;
+  box-shadow:var(--glass-shadow);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  color:var(--text);
+  overflow:hidden !important;
+  isolation:isolate;
+  -webkit-tap-highlight-color:transparent;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease) !important;
+  will-change:transform;
+  animation:lgTopicIn var(--dur-enter) var(--ease) both !important;
+  animation-delay:calc(var(--lg-i,0) * var(--stagger)) !important;
+}
+@keyframes lgTopicIn{
+  from{opacity:0;translate:0 12px}
+  to{opacity:1;translate:0 0}
+}
+
+/* Bỏ watermark C# cỡ lớn cũ; nh�n C# giờ l�  pill ở g�c phải. */
+html body #labOverlay#labOverlay #lbTopics .lb-topic::after{
+  content:none !important;
+  display:none !important;
+}
+
+/* Vạch cam mềm thay cho thanh cứng chạm m�p. */
+html body #labOverlay#labOverlay #lbTopics .lb-topic::before{
+  content:"" !important;
+  position:absolute !important;
+  left:0 !important;
+  top:18px !important;
+  bottom:18px !important;
+  width:4px !important;
+  border-radius:var(--radius-pill);
+  background:linear-gradient(180deg,var(--accent),var(--accent-deep));
+  box-shadow:0 0 10px var(--accent-glow);
+  opacity:.9;
+  pointer-events:none;
+  transition:
+    top var(--dur) var(--ease),
+    bottom var(--dur) var(--ease),
+    opacity var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease) !important;
+}
+
+html body #labOverlay#labOverlay #lbTopics .lb-topic:hover{
+  transform:translateY(-4px) !important;
+  background-color:var(--glass-bg-hover);
+  border-color:var(--accent-border);
+  box-shadow:
+    var(--accent-shadow),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+html body #labOverlay#labOverlay #lbTopics .lb-topic:hover::before{
+  top:14px !important;
+  bottom:14px !important;
+  opacity:1;
+  box-shadow:0 0 16px var(--accent-glow);
+}
+
+html body #labOverlay#labOverlay #lbTopics .lb-topic.is-active,
+html body #labOverlay#labOverlay #lbTopics .lb-topic.selected{
+  background-color:var(--accent-soft);
+  background-image:none;
+  border-color:var(--accent-border);
+  box-shadow:
+    0 10px 30px var(--accent-glow),
+    inset 0 1px 0 rgba(255,255,255,.7);
+}
+html body #labOverlay#labOverlay #lbTopics .lb-topic.is-active::before,
+html body #labOverlay#labOverlay #lbTopics .lb-topic.selected::before{
+  top:14px !important;
+  bottom:14px !important;
+  opacity:1;
+  box-shadow:0 0 16px var(--accent-glow);
+}
+
+html body #labOverlay#labOverlay #lbTopics .lb-topic:active,
+html body #labOverlay#labOverlay #lbTopics .lb-topic.lg-pressed{
+  transform:translateY(-1px) scale(.985) !important;
+  transition-duration:var(--dur-press) !important;
+}
+html body #labOverlay#labOverlay #lbTopics .lb-topic:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+
+/* Nh�n C# � c�ng ng�n ngữ với chip M0/M1 của thanh tab. */
+html body #labOverlay#labOverlay #lbTopics .lb-topic .t-ord{
+  position:absolute !important;
+  right:18px !important;
+  top:16px !important;
+  padding:4px 10px;
+  border:1px solid var(--accent-border);
+  border-radius:var(--radius-pill);
+  background-color:var(--accent-soft);
+  color:var(--accent-ink);
+  -webkit-text-fill-color:var(--accent-ink) !important;
+  font:600 12px/1.2 ui-monospace,Consolas,"SF Mono",Menlo,monospace;
+  letter-spacing:.02em;
+  box-shadow:none;
+}
+
+html body #labOverlay#labOverlay #lbTopics .lb-topic .t-ico{
+  font-size:26px;
+  line-height:1;
+  filter:drop-shadow(0 2px 5px var(--accent-soft));
+}
+html body #labOverlay#labOverlay #lbTopics .lb-topic .t-title{
+  margin:0 0 8px !important;
+  padding-right:0;
+  color:var(--text);
+  font:700 19px/1.3 "Segoe UI",system-ui,sans-serif;
+  letter-spacing:0;
+}
+html body #labOverlay#labOverlay #lbTopics .lb-topic .t-sub{
+  flex:0 0 auto !important;
+  margin:0 !important;
+  color:var(--text-muted);
+  font:400 15px/1.6 "Segoe UI",system-ui,sans-serif;
+}
+
+html body #labOverlay#labOverlay #lbTopics .lb-topic .t-ladder{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  gap:6px;
+  margin:2px 0 0 !important;
+}
+html body #labOverlay#labOverlay #lbTopics .lb-topic .t-ladder i{
+  width:22px !important;
+  height:5px !important;
+  border:0;
+  border-radius:var(--radius-pill);
+  background:var(--accent-track);
+  box-shadow:none;
+  transition:
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease) !important;
+}
+html body #labOverlay#labOverlay #lbTopics .lb-topic .t-ladder i.lv{
+  background:linear-gradient(90deg,var(--accent),var(--accent-deep));
+  box-shadow:0 0 8px var(--accent-glow);
+}
+
+/* 4 gạch s�ng lần lượt khi hover (stagger 50ms). */
+@media (hover:hover) and (pointer:fine){
+  html body #labOverlay#labOverlay #lbTopics .lb-topic:hover .t-ladder i{
+    background:var(--accent-border);
+    box-shadow:0 0 8px var(--accent-glow);
+  }
+  html body #labOverlay#labOverlay #lbTopics .lb-topic:hover .t-ladder i.lv{
+    background:linear-gradient(90deg,var(--accent),var(--accent-deep));
+  }
+  html body #labOverlay#labOverlay #lbTopics .lb-topic:hover .t-ladder i:nth-child(1){transition-delay:0ms}
+  html body #labOverlay#labOverlay #lbTopics .lb-topic:hover .t-ladder i:nth-child(2){transition-delay:50ms}
+  html body #labOverlay#labOverlay #lbTopics .lb-topic:hover .t-ladder i:nth-child(3){transition-delay:100ms}
+  html body #labOverlay#labOverlay #lbTopics .lb-topic:hover .t-ladder i:nth-child(4){transition-delay:150ms}
+}
+
+html body #labOverlay#labOverlay #lbTopics .lb-topic .t-foot{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:8px;
+  margin-top:auto !important;
+  padding-top:12px;
+  border-top:1px dashed var(--accent-border);
+}
+html body #labOverlay#labOverlay #lbTopics .lb-topic .t-count{
+  color:var(--text-muted);
+  font:600 12px/1.4 "Segoe UI",system-ui,sans-serif;
+  letter-spacing:.01em;
+}
+html body #labOverlay#labOverlay #lbTopics .lb-topic .t-go{
+  color:var(--accent-ink);
+  -webkit-text-fill-color:var(--accent-ink) !important;
+  font:700 14px/1.4 "Segoe UI",system-ui,sans-serif;
+  white-space:nowrap;
+  text-decoration:none;
+}
+html body #labOverlay#labOverlay #lbTopics .lb-topic .t-arrow{
+  display:inline-block;
+  transition:transform var(--dur) var(--ease);
+}
+html body #labOverlay#labOverlay #lbTopics .lb-topic:hover .t-go{
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+html body #labOverlay#labOverlay #lbTopics .lb-topic:hover .t-arrow{
+  transform:translateX(6px);
+}
+
+/* Nh�n "BẮT ĐẦU Ở ĐÂY" nằm cạnh icon, kh�ng chen v� o h� ng CTA. */
+html body #labOverlay#labOverlay #lbTopics .lb-topic .t-start{
+  position:absolute !important;
+  top:20px !important;
+  left:62px !important;
+  right:auto !important;
+  bottom:auto !important;
+  margin:0 !important;
+  padding:4px 10px;
+  border:1px solid var(--accent-border);
+  border-radius:var(--radius-pill);
+  background:var(--accent-soft);
+  color:var(--accent-ink);
+  -webkit-text-fill-color:var(--accent-ink) !important;
+  font:700 11px/1.2 "Segoe UI",system-ui,sans-serif;
+  letter-spacing:.06em;
+  box-shadow:none;
+  pointer-events:none;
+}
+@media (max-width:600px){
+  html body #labOverlay#labOverlay #lbTopics .lb-topic .t-start{
+    left:58px !important;
+  }
+}
+
+/* Thẻ C9 (Xưởng chế tạo): một cột, chỉ bố cục ngang khi đủ rộng. */
+html body #labOverlay#labOverlay #lbTopics .lb-homesec-adv .lb-topic-grid{
+  grid-template-columns:1fr !important;
+}
+@media (min-width:1100px){
+  html body #labOverlay#labOverlay #lbTopics .lb-homesec-adv .lb-topic{
+    flex-direction:row !important;
+    align-items:center !important;
+    flex-wrap:wrap !important;
+    gap:14px;
+    padding:20px 22px;
+  }
+  html body #labOverlay#labOverlay #lbTopics .lb-homesec-adv .lb-topic .t-title{
+    font-size:21px;
+    margin-bottom:0 !important;
+  }
+  html body #labOverlay#labOverlay #lbTopics .lb-homesec-adv .lb-topic .t-sub{
+    flex:1 1 320px !important;
+  }
+  html body #labOverlay#labOverlay #lbTopics .lb-homesec-adv .lb-topic .t-ladder{
+    display:none !important;
+  }
+  html body #labOverlay#labOverlay #lbTopics .lb-homesec-adv .lb-topic .t-foot{
+    flex:0 0 auto !important;
+    margin:0 !important;
+    padding:0;
+    border:0;
+  }
+}
+
+/* Mobile: một cột, padding gọn hơn. */
+@media (max-width:600px){
+  html body #labOverlay#labOverlay #lbTopics .lb-topic-grid{
+    grid-template-columns:1fr !important;
+  }
+  html body #labOverlay#labOverlay #lbTopics .lb-topic{
+    padding:18px 18px 16px 22px;
+  }
+}
+
+/* ============================================================
+   0. GLASS TABS D�NG CHUNG � thanh tab ngang (#toc mobile & .adv-nav)
+   C�ng một th� nh phần. Gi� trị copy từ #toc horizontal, kh�ng viết mới.
+   ============================================================ */
+.glass-tabs{
+  position:relative !important;
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:6px;
+  margin:0 !important;
+  padding:6px;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:999px;
+  background-color:rgba(255,250,242,.6);
+  background-image:none;
+  box-shadow:0 6px 24px rgba(90,55,20,.10),inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  scroll-snap-type:x proximity !important;
+  scroll-padding-inline:12px;
+  scrollbar-width:none !important;
+  -webkit-overflow-scrolling:touch;
+  isolation:isolate;
+}
+.glass-tabs::-webkit-scrollbar{display:none !important;width:0 !important;height:0 !important}
+.glass-tab{
+  position:relative !important;
+  z-index:1;
+  flex:0 0 auto !important;
+  display:flex !important;
+  align-items:center !important;
+  min-height:44px !important;
+  padding:10px 18px;
+  margin:0 !important;
+  border:1px solid transparent;
+  border-radius:999px;
+  background-color:transparent;
+  background-image:none;
+  box-shadow:none;
+  color:#2d1b0c;
+  -webkit-text-fill-color:currentColor !important;
+  font:600 14.5px/1.25 "Segoe UI",system-ui,sans-serif;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  -webkit-tap-highlight-color:transparent;
+  scroll-snap-align:center;
+  transition:background-color .2s cubic-bezier(.22,.61,.36,1),color .2s cubic-bezier(.22,.61,.36,1),border-color .2s cubic-bezier(.22,.61,.36,1),box-shadow .2s cubic-bezier(.22,.61,.36,1),transform .2s cubic-bezier(.22,.61,.36,1) !important;
+}
+.glass-tab:hover,.glass-tab:focus-visible{
+  background-color:rgba(255,250,242,.85);
+  border-color:transparent;
+  color:#2d1b0c;
+  -webkit-text-fill-color:#2d1b0c !important;
+  transform:translateY(-1px) !important;
+}
+.glass-tab:focus-visible{outline:2px solid #e07b2f;outline-offset:3px}
+.glass-tab:active{transform:scale(.96) !important;transition-duration:90ms !important}
+.glass-tab.is-active,.glass-tab[aria-selected="true"]{
+  background-color:rgba(224,123,47,.16);
+  background-image:none;
+  border-color:rgba(224,123,47,.45);
+  color:#9c430c;
+  -webkit-text-fill-color:#9c430c !important;
+  box-shadow:0 4px 14px rgba(224,123,47,.35),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.glass-tab.is-active .glass-tab__code,.glass-tab[aria-selected="true"] .glass-tab__code{
+  color:#9c430c;-webkit-text-fill-color:#9c430c !important;
+  background:rgba(255,250,242,.85);
+}
+.glass-tab__code{
+  flex:0 0 auto;
+  margin:0 8px 0 0 !important;
+  padding:2px 7px;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:999px;
+  background:rgba(255,250,242,.85);
+  color:#7a5c43;
+  -webkit-text-fill-color:#7a5c43 !important;
+  font:600 11px/1.2 ui-monospace,Consolas,"SF Mono",Menlo,monospace;
+  letter-spacing:.01em;
+  opacity:1;
+}
+/* mask fade hai đầu */
+.glass-tabs.gn-fade-r{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 24px),transparent 100%)}
+.glass-tabs.gn-fade-l{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 100%)}
+.glass-tabs.gn-fade-l.gn-fade-r{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%)}
+/* fallback */
+@supports not (backdrop-filter:blur(1px)){.glass-tabs{background-color:rgba(255,250,242,.94);backdrop-filter:none;-webkit-backdrop-filter:none} .glass-tab{background-color:rgba(255,250,242,.94);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){.glass-tabs .gn-pill{transition:none!important} .glass-tab{transition:none!important;transform:none!important} .glass-tab:hover{transform:none!important} .glass-tab:active{transform:none!important}}
+/* ============================================================
+   3b. THẺ BÀI HỌC / ĐỒ ÁN .adv-proj — giao diện nằm trong
+   index.html (khối "THẺ BÀI HỌC / ĐỒ ÁN"), không lặp CSS tại đây.
+   ============================================================ */
+
+/* ============================================================
+   4. KHUNG M� PHỎNG � cửa sổ k�nh bo tr�n bao quanh sơ đồ
+   ============================================================ */
+
+html body #labOverlay#labOverlay .sim-stage{
+  padding:7px;
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.74);
+  background:
+    linear-gradient(145deg,
+      rgba(255,250,242,.70) 0%,
+      rgba(255,255,255,.38) 46%,
+      rgba(255,246,235,.52) 100%);
+  box-shadow:
+    0 14px 36px rgba(90,55,20,.15),
+    0 3px 10px rgba(90,55,20,.07),
+    inset 0 1px 0 rgba(255,255,255,.90),
+    inset 0 -1px 0 rgba(120,80,40,.08);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  overflow:hidden !important;
+  transition:
+    box-shadow .32s var(--lg-ease),
+    border-color .32s var(--lg-ease) !important;
+}
+html body #labOverlay#labOverlay .sim-stage canvas{
+  border-radius:18px;
+  box-shadow:
+    0 0 0 1px rgba(15,30,50,.10),
+    0 2px 10px rgba(20,30,50,.10);
+}
+html body #labOverlay#labOverlay .sim-stage:focus-within{
+  border-color:rgba(255,190,138,.95);
+  box-shadow:
+    0 18px 44px rgba(90,55,20,.20),
+    0 0 0 3px rgba(139,69,19,.14),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+/* ============================================================
+   5. GỢN S�NG KHI BẤM CHUỘT (do liquid-ui.js sinh ra)
+   ============================================================ */
+
+.lg-ripple{
+  position:absolute;
+  left:var(--lg-x,50%);
+  top:var(--lg-y,50%);
+  width:var(--lg-size,180px);
+  height:var(--lg-size,180px);
+  margin-left:calc(var(--lg-size,180px) / -2);
+  margin-top:calc(var(--lg-size,180px) / -2);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:8;
+  background:radial-gradient(circle,
+    rgba(255,255,255,.78) 0%,
+    rgba(255,255,255,.34) 34%,
+    rgba(255,255,255,0) 70%);
+  transform:scale(.12);
+  opacity:.85;
+  animation:lgRipple .62s var(--lg-ease-out) forwards;
+  mix-blend-mode:soft-light;
+}
+@keyframes lgRipple{
+  0%{transform:scale(.12);opacity:.85}
+  65%{opacity:.42}
+  100%{transform:scale(1);opacity:0}
+}
+
+/* bit-theme.css tắt animation to� n trang bằng !important.
+   Hai rule dưới đây giữ lại nhịp thở của n�t �m thanh v�  nh�y số liệu. */
+html body #labOverlay#labOverlay .sim-audio-toggle[aria-pressed="true"] .sim-audio-ico{
+  animation:simAudioPulse 1.2s ease-in-out infinite !important;
+}
+html body #labOverlay#labOverlay .sim-ro span.is-flash{
+  animation:simRoFlash 260ms var(--ease) !important;
+}
+
+/* Viền s�ng mảnh khi r� chuột � chỉ tr�n thiết bị c� hover thật */
+@media (hover:hover) and (pointer:fine){
+  html body #labOverlay#labOverlay #lbTopics .lb-topic{
+    background-repeat:no-repeat;
+  }
+}
+
+/* ============================================================
+   6. GIẢM CHUYỂN ĐỘNG � giữ đúng vị tr�, bỏ animation
+   ============================================================ */
+
+@media (prefers-reduced-motion:reduce){
+  /* Indicator đứng y�n, mọi thứ chỉ đổi m� u. */
+  #toc#toc#toc .gn-pill{
+    transition:none !important;
+  }
+  html body .sidebar nav#toc#toc#toc > a,
+  #labOverlay .ltab-btn,
+  .side-lab,
+  .side-adv,
+  #labOverlay .ls-item,
+  #labOverlay .ls-group-head,
+  #labOverlay .ls-qbtn,
+  html body #labOverlay#labOverlay #lbTopics .lb-topic,
+  html body #labOverlay#labOverlay .sim-stage{
+    transition:none !important;
+  }
+  html body #labOverlay#labOverlay #lbTopics .lb-topic{
+    animation:none !important;
+    opacity:1;
+    translate:none !important;
+  }
+  html body #labOverlay#labOverlay #lbTopics .lb-topic .t-arrow,
+  html body #labOverlay#labOverlay #lbTopics .lb-topic .t-ladder i{
+    transition:none !important;
+  }
+  html body .sidebar nav#toc#toc#toc > a:hover,
+  html body .sidebar nav#toc#toc#toc > a:active,
+  #labOverlay .ltab-btn:hover,
+  #labOverlay .ltab-btn:active,
+  .side-lab:hover,
+  .side-adv:hover,
+  .side-lab:active,
+  .side-adv:active,
+  #labOverlay .ls-item:hover,
+  #labOverlay .ls-group-head:hover,
+  html body #labOverlay#labOverlay #lbTopics .lb-topic:hover,
+  html body #labOverlay#labOverlay #lbTopics .lb-topic:active{
+    transform:none !important;
+  }
+  html body #labOverlay#labOverlay #lbTopics .lb-topic:hover .t-arrow{
+    transform:none !important;
+  }
+  .lg-ripple{display:none !important}
+}
+
+/* ============================================================
+   7. FALLBACK � tr�nh duyệt kh�ng c� backdrop-filter
+   ============================================================ */
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  #toc#toc#toc .gn-pill{
+    background-color:var(--accent-soft);
+    background-image:none;
+    border-color:var(--accent-border);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  html body .sidebar nav#toc#toc#toc,
+  #labOverlay .lab-top-tabs,
+  html body #labOverlay#labOverlay #lbTopics .lb-topic,
+  html body #labOverlay#labOverlay .sim-stage{
+    background-color:rgba(255,250,242,.94);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+}
+
+/* ============================================================
+   8. CHẾ ĐỘ TỐI (chỉ khi trang bật data-theme="dark")
+   ============================================================ */
+
+html[data-theme="dark"] .lg-ripple{
+  background:radial-gradient(circle,
+    rgba(255,215,170,.55) 0%,
+    rgba(255,215,170,.20) 34%,
+    rgba(255,215,170,0) 70%);
+}
+html[data-theme="dark"] #toc#toc#toc{
+  --glass-bg:rgba(40,28,20,.5);
+  --glass-bg-hover:rgba(40,28,20,.72);
+  --glass-border:1px solid rgba(255,255,255,.14);
+  --glass-shadow:0 8px 32px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14);
+  --accent:#f0b26b;
+  --accent-deep:#ffd7a8;
+  --accent-ink:#ffd7a8;
+  --accent-soft:rgba(240,178,107,.16);
+  --accent-border:rgba(240,178,107,.55);
+  --accent-glow:rgba(240,178,107,.35);
+  --accent-track:rgba(240,178,107,.25);
+  --accent-shadow:0 14px 36px rgba(0,0,0,.42);
+  --text:#f3e6d6;
+  --text-muted:#cdb9a5;
+}
+html[data-theme="dark"] #toc#toc#toc .gn-pill{
+  background-color:var(--accent-soft);
+  border-color:var(--accent-border);
+}
+html[data-theme="dark"] body #labOverlay#labOverlay #lbTopics .lb-topic{
+  --glass-bg:rgba(40,28,20,.44);
+  --glass-bg-hover:rgba(40,28,20,.62);
+  --glass-border:1px solid rgba(255,255,255,.14);
+  --glass-shadow:0 8px 32px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14);
+  --accent:#f0b26b;
+  --accent-deep:#ffd7a8;
+  --accent-ink:#ffd7a8;
+  --accent-soft:rgba(240,178,107,.16);
+  --accent-border:rgba(240,178,107,.55);
+  --accent-glow:rgba(240,178,107,.35);
+  --accent-track:rgba(240,178,107,.25);
+  --accent-shadow:0 14px 36px rgba(0,0,0,.42);
+  --text:#f3e6d6;
+  --text-muted:#cdb9a5;
+}
+html[data-theme="dark"] #labOverlay .lab-top-tabs{
+  background:rgba(40,28,20,.42);
+  border-color:rgba(255,255,255,.12);
+}
+html[data-theme="dark"] #labOverlay .ltab-btn{
+  color:#f3e6d6;
+}
+html[data-theme="dark"] body #labOverlay#labOverlay #lbTopics .lb-topic{
+  background-color:rgba(40,28,20,.44);
+  border-color:rgba(255,255,255,.14);
+}

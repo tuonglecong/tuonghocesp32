@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trạm môi trường ngoài trời – ESP32</title>
+<style>
+:root{--bg:#f4efe6;--card:#fffaf1;--ink:#1d2433;--mut:#6b6f7a;--line:#e6d9c3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#181e2a;--ink:#e8ebf2;--mut:#98a0b3;--line:#2a3243}}
+:root[data-theme="dark"]{--bg:#10141c;--card:#181e2a;--ink:#e8ebf2;--mut:#98a0b3;--line:#2a3243}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;max-width:1000px;margin:0 auto}
+h1{font-size:1.1rem;margin:2px 4px 10px}h1 span{color:#e8782a}
+svg{width:100%;height:auto;display:block;border-radius:12px;user-select:none}
+p{font-size:.85rem;color:var(--mut);margin:8px 4px 2px}
+.w{fill:var(--wd)}.l{fill:var(--wl)}
+.air{stroke-dasharray:6 6;animation:d 1s linear infinite}@keyframes d{to{stroke-dashoffset:-12}}
+.bt{cursor:pointer}.bt:hover rect{filter:brightness(1.15)}
+#mon{pointer-events:none;white-space:pre}
+</style></head><body>
+<div class="card"><h1><span>◆</span> Trạm môi trường ngoài trời trên sân thượng</h1>
+<svg id="sc" viewBox="0 0 900 540" font-family="system-ui,sans-serif">
+<defs>
+<linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fa9ee"/><stop offset="1" stop-color="#d3eeff"/></linearGradient>
+<linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050818"/><stop offset="1" stop-color="#25336a"/></linearGradient>
+<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="#ff7a3c" stop-opacity="0"/><stop offset="1" stop-color="#ff8a3c"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f4"/><stop offset=".5" stop-color="#a9b1ba"/><stop offset="1" stop-color="#6f7882"/></linearGradient>
+<linearGradient id="steelV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d8792"/><stop offset=".4" stop-color="#eef1f4"/><stop offset="1" stop-color="#6a737d"/></linearGradient>
+<linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#e6f2fb" stop-opacity=".65"/></linearGradient>
+<radialGradient id="sunG"><stop offset="0" stop-color="#fff4b0"/><stop offset=".35" stop-color="#ffd23f" stop-opacity=".9"/><stop offset="1" stop-color="#ffb02e" stop-opacity="0"/></radialGradient>
+<radialGradient id="moonG"><stop offset=".4" stop-color="#cfe0ff" stop-opacity=".7"/><stop offset="1" stop-color="#9fb8ff" stop-opacity="0"/></radialGradient>
+<clipPath id="cq"><circle cx="520" cy="294" r="13"/></clipPath>
+<filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".4"/></filter>
+<filter id="bl"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="900" height="458" fill="url(#skyD)"/>
+<rect id="skyN" width="900" height="458" fill="url(#skyN)" opacity="0"/>
+<rect id="dusk" width="900" height="458" fill="url(#dusk)" opacity="0"/>
+<g id="stars" fill="#fff"></g>
+<g id="sun"><circle r="80" fill="url(#sunG)"/><circle r="30" fill="#ffe27a"/></g>
+<g id="moon"><circle r="60" fill="url(#moonG)"/><circle r="26" fill="#eef0e2"/><g fill="#c9ccbb"><circle cx="-8" cy="-6" r="5"/><circle cx="9" cy="8" r="4"/><circle cx="6" cy="-12" r="3"/></g></g>
+<g id="clouds" fill="#fff"></g>
+<g id="back"></g><rect y="250" width="900" height="208" fill="url(#haze)"/>
+<g id="front"></g>
+<g id="factory"><rect x="215" y="360" width="92" height="98" fill="#6a5b55"/><rect x="268" y="236" width="16" height="124" fill="#8a7468"/><rect x="266" y="232" width="20" height="8" fill="#3e3431"/><rect x="226" y="380" width="14" height="14" class="w"/><rect x="250" y="380" width="14" height="14" class="l"/><rect x="226" y="410" width="14" height="14" class="l"/><rect x="250" y="410" width="14" height="14" class="w"/><rect x="226" y="440" width="70" height="18" fill="#3e3431"/></g>
+<rect id="nc" width="900" height="458" fill="#070b24" opacity="0"/>
+<g id="beamg" opacity="0"><polygon id="beam" fill="#fff4c0" opacity=".3"/><circle id="lamp" r="9" fill="#fff6c8"/></g>
+<rect id="gr" width="900" height="458" fill="#5c6773" opacity="0"/>
+<rect y="456" width="900" height="90" fill="#4d555e"/><rect y="448" width="900" height="10" fill="#7d8792"/>
+<g stroke="#434a52" stroke-width="2"><path d="M0 485H900M0 515H900M150 458V540M320 458V540M600 458V540M760 458V540"/></g>
+<g><rect x="40" y="436" width="46" height="22" fill="#6e7882"/><rect x="48" y="424" width="30" height="12" fill="#8a949e"/><rect x="640" y="430" width="14" height="20" fill="#9aa4ae"/><ellipse cx="647" cy="430" rx="12" ry="4" fill="#bcc4cc"/></g>
+<rect id="nr" y="448" width="900" height="92" fill="#070b24" opacity="0"/>
+<g id="stn">
+<!-- đế + thanh chống -->
+<rect x="400" y="440" width="100" height="16" rx="3" fill="url(#steel)" stroke="#39414a"/><g fill="#2a2f35"><circle cx="412" cy="448" r="3"/><circle cx="488" cy="448" r="3"/></g>
+<path d="M450 400L418 440M450 400L482 440" stroke="#7d8792" stroke-width="5"/>
+<!-- cột -->
+<rect x="444" y="165" width="12" height="277" fill="url(#steelV)" stroke="#59616b"/>
+<!-- xà ngang + thanh giằng -->
+<path d="M450 282L392 258M450 282L508 258" stroke="#7d8792" stroke-width="4"/>
+<rect x="360" y="250" width="180" height="8" rx="2" fill="url(#steel)" stroke="#59616b"/>
+<!-- cáp -->
+<g stroke="#20252b" stroke-width="2" fill="none"><path d="M380 318V332H430V340"/><path d="M520 314V332H470V340"/></g>
+<!-- DHT22 (trái) -->
+<rect x="377" y="258" width="6" height="8" fill="#7d8792"/>
+<rect x="368" y="264" width="24" height="48" rx="4" fill="#2d7be0" stroke="#164a96"/><g fill="#0d3f86"><rect x="372" y="272" width="16" height="2"/><rect x="372" y="278" width="16" height="2"/><rect x="372" y="284" width="16" height="2"/></g>
+<g fill="#f5f7f9" stroke="#9aa3ad"><ellipse cx="380" cy="266" rx="34" ry="6"/><ellipse cx="380" cy="278" rx="32" ry="5.5"/><ellipse cx="380" cy="290" rx="32" ry="5.5"/><ellipse cx="380" cy="302" rx="32" ry="5.5"/><ellipse cx="380" cy="314" rx="32" ry="5.5"/></g>
+<g stroke="#2c9ad8" stroke-width="2.5" fill="none" class="air"><path d="M310 278H340"/><path d="M310 290H340"/><path d="M310 302H340"/></g>
+<!-- MQ-135 (phải) -->
+<rect x="517" y="258" width="6" height="6" fill="#7d8792"/>
+<g filter="url(#sh)"><rect x="488" y="262" width="64" height="52" rx="6" fill="#2c343e" stroke="#111"/></g>
+<g stroke="#11161c" stroke-width="2"><path d="M496 268H544"/></g><text x="520" y="279" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffe" font-family="monospace">MQ-135</text>
+<circle cx="520" cy="296" r="13" fill="#b9bfc7" stroke="#d6b24a" stroke-width="3"/><g clip-path="url(#cq)" stroke="#6a727c" stroke-width="1"><path d="M505 284L535 308M505 290L535 314M505 296L525 314M505 280L525 304M512 282L535 300"/><path d="M505 308L535 284M505 314L535 290M505 302L525 282"/></g>
+<!-- hộp ESP32 -->
+<g filter="url(#sh)"><rect x="405" y="340" width="90" height="84" rx="9" fill="#e4e8ec" stroke="#8b949e" stroke-width="2"/></g>
+<rect x="413" y="348" width="74" height="48" rx="4" fill="#0f2a1c" stroke="#556"/><rect x="417" y="352" width="66" height="40" rx="2" fill="#17613c"/>
+<rect x="423" y="357" width="30" height="20" rx="2" fill="#cfd4da"/><text x="438" y="370" text-anchor="middle" font-size="7" font-weight="700" fill="#222" font-family="monospace">ESP32</text>
+<g fill="#d6b24a"><rect x="460" y="356" width="2" height="4"/><rect x="465" y="356" width="2" height="4"/><rect x="470" y="356" width="2" height="4"/></g><circle id="led" cx="474" cy="384" r="3.5" fill="#4f4"/><circle cx="464" cy="384" r="3" fill="#f93"/>
+<rect x="424" y="424" width="12" height="10" rx="2" fill="#222"/><rect x="464" y="424" width="12" height="10" rx="2" fill="#222"/>
+<g fill="#8b949e"><circle cx="411" cy="346" r="2"/><circle cx="489" cy="346" r="2"/><circle cx="411" cy="418" r="2"/><circle cx="489" cy="418" r="2"/></g>
+<!-- pin mặt trời (giữa, cân đối) -->
+<rect x="446" y="212" width="8" height="12" fill="#7d8792"/>
+<polygon points="398,186 502,186 522,214 378,214" fill="#1d437f" stroke="#a9bddc" stroke-width="2"/><g stroke="#5f84bf" stroke-width="1"><path d="M424,186L414,214M450,186V214M476,186L486,214M388,200H512"/></g><path d="M404,190H440" stroke="#fff" opacity=".35" stroke-width="3"/>
+<!-- LDR (đỉnh cột) -->
+<rect x="447" y="150" width="6" height="16" fill="#7d8792"/>
+<circle id="lg" cx="450" cy="138" r="40" fill="#fff3a0" opacity="0"/>
+<path d="M424 152A26 26 0 0 1 476 152Z" fill="#bfe1ff" fill-opacity=".45" stroke="#7aaed0" stroke-width="2"/>
+<circle cx="450" cy="140" r="11" fill="#c8782f" stroke="#6a3a12"/><path d="M442 136h16M442 140h16M442 144h16" stroke="#6a3a12" stroke-width="1.5"/><path d="M446 150v-4M454 150v-4" stroke="#999" stroke-width="2"/>
+<!-- nhãn nhỏ -->
+<g font-size="9" font-weight="700" fill="#1d2433" stroke="#fffaf0" stroke-width="3" paint-order="stroke" text-anchor="middle"><text x="450" y="112">LDR</text><text x="450" y="178">SOLAR</text><text x="380" y="332">DHT22</text><text x="520" y="332">MQ-135</text></g>
+</g>
+<g id="fog"><rect id="fogr" width="900" height="540" fill="#e9eef2" opacity="0"/></g>
+<g id="smoke" fill="#888"></g>
+<g id="rain" stroke="#bcd6f2" stroke-width="1.4" opacity="0"></g>
+<g transform="translate(14,380)" id="mon" font-family="ui-monospace,Menlo,Consolas,monospace"><rect width="330" height="154" rx="10" fill="#04100a" fill-opacity=".78" stroke="#2f7a52" stroke-opacity=".9"/>
+<circle cx="14" cy="13" r="4" fill="#ff5f57"/><circle cx="27" cy="13" r="4" fill="#febc2e"/><circle cx="40" cy="13" r="4" fill="#28c840"/><text x="54" y="16" font-size="9" fill="#7fe3a8" font-weight="700">SERIAL MONITOR · 115200 baud</text>
+<g id="lv" font-size="10.5" fill="#7fe3a8"></g><path d="M8 97H322" stroke="#2f7a52" stroke-dasharray="3 3"/><g id="ser" font-size="8.5"></g></g>
+<g transform="translate(690,402)" id="ctl" font-family="system-ui,sans-serif" font-size="11" font-weight="700" text-anchor="middle"><rect width="196" height="122" rx="12" fill="#1d2b3a" stroke="#0c141c" stroke-width="2"/><text x="98" y="14" font-size="9" fill="#7fd6ff" font-family="ui-monospace,monospace">BẢNG ĐIỀU KHIỂN</text><text id="st" x="98" y="112" font-size="9" fill="#9fe3b0"></text></g>
+</svg>
+<p>Bấm <b>Chuyển sang ĐÊM</b> để xem mặt trời lặn, trăng mọc. Bật Mưa, Sương, Khói để xem cảm biến phản ứng; “Đèn thành phố” chỉ bật được vào ban đêm. Mọi thông số hiển thị trong Serial Monitor ở góc trái.</p></div>
+<script>
+const $=i=>document.getElementById(i);
+const rg=a=>()=>(a=(a+0x6D2B79F5)|0,(((a=Math.imul(a^a>>>15,a|1))^a+Math.imul(a^a>>>7,a|61))^a>>>14)>>>0)/4294967296;
+const hx=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),mix=(a,b,t)=>{a=hx(a);b=hx(b);return'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t))+')'};
+const R=rg(7);
+function city(id,front){const pal=front?['#5d6f86','#6b5b6e','#56717a','#7a5f55','#4f5f78','#6e7d6a']:['#9fb3c8','#a8b8c9','#b3a9b8','#9db8b5','#bba99a'];let x=-6,s='';
+while(x<910){const w=front?46+R()*38:40+R()*46;if(front&&x+w>205&&x<312){x=312;continue}
+const h=front?60+R()*135:130+R()*135,y=458-h,c=pal[Math.floor(R()*pal.length)];
+s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><rect x="${x+w-7}" y="${y}" width="7" height="${h}" fill="#000" opacity=".14"/>`;
+for(let cx=x+6;cx<x+w-12;cx+=12)for(let cy=y+10;cy<458-14;cy+=15)s+=`<rect x="${cx}" y="${cy}" width="6" height="8" class="${R()<.5?'l':'w'}"/>`;
+const r=R(),mx=x+w/2;
+if(r<.25)s+=`<path d="M${mx} ${y}V${y-24}" stroke="#444" stroke-width="2"/><circle cx="${mx}" cy="${y-24}" r="2.5" fill="#f33"/>`;
+else if(r<.45)s+=`<rect x="${mx-9}" y="${y-16}" width="18" height="12" rx="3" fill="#8a6d52"/><path d="M${mx-7} ${y-4}v4M${mx+7} ${y-4}v4" stroke="#333" stroke-width="2"/>`;
+else if(r<.65)s+=`<rect x="${x+5}" y="${y-7}" width="14" height="7" fill="#9aa3ac"/><rect x="${x+23}" y="${y-7}" width="14" height="7" fill="#9aa3ac"/>`;
+else if(r<.8)s+=`<rect x="${x+8}" y="${y-14}" width="${w-16}" height="14" fill="${c}"/><rect x="${x+8}" y="${y-14}" width="${w-16}" height="3" fill="#fff" opacity=".25"/>`;
+x+=w+(R()<.3?6:0)}$(id).innerHTML=s}
+city('back',0);city('front',1);
+$('stars').innerHTML=Array.from({length:45},()=>`<circle cx="${R()*900|0}" cy="${R()*230|0}" r="${.6+R()*1.2}"/>`).join('');
+$('clouds').innerHTML=[0,1,2,3].map(i=>`<g id="c${i}"><ellipse rx="50" ry="14"/><ellipse cx="-26" cy="4" rx="30" ry="12"/><ellipse cx="30" cy="5" rx="34" ry="11"/><ellipse cx="4" cy="-9" rx="28" ry="13"/></g>`).join('');
+$('fog').insertAdjacentHTML('beforeend',[330,380,420,455].map((y,i)=>`<ellipse id="fe${i}" cy="${y}" rx="300" ry="34" fill="#f2f6f9" opacity="0" filter="url(#bl)"/>`).join(''));
+$('rain').innerHTML=Array.from({length:110},()=>`<line/>`).join('');
+$('smoke').innerHTML=Array.from({length:22},()=>`<circle r="6" opacity="0"/>`).join('');
+const rd=[...$('rain').children].map(l=>({l,x:R()*960,y:R()*540,v:620+R()*320}));
+$('lv').innerHTML=Array.from({length:5},(_,i)=>`<text x="10" y="${35+i*12}"></text>`).join('');
+$('ser').innerHTML=Array.from({length:5},(_,i)=>`<text x="10" y="${110+i*10.5}" fill="#3fd47c"></text>`).join('');
+const lv=[...$('lv').children],sr=[...$('ser').children],SL=[];
+const S={tp:0,tt:0,r:0,f:0,s:0,bo:0,tr:0,tf:0,ts:0,city:0,t:0,temp:31,hum:52,lux:900,mq:.1};
+const BT=[['dn',8,22,180,''],['rain',8,48,87,'Mưa'],['fog',101,48,87,'Sương'],['smk',8,74,87,'Khói'],['city',101,74,87,'Đèn thành phố']];
+$('ctl').insertAdjacentHTML('beforeend',BT.map(([i,x,y,w,t])=>`<g class="bt" id="b_${i}"><rect x="${x}" y="${y}" width="${w}" height="22" rx="6" fill="#3a4a5c"/><text x="${x+w/2}" y="${y+15}" fill="#fff">${t}</text></g>`).join(''));
+const bt=i=>$('b_'+i);
+bt('dn').onclick=()=>{S.tt=S.tt?0:1;if(!S.tt)S.city=0};
+bt('rain').onclick=()=>S.tr^=1;bt('fog').onclick=()=>S.tf^=1;bt('smk').onclick=()=>S.ts^=1;
+bt('city').onclick=()=>{if(S.tt)S.city^=1};
+const col=(i,on,c)=>bt(i).firstChild.setAttribute('fill',on?c:'#3a4a5c');
+let clk=43200,acc=0,last=performance.now();
+const L=(a,b,k)=>a+(b-a)*k;
+function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;S.t+=dt;
+S.tp=L(S.tp,S.tt,1-Math.exp(-dt*3.2));S.r=L(S.r,S.tr,1-Math.exp(-dt*2));S.f=L(S.f,S.tf,1-Math.exp(-dt*1.2));S.s=L(S.s,S.ts,1-Math.exp(-dt*1.5));
+const tp=S.tp,night=tp>.85,bon=S.city&&night?1:0;S.bo=L(S.bo,bon,1-Math.exp(-dt*4));
+$('skyN').setAttribute('opacity',tp);$('dusk').setAttribute('opacity',(.7*Math.sin(Math.PI*tp)).toFixed(2));
+$('stars').setAttribute('opacity',(tp*tp).toFixed(2));
+$('sun').setAttribute('transform',`translate(770 ${110+tp*340})`);$('moon').setAttribute('transform',`translate(770 ${110+(1-tp)*340})`);
+const sv=$('sc').style;sv.setProperty('--wd',mix('#a9cdef','#1a2140',tp));sv.setProperty('--wl',mix('#bfdcf5','#ffd878',tp));
+$('nc').setAttribute('opacity',(.5*tp).toFixed(2));$('nr').setAttribute('opacity',(.4*tp).toFixed(2));
+$('gr').setAttribute('opacity',(.32*S.r+.12*S.f).toFixed(2));
+for(let i=0;i<4;i++){const x=((S.t*(5+i*2)+i*290)%1150)-120;$('c'+i).setAttribute('transform',`translate(${x} ${45+i*38+(i%2)*14}) scale(${1+i*.15})`)}
+$('clouds').setAttribute('fill',mix('#ffffff','#6d7788',Math.max(tp,S.r*.8)));$('clouds').setAttribute('opacity',(.9-.4*tp));
+const aT=Math.atan2(140-400,450-95),a=aT+.55*Math.sin(S.t*1.2),w=.07,Lr=900;
+$('beam').setAttribute('points',`95,400 ${95+Lr*Math.cos(a-w)},${400+Lr*Math.sin(a-w)} ${95+Lr*Math.cos(a+w)},${400+Lr*Math.sin(a+w)}`);
+$('lamp').setAttribute('cx',95);$('lamp').setAttribute('cy',400);$('beamg').setAttribute('opacity',S.bo.toFixed(2));
+const hit=Math.exp(-Math.pow((a-aT)/.1,2))*S.bo;$('lg').setAttribute('opacity',(hit*.85).toFixed(2));
+$('fogr').setAttribute('opacity',(S.f*.22).toFixed(2));
+for(let i=0;i<4;i++){const e=$('fe'+i);e.setAttribute('cx',450+Math.sin(S.t*.25+i*1.7)*160);e.setAttribute('opacity',(S.f*.8).toFixed(2))}
+$('rain').setAttribute('opacity',S.r.toFixed(2));
+if(S.r>.01)for(const d of rd){d.y+=d.v*dt;d.x-=d.v*dt*.12;if(d.y>540){d.y=-20;d.x=R()*960}d.l.setAttribute('x1',d.x);d.l.setAttribute('y1',d.y);d.l.setAttribute('x2',d.x-3);d.l.setAttribute('y2',d.y+14)}
+[...$('smoke').children].forEach((c,i)=>{const p=((S.t*.12+i/22)%1);c.setAttribute('cx',277+p*243+Math.sin(S.t+i)*4);c.setAttribute('cy',240-22*Math.sin(p*Math.PI*.7)+p*50);c.setAttribute('r',6+p*24);c.setAttribute('opacity',((1-p)*.6*S.s).toFixed(2));c.setAttribute('fill',mix('#8a8d92','#2a2c32',Math.max(.35,tp*.5)))});
+const tgt={temp:31-6*tp-3.5*S.r-1.5*S.f,hum:Math.min(99,52+16*tp+26*S.r+22*S.f),lux:900*(1-tp)*(1-.7*S.r)*(1-.5*S.f)+6*tp+hit*700,mq:.1+.04*Math.sin(S.t*2)+.75*S.s},k=1-Math.exp(-dt*2.5);
+for(const q in tgt)S[q]=L(S[q],tgt[q],k);
+const sol=Math.max(0,(1-tp)*(1-.7*S.r)*(1-.4*S.f)),tx=S.t%1.2<.3;
+const P=(s,n)=>String(s).padEnd(n);
+[`${P('LDR',6)}› ${Math.round(S.lux)} lx`,`${P('DHT22',6)}› ${S.temp.toFixed(1)}°C · ${Math.round(S.hum)}%`,`${P('MQ135',6)}› gas ${Math.round(S.mq*100)}%${S.mq>.5?' ⚠':''}`,`${P('ESP32',6)}› Wi-Fi ${tx?'đang gửi':'sẵn sàng'}`,`${P('SOLAR',6)}› sạc ${Math.round(sol*100)}%`].forEach((s,i)=>{lv[i].textContent=s;lv[i].setAttribute('fill',i==2&&S.mq>.5?'#ffb347':'#7fe3a8')});
+$('led').setAttribute('fill',tx?'#ffffff':'#4f4');
+acc+=dt;if(acc>1.2){acc=0;clk++;const hh=String(clk/3600|0).padStart(2,'0'),mm=String((clk/60|0)%60).padStart(2,'0'),ss=String(clk%60).padStart(2,'0');
+SL.push([`${hh}:${mm}:${ss} {"t":${S.temp.toFixed(1)},"h":${Math.round(S.hum)},"lux":${Math.round(S.lux)},"mq":${S.mq.toFixed(2)}}`,S.mq>.5?'#ffb347':'#3fd47c']);if(SL.length>5)SL.shift();
+sr.forEach((t,i)=>{const e=SL[i];t.textContent=e?e[0]:'';t.setAttribute('fill',e?e[1]:'#3fd47c')});if(SL.length)sr[SL.length-1].textContent+=' ▍'}
+$('b_dn').lastChild.textContent=S.tt?'☀ Chuyển sang NGÀY':'☾ Chuyển sang ĐÊM';col('dn',1,S.tt?'#e8a02a':'#5b6fd6');
+col('rain',S.tr,'#2f8fd6');col('fog',S.tf,'#7b8fa3');col('smk',S.ts,'#8a6d52');col('city',S.city,'#e8782a');bt('city').setAttribute('opacity',night?1:.45);
+$('st').textContent=(tp>.5?'ĐÊM':'NGÀY')+(S.tr?' · mưa':'')+(S.tf?' · sương':'')+(S.ts?' · khói':'')+(S.city?' · đèn TP':'');
+requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script>
+<script>
+/* báo chiều cao cho trang cha để iframe vừa khít nội dung */
+(function(){
+  var last=0;
+  function post(){
+    var h=Math.ceil(document.documentElement.getBoundingClientRect().height);
+    if(Math.abs(h-last)<2)return; last=h;
+    try{parent.postMessage({type:'lb-sim-h',h:h},'*')}catch(e){}
+  }
+  window.addEventListener('load',post);
+  window.addEventListener('resize',post);
+  if(window.ResizeObserver)new ResizeObserver(post).observe(document.body);
+  setTimeout(post,60);
+})();
+</script>
+</body></html>

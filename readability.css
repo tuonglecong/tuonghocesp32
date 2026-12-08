@@ -1,0 +1,851 @@
+/* ============================================================
+   readability.css — NHÓM 1: BỐ CỤC & LỀ
+   Chỉ chỉnh khoảng cách/cột nội dung. KHÔNG đụng nội dung bài học,
+   KHÔNG đụng lớp kính lg-* (giữ nguyên backdrop-filter/class của nó).
+   ============================================================ */
+
+:root {
+  /* Giữ 274px (chiều rộng sidebar hiện tại) theo luật: không đổi nếu đã đẹp. */
+  --rd-sidebar-w: 274px;
+  --rd-content-max: 760px;          /* ~65-75 ký tự/dòng */
+  --rd-pad-inline: clamp(24px, 4vw, 64px);
+  --rd-pad-top: 32px;
+  --rd-pad-bottom: 96px;
+  --rd-divider: 1px solid var(--line, rgba(70, 50, 30, .16));
+}
+
+/* Khung ngoài: grid, cột nội dung dùng minmax(0,1fr) để không bị con đẩy tràn */
+.layout {
+  display: grid;
+  grid-template-columns: var(--rd-sidebar-w) minmax(0, 1fr);
+  align-items: start;
+}
+
+/* Sidebar: dính cố định, tự cuộn, có đường kẻ dọc phân cách.
+   Giữ nguyên mọi class/id/link/id mục lục; chỉ đổi sticky/chiều cao/kẻ. */
+
+/* Cột nội dung trang chính (không đụng #labMainArea của lab overlay) */
+
+/* Khối nội dung: căn giữa phần dư, giới hạn chiều dài dòng */
+
+/* Chống tràn ngang: đoạn văn, media, bảng, code */
+.wrap img,
+.wrap svg,
+.wrap video,
+.wrap figure { max-width: 100%; height: auto; }
+.wrap table { display: block; max-width: 100%; overflow-x: auto; }
+.wrap pre,
+.wrap .codeblock,
+.wrap .formula,
+.wrap .tablewrap,
+.wrap .adv-tablewrap,
+.wrap .lb-risk-wrap { max-width: 100%; overflow-x: auto; }
+
+/* Mobile: sidebar xếp trên cùng (giữ cơ chế cũ), nội dung full chiều rộng */
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .sidebar {
+    position: static;
+    height: auto;
+    width: auto;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: var(--rd-divider);
+  }
+  main:not(#labMainArea) { padding-inline: 20px; padding-block: 24px 72px; }
+  .wrap { max-width: 100%; }
+  /* Nhãn 3 nút topbar vốn đã được ẩn ở <=720px; giữ chắc ở <=900px để
+     không còn thanh cuộn ngang toàn trang ở 360px (luật: không đổi nội dung). */
+  .topbar .tbtn .tlabel { display: none; }
+}
+
+/* ============================================================
+   NHÓM 5 — CHỮ NỘI DUNG DỄ ĐỌC
+   Các khai báo !important ở đây là BẮT BUỘC để thắng các rule
+   !important đã đo được ở Bước 0 trong bit-theme.css (dòng 94-122,
+   256-269). Không dùng cho mục tiêu khác.
+   ============================================================ */
+html body :not(#__flat):not(#__flat) .wrap.wrap {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
+}
+html body :not(#__flat):not(#__flat) .wrap.wrap p {
+  font-size: 17px;          /* thắng .97rem!important của bit-theme.css:118 */
+  line-height: 1.7 !important;
+  font-weight: 400;
+  margin: 0 0 1em !important;
+  overflow-wrap: anywhere;
+}
+html body :not(#__flat):not(#__flat) .wrap.wrap h2 {
+  font-size: clamp(28px, 3.6vw, 38px);  /* thắng 1.72rem!important (bit-theme.css:108) */
+  font-weight: 800;
+  margin-top: 48px !important;
+  margin-bottom: 16px !important;
+  scroll-margin-top: 96px;              /* offset cho scroll-spy Nhóm 2 */
+}
+html body :not(#__flat):not(#__flat) .wrap.wrap h3 {
+  font-size: 22px;           /* thắng 1.16rem!important (bit-theme.css:109) */
+  font-weight: 700;
+  margin-top: 32px !important;
+  margin-bottom: 12px !important;
+  scroll-margin-top: 96px;
+}
+/* Giữ màu #4a3b2e hiện tại: đã đo 10.13:1 trên nền #fbf8f3 (>7:1). */
+
+/* Khôi phục chữ TOC đang chọn vốn bị -webkit-text-fill-color:transparent
+   ở index.html:1827-1841 làm vô hình trên desktop. Vẫn dùng class .active cũ. */
+html body :not(#__flat) .sidebar nav#toc a.active,
+html body :not(#__flat) .sidebar nav#toc a:hover {
+  -webkit-text-fill-color: #6d3806 !important;
+  color: #6d3806;
+  background-image: none;
+}
+
+/* Khối thông số: giữ nguyên cấu trúc bảng, chỉ to hơn và giãn ô */
+
+/* Chú thích hình: xuống dòng đúng khung, không cắt bên phải */
+.wrap .figcap {
+  white-space: normal !important;
+  max-width: 100% !important;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   NHÓM 3 — SƠ ĐỒ BOARD ESP32 (sửa tại chỗ trong SVG; CSS chỉ hỗ trợ)
+   Cỡ chữ/màu nằm thẳng trong từng <text> của SVG để đúng yêu cầu.
+   ============================================================ */
+.svgwrap { overflow-x: auto; }
+.svgwrap svg[aria-label*="giải phẫu board"] {
+  width: 100%;
+  height: auto;
+}
+/* Chữ đi qua nét vẽ: stroke đậm lưng chữ, vẽ stroke TRƯỚC (paint-order).
+   Các rule .s-ts/.s-mono/.s-lbl dùng chung cho mọi SVG nên phải phạm vi
+   hóa bằng aria-label + !important để thắng font shorthand ở index.html. */
+.svgwrap svg[aria-label*="giải phẫu board"] text {
+  font: 500 13px ui-monospace, Consolas, monospace;
+  fill: #C9D8E8;                 /* chữ phụ xanh nhạt (chip) */
+  paint-order: stroke;
+  stroke: #0e1622;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+/* Tên linh kiện (fill #FFFFFF trong SVG): 15px, đậm, trắng. */
+.svgwrap svg[aria-label*="giải phẫu board"] text[fill="#FFFFFF"] {
+  fill: #F4EFE9;
+  font-size: 15px;
+  font-weight: 700;
+}
+/* Tên chip chính: 16px, trắng, chữ đơn cách. */
+.svgwrap svg[aria-label*="giải phẫu board"] text.s-mono {
+  fill: #FFFFFF;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: ui-monospace, Consolas, monospace;
+}
+/* Hàng nhãn chân: 14px. */
+.svgwrap svg[aria-label*="giải phẫu board"] g.s-ts text { font-size: 14px; }
+/* Nhãn cam: 16px đậm, sáng #FFA040 (>=4.5:1 trên nền xanh đậm). */
+.svgwrap svg[aria-label*="giải phẫu board"] text.s-lbl {
+  fill: #FFB15C;
+  font-size: 16px;
+  font-weight: 700;
+}
+/* Chữ Micro-USB nằm trong khung bạc: màu tối, bỏ halo để đọc rõ */
+.svgwrap svg[aria-label*="giải phẫu board"] text[data-rd-usb] {
+  fill: #1a1d24;
+  stroke: none;
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  /* NGUYÊN NHÂN tràn ngang ở 360px: min-width:560px cứng (đã bỏ).
+     Giờ SVG co theo cột nội dung (width:100%, max-width:100%, min-width:0)
+     nên mọi chữ nằm trọn trong khung, không bị cắt ở mép phải. */
+  .svgwrap svg[aria-label*="giải phẫu board"] { min-width: 0 !important; }
+}
+
+/* ============================================================
+   RD — SỬA LỀ / CHỐNG TRÀN NGANG (bổ sung theo lệnh sửa lề)
+   Các selector thật: .layout = khung ngoài, .sidebar = mục lục,
+   main:not(#labMainArea) = cột nội dung. Giữ nguyên mọi nội dung,
+   id, class, link, menu và logic JS; chỉ thêm quy tắc bố cục.
+   ============================================================ */
+
+/* 1) Danh sách: xuống dòng dài như đoạn văn */
+
+/* 2) Bảng: bỏ min-width cứng, co vừa cột nội dung, ô được gãy chữ */
+.wrap table,
+.wrap .tablewrap table,
+.wrap .adv-tablewrap table,
+.wrap .lb-risk-wrap table {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.wrap th,
+.wrap td {
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  white-space: normal !important;
+}
+
+/* 3) Code: gãy dòng (giữ khoảng trắng thụt lề bằng pre-wrap) */
+.wrap pre,
+.wrap code,
+.wrap pre *,
+.wrap code * {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  max-width: 100% !important;
+}
+.wrap pre > code {
+  display: block !important;
+  width: 100% !important;
+  word-break: break-all !important;
+}
+
+/* 4) Media/SVG: bỏ min-width cứng, co theo cột nội dung */
+
+/* 5) Intro robot Bít: hạt bụi trang trí bị vượt ~3px ở 360px.
+   Chỉ khống chế chiều rộng vùng chứa, KHÔNG đụng nội dung/animation. */
+.bi-dust { width: calc(100% - 12px) !important; }
+
+/* 6) Nhãn số liệu trong demo: ở màn hình hẹp cho gãy dòng thay vì
+   cắt bằng dấu "…" (giữ nguyên toàn bộ chữ, kể cả khi JS cập nhật). */
+@media (max-width: 600px) {
+  .wrap .readcell b {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+
+/* ============================================================
+   RD — OVERLAY (adv/lab): các bảng ở đây nằm NGOÀI .wrap nên không
+   được các rule ở trên. min-width:560px (index.html:983) + th nowrap
+   làm chữ bị cắt ở mép phải trên mobile. Sửa đúng nguyên nhân,
+   KHÔNG dùng overflow:hidden, KHÔNG đụng nội dung/id/class/link.
+   ============================================================ */
+#advOverlay .adv-chapter table,
+#labOverlay table,
+#labOverlay .lb-risk-wrap table {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+#advOverlay .adv-chapter th,
+#advOverlay .adv-chapter td,
+#labOverlay th,
+#labOverlay td {
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  white-space: normal !important;
+}
+/* Thanh điều hướng A0…A11: xếp xuống dòng thay vì tràn ngang. */
+#advOverlay .adv-nav {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
+/* Code trong overlay (nằm ngoài .wrap): gãy dòng like .wrap pre. */
+#advOverlay pre,
+#advOverlay code,
+#advOverlay pre *,
+#advOverlay code *,
+#labOverlay pre,
+#labOverlay code,
+#labOverlay pre *,
+#labOverlay code * {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  max-width: 100% !important;
+}
+#advOverlay pre > code,
+#labOverlay pre > code {
+  display: block !important;
+  width: 100% !important;
+  word-break: break-all !important;
+}
+
+/* ============================================================
+   RD — BIỂU TƯỢNG SÓNG WIFI trong khung RSSI / Chất lượng / IP (M9).
+   Chỉ sửa 3 vạch. Dùng lại class .on có sẵn để xác định số vạch sáng;
+   màu sáng được chọn bằng :has() theo SỐ vạch on (không tạo JS/class mới).
+   ============================================================ */
+#m9signal {
+  --rd-wifi-w: 10px;
+  --rd-wifi-gap: 5px;
+  --rd-wifi-h1: 14px;
+  --rd-wifi-h2: 26px;
+  --rd-wifi-h3: 38px;
+  --rd-wifi-on3: #2E9E5B;   /* 3 vạch - xanh lá (3.22:1 trên nền kem) */
+  --rd-wifi-on2: #C07A00;   /* 2 vạch - vàng cam đậm (3.29:1); #E0A100 chỉ 2.14:1 */
+  --rd-wifi-on1: #D64545;   /* 1 vạch - đỏ (4.13:1) */
+  --rd-wifi-off: #D9CFC2;
+  --rd-wifi-off-line: #BFB3A4;
+  display: flex;
+  align-items: flex-end;
+  align-self: center;
+  gap: var(--rd-wifi-gap);
+  flex: 0 0 40px;
+  width: 40px;
+  height: 38px;
+}
+#m9signal i {
+  width: var(--rd-wifi-w);
+  border-radius: 3px 3px 0 0;
+  background: var(--rd-wifi-off);
+  border: 1px solid var(--rd-wifi-off-line);
+  opacity: 1;
+  box-shadow: none;
+  transition: background-color .25s ease, border-color .25s ease, opacity .25s ease;
+}
+#m9signal i:nth-child(1) { height: var(--rd-wifi-h1); }
+#m9signal i:nth-child(2) { height: var(--rd-wifi-h2); }
+#m9signal i:nth-child(3) { height: var(--rd-wifi-h3); }
+/* Màu thay theo số vạch đang sáng, dùng lại class .on.
+   !important để thắng rule .on{background:...} của bit-theme.css. */
+#m9signal:has(i:nth-child(2).on):not(:has(i:nth-child(3).on)) i.on {
+  background: var(--rd-wifi-on2); border-color: var(--rd-wifi-on2);
+}
+#m9signal:has(i:nth-child(1).on):not(:has(i:nth-child(2).on)) i.on {
+  background: var(--rd-wifi-on1); border-color: var(--rd-wifi-on1);
+}
+@media (prefers-reduced-motion: reduce) {
+  #m9signal i { transition: none; }
+}
+
+/* ============================================================
+   RD — KHUNG MÔ PHỎNG POLLING / INTERRUPT (M6): chỉ đổi MÀU và
+   trạng thái hiển thị. Không đụng chữ, số, id/class, JS đếm/loop,
+   bố cục, intro robot, class lg- hay nội dung bài học.
+   Selector có html body để thắng rule !important của bit-theme.css.
+   ============================================================ */
+/* --- Nút tròn BẤM ---
+   Đuôi :not(...) lặp lại cấu trúc rule của bit-theme.css để độ ưu tiên
+   (3,4,5) > (2,4,2), từ đó thắng các khai báo !important của nó. */
+html body #m6btn:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  --rd-m6-hi: #4566AC;          /* điểm sáng góc trên TRÁI, xa chữ giữa */
+  --rd-m6-main: #2F4A8A;        /* màu chủ đạo: trắng trên này = 8.51:1 */
+  --rd-m6-lo: #1F3470;          /* nền khi đang bấm */
+  --rd-m6-line: #1B2D57;
+  background: radial-gradient(circle at 28% 20%,
+    var(--rd-m6-hi) 0%, var(--rd-m6-main) 48%, var(--rd-m6-lo) 100%);
+  border: 2px solid var(--rd-m6-line);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 2px rgba(0,0,0,.45);
+  /* bóng đổ giữ nhưng nhạt hơn, không che chữ */
+  box-shadow: 0 8px 0 rgba(6,12,32,.28), 0 12px 24px rgba(6,12,32,.22) !important;
+}
+html body #m6btn span:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *),
+html body #m6btn.down span:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *),
+html body #m6btn:active span:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 2px rgba(0,0,0,.45);
+}
+html body #m6btn:hover:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  background: radial-gradient(circle at 28% 20%,
+    #6585C7 0%, #3A5AA3 52%, #27417E 100%);
+}
+html body #m6btn.down:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *),
+html body #m6btn:active:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  background: var(--rd-m6-lo);
+  transform: scale(0.96) !important;
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 rgba(6,12,32,.24), 0 6px 14px rgba(6,12,32,.20);
+}
+html body #m6btn:focus-visible:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  outline: 3px solid #FFB347;
+  outline-offset: 3px;
+}
+html body #m6btn:focus:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  outline: 3px solid #FFB347;
+  outline-offset: 3px;
+}
+
+/* --- Segmented Polling | Interrupt --- */
+html body #m6mode button:hover:not(.on):not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  background: #E6D9C6;
+}
+
+/* --- Đồng bộ TOÀN BỘ nút chọn (seg) + nút tròn theo ảnh mẫu 2 --- */
+/* Track: nền be, viền nâu nhạt */
+html body .seg:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  background: #F1E8DA;
+  border: 1px solid #CBBBAA;
+  border-radius: 9px;
+}
+html body .seg button:hover:not(.on):not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  background: #E6D9C6;
+  color: #1A1A1A;
+}
+html body .seg button.on::after { content: " ✓"; font-weight: 700; }
+
+/* Nút tròn NHẤN / BẤM: xanh dương như ảnh mẫu, chữ trắng rõ */
+html body :is(#m2btn,#m6btn):not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  --rd-press-hi:#4C70B4; --rd-press-main:#34529A; --rd-press-lo:#1F3470; --rd-press-line:#1B2D57;
+  background: radial-gradient(circle at 28% 20%,
+    var(--rd-press-hi) 0%, var(--rd-press-main) 48%, var(--rd-press-lo) 100%);
+  border: 2px solid var(--rd-press-line);
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-shadow: 0 1px 2px rgba(0,0,0,.45);
+  box-shadow: 0 8px 0 rgba(6,12,32,.28), 0 12px 24px rgba(6,12,32,.22);
+}
+html body :is(#m2btn,#m6btn) span:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *),
+html body :is(#m2btn,#m6btn).down span:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *),
+html body :is(#m2btn,#m6btn):active span:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-shadow: 0 1px 2px rgba(0,0,0,.45);
+}
+html body :is(#m2btn,#m6btn):hover:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  background: radial-gradient(circle at 28% 20%,
+    #6C8ED0 0%, #4161AD 52%, #2A4686 100%);
+}
+html body :is(#m2btn,#m6btn).down:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *),
+html body :is(#m2btn,#m6btn):active:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  background: var(--rd-press-lo);
+  transform: scale(.96) !important;
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 rgba(6,12,32,.24), 0 6px 14px rgba(6,12,32,.20);
+}
+html body :is(#m2btn,#m6btn):focus-visible:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *),
+html body :is(#m2btn,#m6btn):focus:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  outline: 3px solid #FFB347;
+  outline-offset: 3px;
+}
+
+/* Thanh kéo: tay nắm nâu đậm, dễ thấy trên nền sáng */
+html body input[type=range]:not(#__flat) { accent-color: #8A4A12 !important; }
+
+/* ============================================================
+   NHÓM 6 — TINH CHỈNH GIAO DIỆN (bản đọc)
+   Mục tiêu: mục lục dính liền nội dung, lề thoáng, bớt khung bao
+   quanh chữ, và làm 3 loại ghi chú (mẹo / cảnh báo / thông tin)
+   nổi bật thật rõ. Không đổi nội dung, id, class hay logic JS.
+   ============================================================ */
+
+/* 6.1 — Khung trang: rail mục lục sát cột chữ, cột chữ gọn lại */
+:root {
+  --rd-sidebar-w: 264px;
+  --rd-content-max: 752px;
+  --rd-pad-inline: clamp(20px, 2.2vw, 36px);
+  --rd-pad-top: 26px;
+  --rd-pad-bottom: 104px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: var(--rd-sidebar-w) minmax(0, 1fr);
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+/* 6.2 — Sidebar: bỏ "tấm kính", chỉ còn đường kẻ dọc phân cách */
+html body :not(#__flat):not(#__flat) .sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: var(--rd-sidebar-w);
+  padding: 14px 12px 32px;
+  background: transparent;
+  background-image: none;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  scrollbar-width: thin;
+  scrollbar-color: #D8C8B4 transparent;
+}
+html body :not(#__flat):not(#__flat) .sidebar::-webkit-scrollbar { width: 8px; }
+html body :not(#__flat):not(#__flat) .sidebar::-webkit-scrollbar-thumb {
+  background: #D8C8B4;
+  border-radius: 99px;
+}
+html body :not(#__flat):not(#__flat) .sidebar::-webkit-scrollbar-track { background: transparent; }
+
+html body :not(#__flat):not(#__flat) .sidebar.lg-glass::before,
+html body :not(#__flat):not(#__flat) .sidebar.lg-glass::after {
+  content: none !important;
+  display: none !important;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body :not(#__flat):not(#__flat) .sidebar .brand-sub {
+  background: none;
+  background-image: none;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--ink-2);
+  animation: none !important;
+  margin: 0 0 12px 10px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* 3 lối tắt: hàng phẳng, không còn viền/hộp */
+html body :not(#__flat):not(#__flat) .sidebar .side-lab,
+html body :not(#__flat):not(#__flat) .sidebar .side-adv {
+  background: transparent;
+  background-image: none;
+  border: 0;
+  border-radius: 7px;
+  box-shadow: none;
+  color: #6D3806;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 8px 10px;
+  margin: 0 0 2px !important;
+}
+html body :not(#__flat):not(#__flat) .sidebar .side-lab:hover,
+html body :not(#__flat):not(#__flat) .sidebar .side-adv:hover {
+  background: rgba(194, 97, 26, .08);
+  color: #8A4A09;
+}
+html body :not(#__flat):not(#__flat) .sidebar .side-adv { margin-bottom: 8px !important; }
+
+/* 6.3 — Mục lục: hàng chữ phẳng, mục đang đọc có vạch + nền nhẹ */
+html body :not(#__flat):not(#__flat) .sidebar nav#toc {
+  perspective: none;
+  gap: 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+html body :not(#__flat):not(#__flat) .sidebar nav#toc a {
+  position: relative;
+  min-height: 0 !important;
+  padding: 7px 10px 7px 9px;
+  margin: 0 !important;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink-2);
+  -webkit-text-fill-color: currentColor !important;
+  background: transparent;
+  background-image: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0 7px 7px 0;
+  box-shadow: none;
+  transform: none !important;
+  animation: none !important;
+  will-change: auto;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+html body :not(#__flat):not(#__flat) .sidebar nav#toc a::before,
+html body :not(#__flat):not(#__flat) .sidebar nav#toc a::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+}
+html body :not(#__flat):not(#__flat) .sidebar nav#toc a:hover,
+html body :not(#__flat):not(#__flat) .sidebar nav#toc a:focus-visible {
+  color: #1F1812;
+  -webkit-text-fill-color: #1F1812 !important;
+  background: rgba(70, 50, 30, .055);
+  border-left-color: #C9B79F;
+  box-shadow: none;
+  transform: none !important;
+  outline: none;
+}
+
+/* 6.4 — Chữ: không bẻ đôi từ tiếng Việt, không lồi khỏi khung */
+html body :not(#__flat):not(#__flat) .wrap.wrap p,
+html body :not(#__flat):not(#__flat) .wrap.wrap li,
+html body :not(#__flat):not(#__flat) .wrap.wrap td,
+html body :not(#__flat):not(#__flat) .wrap.wrap th,
+html body :not(#__flat):not(#__flat) .wrap.wrap a {
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+
+/* 6.5 — Bỏ khung bao quanh các khối nội dung (chỉ giữ đường phân cách) */
+html body :not(#__flat):not(#__flat) .wrap .module,
+html body :not(#__flat):not(#__flat) .wrap .whybox,
+html body :not(#__flat):not(#__flat) .wrap .svgwrap,
+html body :not(#__flat):not(#__flat) .wrap .tablewrap,
+html body :not(#__flat):not(#__flat) .wrap .rm-item,
+html body :not(#__flat):not(#__flat) .wrap .mindset {
+  background: transparent;
+  background-image: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* Module = một chặng: chỉ còn khoảng thở + tiêu đề có đường kẻ dưới */
+html body :not(#__flat):not(#__flat) .wrap .module {
+  margin-top: 56px !important;
+  padding: 0;
+}
+html body :not(#__flat):not(#__flat) .wrap .mod-head {
+  background: transparent;
+  background-image: none;
+  border: 0;
+  border-bottom: 1px solid var(--line-2);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0 0 14px;
+  margin-bottom: 18px;
+}
+/* h2 trong đầu chặng không lấy margin-top 2em (gây khoảng trống lớn) */
+html body :not(#__flat):not(#__flat) .wrap .mod-head h2 { margin: 0 !important; }
+/* tiêu đề đầu trang: cùng bậc 48px với các section */
+
+/* "Trước khi đọc" = 2 đường chấm, không phải cái hộp */
+html body :not(#__flat):not(#__flat) .wrap .whybox {
+  margin: 24px 0 !important;
+  padding: 13px 0 14px;
+  border-top: 1px dashed #D9CDBD;
+  border-bottom: 1px dashed #D9CDBD;
+  border-radius: 0;
+}
+
+/* Hình minh hoạ: phẳng, không viền */
+html body :not(#__flat):not(#__flat) .wrap .svgwrap {
+  margin: 24px 0 !important;
+  padding: 0;
+}
+
+/* 6.6 — Bảng: chỉ còn đường kẻ đầu/cuối + tiêu đề, bỏ khung ngoài */
+html body :not(#__flat):not(#__flat) .wrap .tablewrap {
+  margin: 24px 0 !important;
+  padding: 0;
+}
+html body :not(#__flat):not(#__flat) .wrap .tablewrap thead th {
+  background: #F1E8DB;
+  color: #3B2C1F;
+  border: 0;
+  border-bottom: 1px solid #D8CBB9;
+  padding: 11px 14px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .02em;
+  vertical-align: bottom;
+}
+html body :not(#__flat):not(#__flat) .wrap .tablewrap tbody tr:nth-child(even) td { background: #FCFAF5; }
+
+/* 6.7 — Ghi chú: 3 màu, có nhãn rõ ràng, chỉ còn vạch trái + nền nhạt */
+html body :not(#__flat):not(#__flat) .wrap .note {
+  position: relative;
+  margin: 24px 0 !important;
+  padding: 13px 18px 14px 18px;
+  border: 0;
+  border-left: 3px solid #C2611A;
+  border-radius: 0 8px 8px 0;
+  background: #FBF3E6;
+  background-image: none;
+  box-shadow: none;
+}
+html body :not(#__flat):not(#__flat) .wrap .note::before {
+  display: block;
+  margin-bottom: 7px;
+  font: 700 10.5px/1.2 system-ui, "Segoe UI", sans-serif;
+  letter-spacing: .14em;
+  color: #8A4A09;
+}
+html body :not(#__flat):not(#__flat) .wrap .note.tip::before { content: "MẸO"; color: #1F6B4C; }
+html body :not(#__flat):not(#__flat) .wrap .note.warn::before { content: "CẢNH BÁO"; color: #9B2C20; }
+html body :not(#__flat):not(#__flat) .wrap .note.info::before { content: "THÔNG TIN"; color: #245C8C; }
+html body :not(#__flat):not(#__flat) .wrap .note p:last-child { margin-bottom: 0 !important; }
+
+/* 6.8 — Các khối phụ: viền tối giản, không lặp lại kiểu "cái hộp" */
+html body :not(#__flat):not(#__flat) .wrap .mindset {
+  margin: 24px 0 !important;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid #C9B79F;
+}
+html body :not(#__flat):not(#__flat) .wrap .exercise {
+  margin: 24px 0 !important;
+  padding: 14px 18px;
+  background: #FAF3E8;
+  background-image: none;
+  border: 0;
+  border-left: 3px solid #C2611A;
+  border-radius: 0 8px 8px 0;
+  box-shadow: none;
+}
+html body :not(#__flat):not(#__flat) .wrap .formula {
+  margin: 16px 0 !important;
+  padding: 13px 16px;
+  background: #F6EFE3;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+}
+html body :not(#__flat):not(#__flat) .wrap .grid2,
+html body :not(#__flat):not(#__flat) .wrap .grid3 { gap: 16px; }
+
+/* Lộ trình: bỏ card từng dòng, chỉ giữ đường kẻ mảnh */
+html body :not(#__flat):not(#__flat) .wrap .rm-item:hover {
+  background: rgba(194, 97, 26, .045);
+  border-radius: 8px;
+}
+
+/* Demo tương tác: giữ 1 mặt phẳng nhẹ để tách khỏi bài đọc */
+html body :not(#__flat):not(#__flat) .wrap .demo::before { display: none !important; }
+
+/* 6.9 — Mobile: mục lục thành thanh chip ngang, dính dưới topbar */
+@media (max-width: 900px) {
+  html body .layout { display: block; max-width: none; }
+  html body :not(#__flat):not(#__flat) .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: auto;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 8px 12px;
+    background: rgba(251, 248, 243, .97);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  html body :not(#__flat):not(#__flat) .sidebar .brand,
+  html body :not(#__flat):not(#__flat) .sidebar .brand-sub,
+  html body :not(#__flat):not(#__flat) .sidebar .hint,
+  html body :not(#__flat):not(#__flat) .sidebar .side-lab,
+  html body :not(#__flat):not(#__flat) .sidebar .side-adv { display: none !important; }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap !important;   /* inline mobile CSS đặt wrap -> chip rơi thành 2 cột */
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border-top: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc::-webkit-scrollbar { display: none; }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc a {
+    flex: 0 0 auto;
+    padding: 6px 10px;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc a.active {
+    border-bottom-color: #C2611A;
+    background: rgba(194, 97, 26, .10);
+  }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc a .num { min-width: 0; margin-right: 4px; }
+  html body :not(#__flat):not(#__flat) main:not(#labMainArea) {
+    padding-inline: 18px;
+    padding-block: 18px 80px;
+  }
+  html body :not(#__flat):not(#__flat) .wrap { max-width: 100%; margin-inline: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc a { transition: none; }
+}
+
+/* ============================================================
+   NHÓM 7 — LƯỢT ĐỌC THỬ: cỡ chữ và điểm nhấn
+   Nguyên tắc: chữ ghi chú không nhỏ hơn chữ thân bài quá nhiều,
+   nhãn nhỏ phải đọc được, cảnh báo phần cứng phải nổi như note.
+   ============================================================ */
+
+/* 7.1 — Ghi chú dễ đọc hơn (thân bài 17px) */
+
+/* 7.2 — Nhãn nhỏ trong khối tư duy / bài tập */
+html body :not(#__flat):not(#__flat) .wrap .why-h {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #6D3806;
+}
+
+/* 7.3 — Bảng chân ESP32: bỏ khung, hàng gọn, chữ đọc được */
+html body :not(#__flat):not(#__flat) .wrap .rd-pin-legend {
+  margin: 18px 0 !important;
+  padding: 14px 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #E4D9C9;
+  border-bottom: 1px solid #E4D9C9;
+  border-radius: 0;
+  box-shadow: none;
+}
+html body :not(#__flat):not(#__flat) .wrap .rd-pin-legend h4 {
+  margin: 0 0 8px !important;
+  font-size: 16px;
+  color: #3B2C1F;
+}
+html body :not(#__flat):not(#__flat) .wrap .rd-legend li b {
+  font-size: 14px;
+}
+html body :not(#__flat):not(#__flat) .wrap .rd-legend li span {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 7.4 — Cảnh báo trước khi thực hành: cùng ngôn ngữ với .note.warn */
+html body :not(#__flat):not(#__flat) .wrap .rd-pin-warning {
+  margin: 20px 0 !important;
+  padding: 14px 18px;
+  background: #FBEEEB;
+  border: 0;
+  border-left: 3px solid #B23A2C;
+  border-radius: 0 8px 8px 0;
+  box-shadow: none;
+}
+html body :not(#__flat):not(#__flat) .wrap .rd-pin-warning > b {
+  display: block;
+  font-size: 13px;
+  letter-spacing: .06em;
+  color: #9B2C20;
+}
+html body :not(#__flat):not(#__flat) .wrap .rd-pin-warning p {
+  margin: 6px 0 0 !important;
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: #3F3226;
+}
+
+/* 7.5 — Mobile: chip bar chỉ một hàng, không chiếm nửa màn hình */
+@media (max-width: 900px) {
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc a {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  html body :not(#__flat):not(#__flat) .wrap .note {
+    padding: 12px 14px 13px 14px;
+  }
+  html body :not(#__flat):not(#__flat) .wrap .note p,
+  html body :not(#__flat):not(#__flat) .wrap .note li {
+    font-size: 15.5px;
+  }
+  html body :not(#__flat):not(#__flat) .wrap .rd-pin-warning {
+    padding: 13px 15px;
+  }
+  html body :not(#__flat):not(#__flat) .wrap .rd-pin-warning p {
+    font-size: 15px;
+  }
+}

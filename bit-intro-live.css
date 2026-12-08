@@ -1,0 +1,185 @@
+/* ============================================================
+   bit-intro-live.css — Intro "Đánh thức Bít" (bản rút gọn)
+   Nạp SAU cùng các file CSS khác.
+   Chỉ có: robot + lời chào + 1 cú click để vào trang chính.
+
+   THEME: sáng + trong suốt (theo yêu cầu — không dùng màu tối).
+   Robot vẫn là màu sáng (trắng ngà + cam), nền là giấy sáng.
+   ============================================================ */
+
+:root{
+  --bi-cream:#faf6ee;
+  --bi-orange:#ff7a1a;
+  --bi-orange-2:#ff8a2a;
+  --bi-muted:#a08a76;
+  --bi-line:rgba(214,150,90,.30);
+  --bi-ink:#4a3b2e;
+}
+
+/* ---------- 1. LỚP PHỦ — nền sáng trong suốt ---------- */
+.bi-overlay{
+  position:fixed; inset:0; z-index:99999;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:clamp(12px,2.4vh,22px);
+  padding:24px 20px;
+  overflow-y:auto;
+  color:var(--bi-ink);
+  background:
+    radial-gradient(900px 620px at 72% 36%, rgba(255,122,26,.12), transparent 62%),
+    radial-gradient(700px 520px at 10% 96%, rgba(255,176,84,.10), transparent 60%),
+    linear-gradient(165deg,#fdfaf5 0%,#f8f1e4 48%,#f3e9d8 100%);
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .5s ease, visibility .5s ease;
+}
+.bi-overlay.is-show{opacity:1;visibility:visible;pointer-events:auto}
+.bi-overlay.is-out{opacity:0;visibility:hidden;pointer-events:none}
+
+/* hạt bụi sáng trôi */
+.bi-dust{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bi-dust i{
+  position:absolute; left:var(--x); top:var(--y);
+  width:var(--s); height:var(--s); border-radius:50%;
+  background:#e89a5f; opacity:0;
+  animation:biDust var(--d) linear var(--delay) infinite;
+  will-change:transform,opacity;
+}
+@keyframes biDust{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  12%{opacity:.45}
+  70%{opacity:.25}
+  100%{transform:translate3d(6px,-140px,0);opacity:0}
+}
+/* lưới chấm mờ */
+.bi-grid{
+  position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(rgba(160,100,50,.20) 1px, transparent 1px);
+  background-size:52px 52px;
+  -webkit-mask-image:radial-gradient(62% 62% at 70% 44%,#000,transparent);
+          mask-image:radial-gradient(62% 62% at 70% 44%,#000,transparent);
+}
+.bi-vignette{
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(120,70,30,.10) 100%);
+}
+
+/* ---------- 2. ROBOT ---------- */
+.bi-stage{
+  position:relative; z-index:2;
+  width:min(78vw,290px); aspect-ratio:360/460; margin:0 auto;
+}
+.bi-robot{display:block;width:100%;height:100%;overflow:visible;
+  filter:drop-shadow(0 26px 44px rgba(120,70,30,.28));
+  animation:biFloat 5.2s ease-in-out infinite}
+@keyframes biFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* nghiêng đầu khi ngủ -> thẳng lại khi tỉnh */
+.bi-tilt{transform-box:view-box;transform-origin:180px 430px;
+  transform:rotate(-7deg) translateY(8px);
+  transition:transform 1.05s cubic-bezier(.22,.85,.25,1)}
+.bi-overlay.is-awake .bi-tilt{transform:rotate(0) translateY(0)}
+
+.bi-halo{opacity:.42;transition:opacity 1s ease}
+.bi-overlay.is-awake .bi-halo{opacity:.8}
+
+/* mắt: khép -> mở */
+.bi-eye{transform-box:fill-box;transform-origin:50% 50%;
+  transform:scaleY(.06);
+  transition:transform .8s cubic-bezier(.2,.9,.3,1.45)}
+.bi-overlay.is-awake .bi-eye{transform:scaleY(1)}
+.bi-overlay.is-awake .bi-eye-l{transition-delay:.18s}
+.bi-overlay.is-awake .bi-eye-r{transition-delay:.28s}
+
+/* lõi ngực: nhịp tim */
+.bi-core{opacity:.18;transform-box:fill-box;transform-origin:50% 50%;
+  transition:opacity .7s ease, transform .7s ease}
+.bi-overlay.is-awake .bi-core{opacity:1;animation:biHeart 1.15s ease-in-out .55s infinite}
+@keyframes biHeart{
+  0%{transform:scale(1)}
+  18%{transform:scale(1.14)}
+  36%{transform:scale(1)}
+  52%{transform:scale(1.08)}
+  100%{transform:scale(1)}
+}
+/* ăng-ten bật lên */
+.bi-tip{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);
+  transition:transform .6s cubic-bezier(.2,1.5,.4,1)}
+.bi-overlay.is-awake .bi-tip{transform:scale(1);transition-delay:.42s}
+
+/* ---------- 3. BONG BÓNG CHÀO ---------- */
+.bi-bubble{
+  position:relative; z-index:2;
+  max-width:min(92vw,440px);
+  border:1px solid var(--bi-line); border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,250,242,.85));
+  padding:13px 18px 16px;
+  box-shadow:0 18px 44px rgba(140,90,40,.16), inset 0 1px 0 rgba(255,255,255,.9);
+  text-align:center;
+}
+.bi-name{
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:10px; font-weight:700; letter-spacing:.22em;
+  color:var(--bi-orange-2); text-transform:uppercase;
+}
+.bi-name::before{
+  content:""; width:6px; height:6px; border-radius:50%;
+  background:var(--bi-orange); box-shadow:0 0 10px var(--bi-orange);
+}
+.bi-text{margin:9px 0 0;min-height:1.7em;font-size:1.08rem;line-height:1.65;color:var(--bi-ink)}
+.bi-caret{
+  display:inline-block;width:7px;height:1.05em;margin-left:3px;vertical-align:-.16em;
+  border-radius:2px;background:var(--bi-orange-2);opacity:0;
+}
+.bi-caret.is-on{opacity:1;animation:biCaret 1s steps(1,end) infinite}
+@keyframes biCaret{50%{opacity:0}}
+
+/* ---------- 4. NÚT + GỢI Ý ---------- */
+.bi-btn{
+  position:relative; z-index:2; cursor:pointer;
+  min-width:210px; padding:13px 30px; border:none; border-radius:999px;
+  font:700 14px/1 "Segoe UI",system-ui,sans-serif; color:#4a2405;
+  background:linear-gradient(92deg,#ffb054,#ff7a1a);
+  box-shadow:0 12px 34px rgba(255,122,26,.32), inset 0 1px 0 rgba(255,255,255,.4);
+  transition:filter .2s, transform .2s, box-shadow .2s;
+  animation:biFloat 3.4s ease-in-out infinite;
+}
+.bi-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.bi-btn:active{transform:translateY(1px)}
+.bi-btn:focus-visible{outline:2px solid var(--bi-orange);outline-offset:3px}
+.bi-hint{position:relative;z-index:2;margin:0;font-size:11px;letter-spacing:.03em;color:rgba(140,110,80,.75)}
+
+/* ---------- 5. NÚT XEM LẠI (góc trái dưới) ---------- */
+.bi-replay{
+  position:fixed; left:16px; bottom:16px; z-index:60;
+  display:inline-flex; align-items:center; gap:8px;
+  padding:9px 14px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(255,176,84,.45);
+  background:rgba(255,255,255,.85); color:var(--bi-orange-2);
+  font:600 12px "Segoe UI",system-ui,sans-serif;
+  box-shadow:0 10px 26px rgba(140,90,40,.18);
+  transition:border-color .2s, color .2s;
+}
+.bi-replay:hover{border-color:rgba(255,122,26,.8);color:#c2570a}
+.bi-replay:focus-visible{outline:2px solid var(--bi-orange-2);outline-offset:3px}
+.bi-replay[hidden]{display:none !important}
+
+/* ---------- 6. KHOÁ CUỘN KHI MỞ INTRO ---------- */
+html.bi-lock,html.bi-lock body{overflow:hidden}
+
+/* ---------- 7. TÔN TRỌNG GIẢM CHUYỂN ĐỘNG ---------- */
+@media (prefers-reduced-motion:reduce){
+  .bi-dust i{animation:none;opacity:.3}
+  .bi-caret.is-on{animation:none}
+  .bi-robot,.bi-btn{animation:none}
+  .bi-overlay,.bi-tilt,.bi-eye,.bi-tip,.bi-core{transition-duration:.01ms !important}
+}
+
+/* ---------- 8. MÀN HÌNH THẤP: thu nhỏ robot cho vừa ---------- */
+@media (max-height:760px){
+  .bi-stage{width:min(64vw,230px)}
+  .bi-text{font-size:1rem!important}
+  .bi-btn{padding:11px 26px!important}
+}
+@media (max-height:620px){
+  .bi-stage{width:min(52vw,190px)}
+}

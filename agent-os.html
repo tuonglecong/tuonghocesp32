@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent OS — Robot Mascot Intro</title>
+<style>
+/* ============================================================
+   1) NỀN (giữ nguyên từ bản trước): đen tuyệt đối + vầng sáng cam + hạt bụi
+   ============================================================ */
+:root{
+  --bg:#050403;
+  --accent:#ff7a1a;
+  --accent-bright:#ffb15c;
+  --ink:#f4efe9;
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  padding:var(--safe-t) 0 var(--safe-b);
+}
+#dust{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.glow{
+  position:fixed;z-index:0;pointer-events:none;
+  width:min(90vw,880px);aspect-ratio:1;left:50%;top:52%;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,
+    rgba(255,122,26,.24) 0%,
+    rgba(255,122,26,.12) 28%,
+    rgba(255,122,26,.04) 52%,
+    transparent 72%);
+  filter:blur(14px);
+}
+
+/* ============================================================
+   2) ROBOT MASCOT (SVG từ file đính kèm, giữ nguyên mọi nét)
+   ============================================================ */
+svg#stage{
+  position:relative;z-index:1;
+  flex:0 1 auto;
+  height:auto;
+  max-height:calc(100% - 92px);   /* chừa chỗ cho CTA ở dưới */
+  max-width:100%;display:block;touch-action:none;
+}
+
+/* ============================================================
+   3) CTA — "Cùng nhau học điện tử với tôi"
+   ============================================================ */
+.cta{
+  position:relative;z-index:2;
+  margin-top:6px;
+  display:inline-flex;align-items:center;gap:14px;
+  padding:10px 12px 10px 18px;
+  border-radius:999px;
+  text-decoration:none;
+  color:var(--ink,#f4efe9);
+  background:rgba(28,20,14,.62);
+  border:1px solid rgba(255,122,26,.28);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+  transition:transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.cta:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,122,26,.7);
+  background:rgba(40,26,14,.75);
+}
+.cta:focus-visible{outline:3px solid var(--accent-bright,#ffb15c);outline-offset:3px}
+.cta__label{display:flex;flex-direction:column;line-height:1.25}
+.cta__kicker{font-size:10px;letter-spacing:.18em;color:var(--accent-bright,#ffb15c);text-transform:uppercase}
+.cta__title{font-size:14px;font-weight:700;letter-spacing:.01em}
+.cta__arrow{
+  width:36px;height:36px;flex:0 0 36px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(180deg,var(--accent-bright,#ffb15c),var(--accent,#ff7a1a));
+  color:#1a0e05;font-size:18px;font-weight:800;
+  box-shadow:0 4px 14px rgba(255,122,26,.4);
+}
+
+@media (max-width:520px){
+  .cta{padding:8px 10px 8px 14px;gap:10px}
+  .cta__title{font-size:12.5px}
+  .cta__kicker{font-size:9px}
+  .cta__arrow{width:32px;height:32px;flex-basis:32px;font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .cta{transition:none}
+}
+
+/* Chuyển động */
+.float{animation:float 3.4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ring-a{stroke-dasharray:3 11;animation:spin 6s linear infinite}
+.ring-b{stroke-dasharray:60 18 6 18;animation:spin 14s linear infinite reverse}
+.ring-c{stroke-dasharray:140 30;animation:spin 9s linear infinite}
+@keyframes spin{to{stroke-dashoffset:-400}}
+.pulse-ring{transform-origin:430px 765px;animation:ripple 4s ease-out infinite;opacity:0}
+.pulse-ring.r2{animation-delay:2s}
+@keyframes ripple{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1.05);opacity:0}}
+.core{animation:core 2.2s ease-in-out infinite}
+@keyframes core{0%,100%{opacity:.85}50%{opacity:1}}
+.eye-glow{animation:eye 3s ease-in-out infinite}
+@keyframes eye{0%,100%{opacity:.8}50%{opacity:1}}
+.iris,.pupil{transition:transform .12s ease-out}
+.eye{transform-box:fill-box;transform-origin:center;transition:transform .09s}
+.eye.blink{transform:scaleY(.08)}
+/* Đầu xoay quanh cổ: tâm tại giữa dưới của bbox đầu (~330,430) */
+#rdHead{transform-box:fill-box;transform-origin:50% 96%}
+.wave{transform-origin:497px 570px;animation:wave 5s ease-in-out infinite}
+@keyframes wave{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg)}82%{transform:rotate(6deg)}88%{transform:rotate(-12deg)}94%{transform:rotate(0)}}
+.spark{animation:drift linear infinite;opacity:0}
+@keyframes drift{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-140px);opacity:0}}
+.streak{animation:streak 4s ease-in-out infinite;opacity:0}
+@keyframes streak{0%{opacity:0;transform:translate(0,0)}30%{opacity:.9}100%{opacity:0;transform:translate(26px,-26px)}}
+
+/* Giảm chuyển động */
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .spark,.streak{opacity:.6}
+  .pulse-ring{opacity:0}
+}
+</style>
+</head>
+<body>
+
+<!-- Nền -->
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
+
+<!-- Robot mascot -->
+<svg id="stage" viewBox="0 0 860 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Robot mascot 3D màu kem, mắt cam phát sáng, đứng trên bệ hologram">
+<defs>
+  <radialGradient id="cream" cx="35%" cy="28%" r="80%">
+    <stop offset="0" stop-color="#F6F1EA"/><stop offset=".45" stop-color="#DDD3C7"/><stop offset="1" stop-color="#A79B8C"/>
+  </radialGradient>
+  <radialGradient id="creamHead" cx="30%" cy="25%" r="85%">
+    <stop offset="0" stop-color="#EFE8DE"/><stop offset=".5" stop-color="#CFC4B6"/><stop offset="1" stop-color="#8F8374"/>
+  </radialGradient>
+  <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#EAE2D8"/><stop offset="1" stop-color="#D3C8BB"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F7C45A"/><stop offset=".5" stop-color="#E3A02F"/><stop offset="1" stop-color="#B8741A"/>
+  </linearGradient>
+  <radialGradient id="iris" cx="50%" cy="50%" r="50%">
+    <stop offset=".35" stop-color="#FF9A1F"/><stop offset=".75" stop-color="#FF6A16"/><stop offset="1" stop-color="#FF4A12"/>
+  </radialGradient>
+  <radialGradient id="pupil" cx="40%" cy="35%" r="70%">
+    <stop offset="0" stop-color="#3a3a3a"/><stop offset=".5" stop-color="#0B0B0B"/><stop offset="1" stop-color="#000"/>
+  </radialGradient>
+  <radialGradient id="coreG" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FFF3D6"/><stop offset="1" stop-color="#FFE9B8"/>
+  </radialGradient>
+  <radialGradient id="floorG" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#FF9A4D" stop-opacity=".35"/><stop offset=".7" stop-color="#FF7A2B" stop-opacity=".12"/><stop offset="1" stop-color="#FF7A2B" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FF8A3D" stop-opacity=".45"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/>
+  </linearGradient>
+  <pattern id="pix" width="5" height="5" patternUnits="userSpaceOnUse">
+    <circle cx="2.5" cy="2.5" r="1.3" fill="#7a1d00" fill-opacity=".35"/>
+  </pattern>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="drop" x="-30%" y="-30%" width="160%" height="160%">
+    <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#8a4a10" flood-opacity=".25"/>
+  </filter>
+  <clipPath id="clipL"><circle cx="172" cy="240" r="70"/></clipPath>
+  <clipPath id="clipR"><circle cx="400" cy="246" r="76"/></clipPath>
+</defs>
+
+<!-- SÀN HOLOGRAM -->
+<g id="floor">
+  <ellipse cx="430" cy="765" rx="430" ry="95" fill="url(#floorG)"/>
+  <rect x="215" y="800" width="430" height="230" fill="url(#refl)" opacity=".35" filter="url(#soft)"/>
+  <g fill="none" filter="url(#glow)">
+    <ellipse cx="430" cy="765" rx="418" ry="72" stroke="#FF7A2B" stroke-width="5" opacity=".9"/>
+    <ellipse class="ring-b" cx="430" cy="765" rx="372" ry="62" stroke="#FFB066" stroke-width="3"/>
+    <ellipse cx="430" cy="765" rx="322" ry="52" stroke="#FF7A2B" stroke-width="2.5" opacity=".9"/>
+    <ellipse class="ring-a" cx="430" cy="765" rx="290" ry="46" stroke="#FFB066" stroke-width="6" opacity=".8"/>
+    <ellipse class="ring-c" cx="430" cy="765" rx="230" ry="36" stroke="#FF7A2B" stroke-width="3"/>
+    <ellipse cx="430" cy="765" rx="160" ry="25" stroke="#FFB066" stroke-width="2" opacity=".8"/>
+    <ellipse class="pulse-ring" cx="430" cy="765" rx="400" ry="68" stroke="#FFB066" stroke-width="4"/>
+    <ellipse class="pulse-ring r2" cx="430" cy="765" rx="400" ry="68" stroke="#FF7A2B" stroke-width="3"/>
+  </g>
+  <g stroke="#FF8A3D" stroke-width="3" stroke-linecap="round" opacity=".85">
+    <line x1="85" y1="783" x2="140" y2="780"/><line x1="360" y1="803" x2="400" y2="803"/>
+    <line x1="690" y1="745" x2="728" y2="742"/><line x1="610" y1="800" x2="640" y2="796"/>
+  </g>
+</g>
+
+<!-- ROBOT — dịch +67.5 để tâm 2 chân (362.5) trùng tâm vòng sáng (430) -->
+<g transform="translate(67.5 0)">
+<g class="float" filter="url(#drop)">
+  <!-- chân -->
+  <g stroke-linecap="round">
+    <line x1="313" y1="640" x2="313" y2="715" stroke="url(#cream)" stroke-width="15"/>
+    <line x1="412" y1="640" x2="412" y2="715" stroke="url(#cream)" stroke-width="15"/>
+  </g>
+  <circle cx="313" cy="640" r="21" fill="#141414"/><circle cx="412" cy="640" r="21" fill="#141414"/>
+  <circle cx="313" cy="710" r="11" fill="#141414"/><circle cx="412" cy="710" r="11" fill="#141414"/>
+  <rect x="280" y="720" width="68" height="30" rx="14" fill="url(#cream)"/>
+  <rect x="378" y="720" width="68" height="30" rx="14" fill="url(#cream)"/>
+
+  <!-- tay trái (nhìn từ người xem) -->
+  <g>
+    <line x1="262" y1="492" x2="244" y2="566" stroke="url(#cream)" stroke-width="28" stroke-linecap="round"/>
+    <line x1="244" y1="566" x2="232" y2="640" stroke="url(#cream)" stroke-width="24" stroke-linecap="round"/>
+    <rect x="228" y="552" width="32" height="22" rx="8" fill="#141414" transform="rotate(-14 244 563)"/>
+    <rect x="216" y="634" width="32" height="38" rx="12" fill="url(#cream)"/>
+    <line x1="224" y1="662" x2="224" y2="672" stroke="#9c9082" stroke-width="2"/><line x1="232" y1="662" x2="232" y2="672" stroke="#9c9082" stroke-width="2"/>
+    <circle cx="260" cy="488" r="26" fill="url(#cream)"/>
+    <circle cx="260" cy="488" r="17" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  </g>
+
+  <!-- thân -->
+  <path d="M290 455 C255 470 250 560 268 600 C285 640 345 645 395 640 C455 634 478 590 468 530 C462 480 430 450 395 448 Z" fill="url(#cream)"/>
+  <rect x="308" y="452" width="62" height="10" rx="3" fill="none" stroke="#6a5f52" stroke-width="2" opacity=".7"/>
+  <path d="M272 602 Q365 622 466 598" fill="none" stroke="#141414" stroke-width="9" stroke-linecap="round"/>
+  <path d="M276 593 Q365 612 463 589" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+  <!-- lõi ngực -->
+  <circle cx="328" cy="535" r="40" fill="none" stroke="url(#gold)" stroke-width="7"/>
+  <circle class="core" cx="328" cy="535" r="32" fill="url(#coreG)" filter="url(#glow)"/>
+  <circle cx="328" cy="535" r="52" fill="#FFB066" opacity=".18" filter="url(#soft)"/>
+
+  <!-- tay phải (vẫy) -->
+  <g class="wave">
+    <line x1="458" y1="492" x2="484" y2="566" stroke="url(#cream)" stroke-width="28" stroke-linecap="round"/>
+    <line x1="484" y1="566" x2="500" y2="640" stroke="url(#cream)" stroke-width="24" stroke-linecap="round"/>
+    <rect x="468" y="552" width="32" height="22" rx="8" fill="#141414" transform="rotate(16 484 563)"/>
+    <rect x="482" y="636" width="34" height="38" rx="12" fill="url(#cream)"/>
+    <line x1="492" y1="662" x2="492" y2="672" stroke="#9c9082" stroke-width="2"/><line x1="500" y1="662" x2="500" y2="672" stroke="#9c9082" stroke-width="2"/>
+  </g>
+  <circle cx="458" cy="488" r="26" fill="url(#cream)"/>
+  <circle cx="458" cy="488" r="17" fill="none" stroke="url(#gold)" stroke-width="3"/>
+
+  <!-- cổ -->
+  <rect x="322" y="426" width="84" height="24" rx="6" fill="#141414"/>
+
+  <!-- đầu — bọc riêng để xoay quanh cổ (điểm tựa ở đáy đầu) -->
+  <g id="rdHead">
+  <path d="M60 232 C60 150 190 112 330 108 C470 104 585 150 610 250 C630 330 520 420 360 430 C200 440 60 360 60 232 Z" fill="url(#creamHead)"/>
+  <path d="M300 112 Q330 98 362 110" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round"/>
+  <!-- mô-đun tai -->
+  <circle cx="626" cy="282" r="38" fill="url(#cream)" stroke="url(#gold)" stroke-width="4"/>
+  <circle cx="626" cy="282" r="26" fill="none" stroke="#FFD27A" stroke-width="4" filter="url(#glow)"/>
+  <circle cx="626" cy="282" r="20" fill="#FFF3D6" opacity=".55"/>
+
+  <!-- mặt kính -->
+  <g transform="rotate(2 300 256)">
+    <rect x="75" y="128" width="448" height="252" rx="58" fill="url(#plate)" stroke="url(#gold)" stroke-width="5"/>
+    <rect x="84" y="137" width="430" height="234" rx="50" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="2"/>
+  </g>
+
+  <!-- mắt trái -->
+  <g class="eye" id="eyeL">
+    <circle cx="172" cy="240" r="80" fill="#6a4a1f" stroke="url(#gold)" stroke-width="6"/>
+    <circle class="eye-glow" cx="172" cy="240" r="70" fill="url(#iris)"/>
+    <circle cx="172" cy="240" r="70" fill="url(#pix)"/>
+    <g clip-path="url(#clipL)"><g class="pupil">
+      <circle cx="162" cy="238" r="40" fill="url(#pupil)"/>
+      <ellipse cx="148" cy="219" rx="11" ry="8" fill="#fff" transform="rotate(-30 148 219)"/>
+      <circle cx="180" cy="258" r="4" fill="#fff" opacity=".8"/>
+    </g></g>
+  </g>
+  <!-- mắt phải -->
+  <g class="eye" id="eyeR">
+    <circle cx="400" cy="246" r="86" fill="#6a4a1f" stroke="url(#gold)" stroke-width="6"/>
+    <circle class="eye-glow" cx="400" cy="246" r="76" fill="url(#iris)"/>
+    <circle cx="400" cy="246" r="76" fill="url(#pix)"/>
+    <g clip-path="url(#clipR)"><g class="pupil">
+      <circle cx="388" cy="243" r="44" fill="url(#pupil)"/>
+      <ellipse cx="372" cy="222" rx="12" ry="9" fill="#fff" transform="rotate(-30 372 222)"/>
+      <circle cx="408" cy="264" r="4.5" fill="#fff" opacity=".8"/>
+    </g></g>
+  </g>
+  <!-- miệng -->
+  <path d="M272 268 Q280 282 288 268 Z" fill="#C4504A"/>
+  </g><!-- /#rdHead -->
+</g>
+</g>
+
+<!-- TIA SÁNG + HẠT -->
+<g id="fx" stroke="#FF8A3D" stroke-width="3" stroke-linecap="round" fill="none">
+  <line class="streak" x1="455" y1="104" x2="478" y2="92"/>
+  <line class="streak" style="animation-delay:1.3s" x1="650" y1="132" x2="672" y2="118"/>
+  <line class="streak" style="animation-delay:2.4s" x1="780" y1="108" x2="800" y2="96"/>
+  <line class="streak" style="animation-delay:3s" x1="610" y1="368" x2="630" y2="358"/>
+</g>
+<g id="sparks" fill="#FF8A3D"></g>
+</svg>
+
+<!-- CTA: cùng nhau học điện tử → về trang chính -->
+<a class="cta" href="index.html" aria-label="Cùng nhau học điện tử với tôi — về trang chính">
+  <span class="cta__label">
+    <span class="cta__kicker">Bắt đầu hành trình</span>
+    <span class="cta__title">Cùng nhau học điện tử với tôi nhé</span>
+  </span>
+  <span class="cta__arrow" aria-hidden="true">→</span>
+</a>
+
+<script>
+(function(){
+  var svg=document.getElementById('stage');
+  var NS='http://www.w3.org/2000/svg';
+  var reduce=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- Hạt bụi nền (giữ từ bản trước, nhưng đổi sang cam trên nền đen) --- */
+  var cv=document.getElementById('dust'), ctx=cv.getContext('2d');
+  var W=0,H=0,parts=[];
+  function resizeDust(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    W=innerWidth; H=innerHeight;
+    cv.width=W*dpr; cv.height=H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function seedDust(){
+    parts=Array.from({length:70},function(){return{
+      x:Math.random()*W, y:Math.random()*H,
+      r:.6+Math.random()*1.7, v:.12+Math.random()*.45, s:Math.random()*6.28
+    }});
+  }
+  function drawDust(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i];
+      if(!reduce){
+        p.y-=p.v; p.s+=.01;
+        if(p.y<-4){p.y=H+4;p.x=Math.random()*W;}
+      }
+      ctx.globalAlpha=.22+Math.random()*.34;
+      ctx.fillStyle='#ff9a45';
+      ctx.beginPath();ctx.arc(p.x+Math.sin(p.s)*6,p.y,p.r,0,6.283);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(!reduce)requestAnimationFrame(drawDust);
+  }
+  resizeDust();seedDust();drawDust();
+  window.addEventListener('resize',function(){resizeDust();seedDust();if(reduce)drawDust();},{passive:true});
+
+  /* --- Hạt sáng trong SVG (từ file gốc): PRNG cố định để không đụng montage --- */
+  var g=document.getElementById('sparks'),i,c,s=7;
+  function rnd(){s=(s*9301+49297)%233280;return s/233280}
+  for(i=0;i<46;i++){
+    c=document.createElementNS(NS,'circle');
+    c.setAttribute('class','spark');
+    c.setAttribute('cx',(40+rnd()*780).toFixed(0));
+    c.setAttribute('cy',(180+rnd()*620).toFixed(0));
+    c.setAttribute('r',(1.2+rnd()*2.6).toFixed(1));
+    c.style.animationDuration=(4+rnd()*5).toFixed(1)+'s';
+    c.style.animationDelay=(-rnd()*8).toFixed(1)+'s';
+    g.appendChild(c);
+  }
+
+  /* --- Đầu tự nghiêng nhẹ, liên tục (idle) ---
+     Chuyển động sine mượt, không đổi hướng đột ngột: đầu nghiêng qua lại chậm
+     như robot đang suy nghĩ. Khi có chuột/chạm thì hướng nhìn ưu tiên theo đó,
+     nhưng vẫn giữ một chút nghiêng nền để không bị cứng. */
+  var pupils=svg.querySelectorAll('.pupil');
+  var head=document.getElementById('rdHead');
+  var pointer={x:null,y:null};
+  var t0=performance.now();
+  var curNX=0,curNY=0;   // hướng hiện tại (để lerp giữa idle và pointer)
+
+  function applyGaze(nx,ny,tilt){
+    // mắt: dịch nhẹ theo hướng nhìn; đầu: nghiêng nền + đuôi theo hướng (nhỏ hơn mắt)
+    var ex=(nx*12).toFixed(1), ey=(ny*8).toFixed(1);
+    for(var j=0;j<pupils.length;j++)pupils[j].style.transform='translate('+ex+'px,'+ey+'px)';
+    var hx=(nx*6).toFixed(1), hy=(ny*3).toFixed(1), rot=(tilt+nx*2.2).toFixed(2);
+    head.style.transform='translate('+hx+'px,'+hy+'px) rotate('+rot+'deg)';
+  }
+
+  function tick(now){
+    var t=(now-t0)/1000;
+    // nghiêng nền: dao động chậm, chu kỳ ~5.2s, biên độ ~2.2° (rất nhẹ)
+    var tilt=Math.sin(t*1.2)*2.2;
+
+    var targetNX=0,targetNY=0;
+    if(pointer.x!==null){
+      var r=svg.getBoundingClientRect();
+      var cx=r.left+r.width*0.4, cy=r.top+r.height*0.23;
+      var dx=pointer.x-cx, dy=pointer.y-cy, d=Math.hypot(dx,dy)||1;
+      var k=Math.min(1,d/(r.width*0.5));
+      targetNX=(dx/d*k); targetNY=(dy/d*k);
+    }else{
+      // mắt cũng đung đưa nhẹ cùng nhịp nghiêng, không đứng yên
+      targetNX=Math.sin(t*0.7+0.8)*0.22;
+      targetNY=Math.sin(t*0.9)*0.12;
+    }
+    // lerp để chuyển mượt giữa idle và pointer
+    curNX+=(targetNX-curNX)*0.06;
+    curNY+=(targetNY-curNY)*0.06;
+    applyGaze(curNX,curNY,tilt);
+    requestAnimationFrame(tick);
+  }
+  if(!reduce) requestAnimationFrame(tick);
+
+  window.addEventListener('pointermove',function(e){pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});
+  window.addEventListener('pointerleave',function(){pointer.x=null;pointer.y=null});
+  // chạm trên mobile: nhìn theo điểm chạm rồi trở về idle sau 1.4s
+  window.addEventListener('pointerdown',function(e){
+    pointer.x=e.clientX;pointer.y=e.clientY;
+    clearTimeout(window.__rdTouchTimer);
+    window.__rdTouchTimer=setTimeout(function(){pointer.x=null;pointer.y=null},1400);
+  },{passive:true});
+
+  /* --- Chớp mắt (giữ nguyên logic gốc) --- */
+  var eyes=svg.querySelectorAll('.eye');
+  function blink(){
+    for(var j=0;j<eyes.length;j++)eyes[j].classList.add('blink');
+    setTimeout(function(){for(var j=0;j<eyes.length;j++)eyes[j].classList.remove('blink')},120);
+    setTimeout(blink,2200+Math.random()*3000);
+  }
+  if(!reduce)setTimeout(blink,1800);
+})();
+</script>
+</body>
+</html>

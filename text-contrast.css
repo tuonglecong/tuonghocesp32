@@ -1,0 +1,366 @@
+/* ============================================================
+   text-contrast.css — HỆ THỐNG MÀU CHỮ DỄ ĐỌC (WCAG AA/AAA)
+   ------------------------------------------------------------
+   Nạp CUỐI CÙNG (sau glass-nav.css). Chỉ đổi MÀU + ĐỘ ĐẬM,
+   không đổi bố cục, nội dung hay chức năng.
+
+   BẢNG TƯƠNG PHẢN ĐO ĐƯỢC (nền kem #fbf8f3)
+     --text-main          #1a1410   → 17.2 : 1   (AAA, chữ thường)
+     --text-secondary     #4a3a2a   → 10.3 : 1   (AAA, chữ phụ)
+     --text-accent        #8a4509   →  6.75 : 1  (AA+, nhấn)
+     --text-accent-strong #6b3506   →  9.28 : 1  (nhấn mạnh / hover)
+
+   Quy ước dùng:
+     · Chữ nội dung  → --text-main
+     · Ghi chú nhỏ   → --text-secondary
+     · Số thứ tự, tên chặng, từ khoá, link, nút → --text-accent
+     · Hover / đang chọn / tiêu đề bảng → --text-accent-strong
+   ============================================================ */
+
+:root{
+  /* ---------- Bộ biến chính ---------- */
+  --text-main:#1a1410;
+  --text-secondary:#1A1A1A;
+  --text-accent:#1A1A1A;
+  --text-accent-strong:#1A1A1A;
+
+  /* ---------- Bộ biến cho nền tối (panel mô phỏng, code, hero) ---------- */
+  --text-on-dark:#f2ede4;
+  --text-on-dark-2:#d7cfc2;
+  --text-accent-on-dark:#f0b26b;   /* 8.1 : 1 trên #12213c */
+  --text-link-on-dark:#9fd0ea;
+
+  /* ---------- Ghi đè token cũ của site ---------- */
+  --ink:#1a1410;
+  --ink-2:#1a1410;
+  --ink-3:#1A1A1A;
+  --accent:#8a4509;
+  --accent-soft:rgba(138,69,9,.10);
+  --line:rgba(70,50,30,.18);
+  --line-2:rgba(70,50,30,.30);
+
+  /* ---------- Token riêng cho thanh tab kính ---------- */
+  --gn-ink:#1a1410;
+  --gn-ink-dim:#1A1A1A;
+  --gn-accent-deep:#1A1A1A;
+}
+
+/* ============================================================
+   1. CHỮ NỘI DUNG — đen đậm, gần như tuyệt đối
+   ============================================================ */
+html:not(#__flat):not(#__zz) body:not(#__flat){
+  color:var(--text-main);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) p,
+html:not(#__flat):not(#__zz) body:not(#__flat) li,
+html:not(#__flat):not(#__zz) body:not(#__flat) td,
+html:not(#__flat):not(#__zz) body:not(#__flat) dd,
+html:not(#__flat):not(#__zz) body:not(#__flat) blockquote,
+html:not(#__flat):not(#__zz) body:not(#__flat) .wrap p,
+html:not(#__flat):not(#__zz) body:not(#__flat) .wrap li{
+  color:var(--text-main);
+}
+
+/* chữ phụ: ghi chú, chú thích, caption, metadata */
+html:not(#__flat):not(#__zz) body:not(#__flat) small,
+html:not(#__flat):not(#__zz) body:not(#__flat) .hint-line,
+html:not(#__flat):not(#__zz) body:not(#__flat) .figcap,
+html:not(#__flat):not(#__zz) body:not(#__flat) .note,
+html:not(#__flat):not(#__zz) body:not(#__flat) .meta,
+html:not(#__flat):not(#__zz) body:not(#__flat) .sub,
+html:not(#__flat):not(#__zz) body:not(#__flat) .rm-time,
+html:not(#__flat):not(#__zz) body:not(#__flat) .demo-title,
+html:not(#__flat):not(#__zz) body:not(#__flat) .lp-sub{
+  color:var(--text-secondary);
+}
+
+/* tiêu đề: giữ đen, tăng độ đậm thay vì đổi màu */
+html:not(#__flat):not(#__zz) body:not(#__flat) h1,
+html:not(#__flat):not(#__zz) body:not(#__flat) h2,
+html:not(#__flat):not(#__zz) body:not(#__flat) h3,
+html:not(#__flat):not(#__zz) body:not(#__flat) h4,
+html:not(#__flat):not(#__zz) body:not(#__flat) h5,
+html:not(#__flat):not(#__zz) body:not(#__flat) h6{
+  color:var(--text-main);
+}
+
+/* ============================================================
+   2. ĐIỂM NHẤN — nâu đậm thay cho cam nhạt
+   ============================================================ */
+/* liên kết trong bài đọc (không đụng tới nút trên nền tối) */
+html:not(#__flat):not(#__zz) body:not(#__flat) .wrap a:not(.btn):not(.bigbtn):not(.tbtn),
+html:not(#__flat):not(#__zz) body:not(#__flat) main a:not(.btn):not(.bigbtn):not(.tbtn){
+  color:var(--text-accent);
+  text-decoration-color:rgba(138,69,9,.45);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .wrap a:not(.btn):hover{
+  color:var(--text-accent-strong);
+}
+
+/* từ khoá / công thức / giá trị nhấn */
+html:not(#__flat):not(#__zz) body:not(#__flat) .wrap b,
+html:not(#__flat):not(#__zz) body:not(#__flat) .wrap strong,
+html:not(#__flat):not(#__zz) body:not(#__flat) .demo-val,
+html:not(#__flat):not(#__zz) body:not(#__flat) .scene-val,
+html:not(#__flat):not(#__zz) body:not(#__flat) .figcap b,
+html:not(#__flat):not(#__zz) body:not(#__flat) .roadmap-head .rp,
+html:not(#__flat):not(#__zz) body:not(#__flat) .mod-title .k,
+html:not(#__flat):not(#__zz) body:not(#__flat) .survey .sk,
+html:not(#__flat):not(#__zz) body:not(#__flat) .foot-card .rl{
+  color:var(--text-accent);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .wrap b,
+html:not(#__flat):not(#__zz) body:not(#__flat) .wrap strong{
+  color:var(--text-accent-strong);
+  font-weight:700;
+}
+
+/* mã trong dòng + công thức */
+html:not(#__flat):not(#__zz) body:not(#__flat) .wrap code:not(pre code),
+html:not(#__flat):not(#__zz) body:not(#__flat) td code,
+html:not(#__flat):not(#__zz) body:not(#__flat) code.inl{
+  color:var(--text-accent);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .formula{
+  color:var(--text-main);
+  background:rgba(138,69,9,.07);
+  border-color:rgba(138,69,9,.34);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .formula b,
+html:not(#__flat):not(#__zz) body:not(#__flat) .formula strong{
+  color:var(--text-accent-strong);
+}
+
+/* ============================================================
+   3. BẢNG — tiêu đề nâu đậm, nội dung đen, nền nhạt hơn
+   ============================================================ */
+html:not(#__flat):not(#__zz) body:not(#__flat) table{
+  background:#fffdf9;
+  border-color:rgba(70,50,30,.22);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) thead th,
+html:not(#__flat):not(#__zz) body:not(#__flat) th{
+  color:var(--text-accent-strong);
+  font-weight:700;
+  background:#f7f1e7;
+  border-color:rgba(70,50,30,.20);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) td{
+  border-color:rgba(70,50,30,.14);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) tbody tr:nth-child(even){
+  background:rgba(138,69,9,.035);
+}
+
+/* ============================================================
+   4. NHÃN / PILL / TRẠNG THÁI — đủ tương phản
+   ============================================================ */
+html:not(#__flat):not(#__zz) body:not(#__flat) .pill.ok{
+  color:#14603a;
+  background:rgba(20,96,58,.13);
+  border-color:rgba(20,96,58,.34);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .pill.bad{
+  color:#8f1d12;
+  background:rgba(143,29,18,.12);
+  border-color:rgba(143,29,18,.32);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .pill.warn,
+html:not(#__flat):not(#__zz) body:not(#__flat) .st.s4{
+  color:#7a4a00;
+  background:rgba(163,99,0,.14);
+  border-color:rgba(163,99,0,.34);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .pill.info{
+  color:#5a3c12;
+  background:rgba(138,69,9,.10);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .chip.hw,
+html:not(#__flat):not(#__zz) body:not(#__flat) .chip.acc{
+  color:var(--text-accent);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .note b,
+html:not(#__flat):not(#__zz) body:not(#__flat) .note strong{
+  color:var(--text-accent-strong);
+}
+
+/* ============================================================
+   4b. HỘP HTTP (reqline) VÀ NHÃN TRẠNG THÁI
+   .reqline vốn là hộp tối mờ nằm trong thẻ demo sáng → đổi sang
+   nền giấy sáng để chữ đọc rõ, đồng bộ với bảng.
+   ============================================================ */
+html:not(#__flat):not(#__zz) body:not(#__flat) .reqline{
+  background:#f7f2e8;
+  border-color:rgba(70,50,30,.20);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .reqline .u{
+  color:var(--text-main);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .st.s2{
+  color:#14603a;
+  background:rgba(20,96,58,.13);
+  font-weight:700;
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .st.s4{
+  color:#7a4a00;
+  background:rgba(163,99,0,.15);
+  font-weight:700;
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .st.s5{
+  color:#8f1d12;
+  background:rgba(143,29,18,.13);
+  font-weight:700;
+}
+/* huy hiệu chặng M0..M11: nền nâu đậm hơn để chữ trắng đủ tương phản */
+html:not(#__flat):not(#__zz) body:not(#__flat) .mod-num{
+  background:var(--text-accent);
+  color:#fff;
+}
+
+/* ============================================================
+   5. KHỐI CODE TỐI — chữ sáng, token rõ
+   ============================================================ */
+html:not(#__flat):not(#__zz) body:not(#__flat) details.codebox{
+  background:#0b1224;
+  border-color:rgba(160,190,235,.26);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) details.codebox>summary{
+  color:#a8d8ef;
+  background:rgba(120,160,220,.14);
+  border-color:rgba(160,190,235,.22);
+  font-weight:700;
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) details.codebox>summary::before{
+  color:#7fd6c4;
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .codeblock,
+html:not(#__flat):not(#__zz) body:not(#__flat) pre{
+  background:#0b1224;
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) pre code,
+html:not(#__flat):not(#__zz) body:not(#__flat) .codeblock code{
+  color:#e7eefb;
+}
+/* token JSON / code — trước đây bị luật màu chung của theme ghi đè */
+html:not(#__flat):not(#__zz) body:not(#__flat) .json{
+  color:#cdd8ea;
+  background:#0c1424;
+  border-color:rgba(160,190,235,.26);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .json .jk,
+html:not(#__flat):not(#__zz) body:not(#__flat) .jk{
+  color:#ffb27a;
+  font-weight:600;
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .json .jv,
+html:not(#__flat):not(#__zz) body:not(#__flat) .jv{
+  color:#ffd08a;
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .json .jn,
+html:not(#__flat):not(#__zz) body:not(#__flat) .jn{
+  color:#8ff0b6;
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .json{
+  color:#cdd8ea;
+}
+/* token cú pháp C++ */
+html:not(#__flat):not(#__zz) body:not(#__flat) pre .k{color:#ffab6b}
+html:not(#__flat):not(#__zz) body:not(#__flat) pre .s{color:#ffd08a}
+html:not(#__flat):not(#__zz) body:not(#__flat) pre .c{color:#93a8c9}
+html:not(#__flat):not(#__zz) body:not(#__flat) pre .p{color:#f0c79a}
+html:not(#__flat):not(#__zz) body:not(#__flat) pre .n{color:#8ff0b6}
+
+/* ô bảng HTTP: POST / 200 — trước đây nâu trên nền xám */
+html:not(#__flat):not(#__zz) body:not(#__flat) .m{
+  color:var(--text-accent-strong);
+  background:rgba(138,69,9,.10);
+  font-weight:700;
+}
+
+/* ============================================================
+   6. SỬA LỖI "CHỮ TRẮNG TRÊN NỀN SÁNG" (vô hình)
+   ============================================================ */
+#m11life,
+#m10srvVal{
+  color:var(--text-accent-strong);
+  text-shadow:none;
+}
+#m11lifeSub{
+  color:var(--text-secondary);
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .sidebar a.active{
+  color:var(--text-accent-strong);
+}
+
+/* huy hiệu số chặng: nền nâu đậm để chữ trắng đủ 6.7 : 1 */
+html:not(#__flat):not(#__zz) body:not(#__flat) .rm-dot i,
+html:not(#__flat):not(#__zz) body:not(#__flat) .rm-item .rm-dot i{
+  background:var(--text-accent);
+  border-color:var(--text-accent);
+  color:#fff;
+}
+
+/* ============================================================
+   6b. MÀN HÌNH MỞ ĐẦU (nền tối #050403) — chữ phải sáng
+   ============================================================ */
+html:not(#__flat):not(#__zz) body:not(#__flat) #rdIntro .rd-cta,
+html:not(#__flat):not(#__zz) body:not(#__flat) #rdIntro .rd-cta__title,
+html:not(#__flat):not(#__zz) body:not(#__flat) #rdIntro .rd-cta__label{
+  color:#f4efe9;
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) #rdIntro .rd-cta__kicker{
+  color:#ffb15c;
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) #rdIntro .rd-hint{
+  color:#a99d8f;
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) #rdIntro .rd-cta__arrow{
+  color:#ffb15c;
+}
+
+/* ============================================================
+   7. BẢNG ĐIỀU KHIỂN MÔ PHỎNG
+   Giao diện kính nằm trong index.html (token --glass-* / --lab-*),
+   text-contrast.css không ép màu/ nền để slider, nút và readout
+   dùng đúng token và animation đổi màu.
+   ============================================================ */
+
+/* ============================================================
+   8. THANH TAB KÍNH — mã chặng đang chọn đậm hơn
+   ============================================================ */
+html:not(#__flat):not(#__zz) body:not(#__flat) .sidebar nav#toc > a.active .num{
+  color:var(--text-accent);
+  -webkit-text-fill-color:var(--text-accent) !important;
+}
+html:not(#__flat):not(#__zz) body:not(#__flat) .sidebar nav#toc > a.active{
+  color:var(--text-accent-strong);
+  -webkit-text-fill-color:var(--text-accent-strong) !important;
+}
+
+/* ============================================================
+   9. CHẾ ĐỘ TỐI (nếu bật sau này bằng data-theme="dark")
+   ============================================================ */
+html[data-theme="dark"]{
+  --text-main:#f4efe6;
+  --text-secondary:#cec6b8;
+  --text-accent:#f0b26b;
+  --text-accent-strong:#ffd7a8;
+
+  --ink:#f4efe6;
+  --ink-2:#ece5da;
+  --ink-3:#cec6b8;
+  --accent:#f0b26b;
+  --line:rgba(240,230,215,.16);
+  --line-2:rgba(240,230,215,.28);
+}
+html[data-theme="dark"] body{
+  background:#12100e;
+  color:#f4efe6;
+}
+html[data-theme="dark"] body :not(#__flat):where(p,li,td,dd,blockquote,h1,h2,h3,h4,h5,h6){
+  color:#f4efe6;
+}
+html[data-theme="dark"] .wrap code:not(pre code),
+html[data-theme="dark"] .wrap a{
+  color:#f0b26b;
+}

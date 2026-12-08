@@ -1,0 +1,363 @@
+/* ============================================================
+   glass-nav.css — THANH TAB "LIQUID GLASS" (kiểu iOS 26)
+   ------------------------------------------------------------
+   Chỉ đổi giao diện, KHÔNG đổi nội dung / thứ tự / chức năng.
+   File này nạp CUỐI CÙNG nên thắng các lớp theme phía trước.
+   Mọi tên đều có tiền tố gn- / --gn- để dễ tìm & dễ gỡ.
+
+   BẢNG BIẾN NHANH (sửa ở :root bên dưới)
+     --gn-blur        độ mờ hậu cảnh   (20px  → càng lớn càng đục)
+     --gn-tint        độ trong của kính (0.20  → 0.10 trong hơn)
+     --gn-saturate    độ bão hoà màu   (180%)
+     --gn-radius      bo góc thanh      (999px = viên thuốc)
+     --gn-top         khoảng cách mép trên khi dính
+     --gn-ease-slide  nhịp trượt của "viên kính" đang chọn
+   ============================================================ */
+
+:root {
+  /* ---------- Màu thương hiệu ---------- */
+  --gn-accent: #c2610c;                 /* cam chủ đạo */
+  --gn-accent-deep: #1A1A1A;            /* cam đậm cho chữ đang chọn (đủ tương phản) */
+  --gn-accent-rgb: 194, 97, 12;
+  --gn-ink: #3a2a1a;                    /* chữ thường: nâu đậm, đủ tương phản */
+  --gn-ink-dim: #6b5641;                /* mã 00/M0/M1… mờ hơn tên mục */
+
+  /* ---------- Kính ---------- */
+  --gn-blur: 20px;
+  --gn-blur-thin: 8px;                  /* lớp kính mỏng của viên đang chọn */
+  --gn-saturate: 180%;
+  --gn-tint: rgba(255, 255, 255, 0.20); /* 0.18 – 0.25 theo yêu cầu */
+  --gn-tint-strong: rgba(255, 255, 255, 0.30);
+  --gn-border: rgba(255, 255, 255, 0.55);
+  --gn-hi: inset 0 1px 0 rgba(255, 255, 255, 0.60);
+  --gn-lo: inset 0 -1px 0 rgba(255, 255, 255, 0.10);
+  --gn-shadow: 0 10px 30px rgba(74, 50, 30, 0.16), 0 2px 8px rgba(74, 50, 30, 0.08);
+  --gn-shadow-up: 0 14px 38px rgba(74, 50, 30, 0.20), 0 3px 10px rgba(74, 50, 30, 0.10);
+
+  /* ---------- Mục thường ---------- */
+  --gn-item-hover: rgba(255, 255, 255, 0.25);
+
+  /* ---------- Mục đang chọn (viên kính cam) ---------- */
+  --gn-sel-bg: rgba(255, 140, 40, 0.25);
+  --gn-sel-border: rgba(255, 170, 90, 0.75);
+  --gn-sel-glow:
+    0 4px 18px rgba(var(--gn-accent-rgb), 0.30),
+    0 1px 4px rgba(var(--gn-accent-rgb), 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.60),
+    inset 0 -1px 0 rgba(var(--gn-accent-rgb), 0.16);
+
+  /* ---------- Hình khối & chuyển động ---------- */
+  --gn-radius: 999px;
+  --gn-radius-item: 999px;
+  --gn-top: 12px;
+  --gn-gap: 4px;
+  --gn-pad: 6px;
+  --gn-dur: 0.25s;
+  --gn-ease: cubic-bezier(0.34, 1.56, 0.64, 1); /* bật nhẹ kiểu lò xo */
+  --gn-ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --gn-ease-slide: 0.38s;
+}
+
+/* ============================================================
+   0. NỀN PHÍA SAU — để kính có thứ để "khúc xạ"
+   Nền kem phẳng cũ → kem + 3 quầng màu mờ (cam / hồng đào / vàng)
+   ============================================================ */
+html body:not(#__flat)::before {
+  background:
+    radial-gradient(60vw 44vh at 14% 4%,  rgba(255, 150, 70, 0.22) 0%, transparent 62%),
+    radial-gradient(52vw 40vh at 88% 10%, rgba(255, 126, 96, 0.18) 0%, transparent 64%),
+    radial-gradient(64vw 46vh at 62% 96%, rgba(255, 205, 110, 0.22) 0%, transparent 66%),
+    radial-gradient(46vw 38vh at 6% 78%,  rgba(255, 168, 120, 0.14) 0%, transparent 68%),
+    linear-gradient(180deg, #fdfbf7 0%, #f7f2ea 55%, #f1eade 100%);
+  animation: none !important;
+  filter: none;
+}
+
+/* ============================================================
+   1. CLASS DÙNG CHUNG — thêm ".glass" vào card / header / popup
+      để tất cả cùng một chất liệu kính.
+   ============================================================ */
+.glass {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--gn-tint);
+  background-image: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.50) 0%,
+    rgba(255, 255, 255, 0) 38%,
+    rgba(255, 255, 255, 0) 64%,
+    rgba(255, 255, 255, 0.16) 100%);
+  border: 1px solid var(--gn-border);
+  border-radius: 20px;
+  box-shadow: var(--gn-shadow), var(--gn-hi), var(--gn-lo);
+  backdrop-filter: blur(var(--gn-blur)) saturate(var(--gn-saturate));
+  -webkit-backdrop-filter: blur(var(--gn-blur)) saturate(var(--gn-saturate));
+}
+.glass--pill { border-radius: var(--gn-radius); }
+
+/* ============================================================
+   2. THANH TAB — khung kính
+   Mobile (≤900px): thanh viên thuốc nổi, dính cách mép 12px.
+   Desktop: giữ nguyên cột dọc, chỉ khoác thêm chất liệu kính.
+   ============================================================ */
+
+/* --- 2a. Mobile / tablet: thanh tab ngang dạng viên thuốc --- */
+@media (max-width: 900px) {
+  html:not(#__flat) body:not(#__flat) .layout > .sidebar {
+    position: sticky !important;
+    top: var(--gn-top) !important;
+    z-index: 90 !important;
+
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 12px 10px !important;
+    padding: var(--gn-pad);
+
+    /* kính: nền + vệt phản chiếu chéo + viền sáng */
+    background-color: var(--gn-tint) !important;
+    background-image: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0) 38%,
+      rgba(255, 255, 255, 0) 62%,
+      rgba(255, 255, 255, 0.18) 100%);
+    border: 1px solid var(--gn-border);
+    border-radius: var(--gn-radius);
+    box-shadow: var(--gn-shadow), var(--gn-hi), var(--gn-lo);
+
+    backdrop-filter: blur(var(--gn-blur)) saturate(var(--gn-saturate));
+    -webkit-backdrop-filter: blur(var(--gn-blur)) saturate(var(--gn-saturate));
+
+    overflow: visible !important;
+    transition: box-shadow var(--gn-dur) var(--gn-ease-soft),
+                background-color var(--gn-dur) var(--gn-ease-soft) !important;
+  }
+
+  /* thanh kính là khung, không tự phóng to khi hover */
+  html:not(#__flat) body:not(#__flat) .layout > .sidebar:hover,
+  html:not(#__flat) body:not(#__flat) .layout > .sidebar:active {
+    transform: none !important;
+  }
+  html:not(#__flat) body:not(#__flat) .layout > .sidebar:hover {
+    box-shadow: var(--gn-shadow-up), var(--gn-hi), var(--gn-lo);
+  }
+
+  /* khung cuộn ngang bên trong */
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: var(--gn-gap);
+
+    /* padding âm để quầng sáng của viên đang chọn không bị cắt */
+    padding: 4px 2px !important;
+    margin: -4px -2px !important;
+
+    border: 0;
+    background: none;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scroll-padding-inline: 12px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  /* --- 2b. Từng mục --- */
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a {
+    position: relative !important;
+    z-index: 1;
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px;
+
+    padding: 7px 12px;
+    margin: 0 !important;
+    border: 1px solid transparent;   /* giữ chỗ, tránh nhảy layout */
+    border-radius: var(--gn-radius-item) !important;
+    white-space: nowrap !important;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--gn-ink);
+    -webkit-text-fill-color: currentColor !important;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+    text-decoration: none !important;
+
+    transition: background-color var(--gn-dur) var(--gn-ease-soft),
+                color var(--gn-dur) var(--gn-ease-soft),
+                transform var(--gn-dur) var(--gn-ease-soft),
+                box-shadow var(--gn-dur) var(--gn-ease-soft) !important;
+  }
+
+  /* mã chặng: monospace, nhỏ và mờ hơn tên */
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a .num {
+    min-width: 0 !important;
+    margin: 0 1px 0 0 !important;
+    font-family: ui-monospace, Consolas, "SF Mono", Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--gn-ink-dim);
+    -webkit-text-fill-color: var(--gn-ink-dim) !important;
+    opacity: 1;
+    transition: color var(--gn-dur) var(--gn-ease-soft),
+                opacity var(--gn-dur) var(--gn-ease-soft) !important;
+  }
+
+  /* hover: kính trắng mờ + nhấc nhẹ */
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a:hover,
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a:focus-visible {
+    color: var(--gn-ink);
+    -webkit-text-fill-color: currentColor !important;
+    background-color: var(--gn-item-hover);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: var(--gn-hi), 0 2px 8px rgba(74, 50, 30, 0.10);
+    transform: translateY(-1px) !important;
+    outline: none;
+  }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a:hover .num,
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a:focus-visible .num {
+    color: var(--gn-ink);
+    -webkit-text-fill-color: var(--gn-ink) !important;
+  }
+
+  /* mục đang chọn: bỏ gạch chân cũ, dùng viên kính cam */
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a.active {
+    color: var(--gn-accent-deep);
+    -webkit-text-fill-color: var(--gn-accent-deep) !important;
+    font-weight: 600;
+
+    background-color: var(--gn-sel-bg);
+    background-image: none;
+    border: 1px solid var(--gn-sel-border);
+    border-radius: var(--gn-radius-item);
+    box-shadow: var(--gn-sel-glow);
+    text-decoration: none !important;
+  }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a.active .num {
+    color: var(--gn-accent);
+    -webkit-text-fill-color: var(--gn-accent) !important;
+    opacity: 1;
+  }
+
+  /* Khi JS chạy được: viên kính do #toc .gn-pill vẽ và TRƯỢT,
+     nên tắt nền của .active để không bị "hai viên" chồng nhau. */
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc.gn-has-pill > a.active {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+}
+
+/* --- 2c. Viên kính trượt (do glass-nav.js chèn vào) --- */
+#toc.gn-no-anim .gn-pill { transition: none !important; }
+
+@media (min-width: 901px) {
+  #toc .gn-pill { display: none; }
+}
+
+/* ============================================================
+   3. DESKTOP (>900px): cột mục lục — cùng chất liệu, cùng điểm nhấn
+   ============================================================ */
+@media (min-width: 901px) {
+  html body :not(#__flat):not(#__flat) .sidebar {
+    background-color: rgba(255, 255, 255, 0.34);
+    background-image: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.10) 40%,
+      rgba(255, 255, 255, 0.22) 100%);
+    border-right: 1px solid var(--gn-border);
+    box-shadow: var(--gn-hi), 1px 0 0 rgba(74, 50, 30, 0.05);
+    backdrop-filter: blur(var(--gn-blur)) saturate(var(--gn-saturate));
+    -webkit-backdrop-filter: blur(var(--gn-blur)) saturate(var(--gn-saturate));
+  }
+
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a {
+    border-radius: 10px;
+    border-left: 0;
+    transition: background-color var(--gn-dur) var(--gn-ease-soft),
+                color var(--gn-dur) var(--gn-ease-soft),
+                transform var(--gn-dur) var(--gn-ease-soft) !important;
+  }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a:hover {
+    background-color: var(--gn-item-hover);
+    transform: translateX(2px) !important;
+  }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a.active {
+    background-color: var(--gn-sel-bg);
+    border: 1px solid var(--gn-sel-border);
+    box-shadow: var(--gn-sel-glow);
+    color: var(--gn-accent-deep);
+    -webkit-text-fill-color: var(--gn-accent-deep) !important;
+  }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a.active .num {
+    color: var(--gn-accent);
+    -webkit-text-fill-color: var(--gn-accent) !important;
+  }
+}
+
+/* ============================================================
+   4. FALLBACK — trình duyệt không có backdrop-filter
+   ============================================================ */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  html:not(#__flat) body:not(#__flat) .layout > .sidebar,
+  html body :not(#__flat):not(#__flat) .sidebar {
+    background-color: rgba(252, 249, 243, 0.94);
+    background-image: none;
+  }
+  #toc .gn-pill {
+    background-color: rgba(255, 176, 122, 0.55);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Giảm trong suốt (Windows/macOS accessibility) */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  html:not(#__flat) body:not(#__flat) .layout > .sidebar,
+  html body :not(#__flat):not(#__flat) .sidebar {
+    background-color: rgba(252, 249, 243, 0.96);
+    background-image: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ============================================================
+   5. TÔN TRỌNG prefers-reduced-motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html body :not(#__flat):not(#__flat) .sidebar,
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a,
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a .num,
+  #toc .gn-pill {
+    transition: none !important;
+    transform: none !important;
+  }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a:hover,
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc > a:focus-visible {
+    transform: none !important;
+  }
+  html body :not(#__flat):not(#__flat) .sidebar nav#toc { scroll-behavior: auto; }
+}
+
+/* In / PDF: giữ nguyên như cũ (thanh tab bị ẩn) */
+@media print {
+  #toc .gn-pill { display: none !important; }
+}

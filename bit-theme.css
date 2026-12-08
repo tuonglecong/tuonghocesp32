@@ -1,0 +1,678 @@
+/* ============================================================
+   bit-theme.css — THEME "TRANG GIẤY" cho toàn site
+   Nạp SAU mọi CSS khác. Mục tiêu: đơn giản, sáng, dễ đọc —
+   không kính lỏng, không phát sáng, không màu mè.
+   Chỉ 2 nút ở thanh trên giữ lại chút kính.
+
+   1. Token giấy
+   2. Nền + tắt mọi hiệu ứng (blur, animation, glow)
+   3. Chữ
+   4. Mặt phẳng giấy (card, panel, topbar, sidebar)
+   5. 2 nút thanh trên — giữ kính nhẹ
+   6. Khối code: nền tối kiểu VS Code
+   7. Nút & trạng thái active
+   8. Bo góc phẳng
+   9. Màn hình hẹp
+   ============================================================ */
+
+/* ============================================================
+   1. TOKEN GIẤY
+   ============================================================ */
+:root{
+  --bg-0:#fbf8f3; --bg-1:#f6f1e9; --bg-2:#efe8dc; --bg-3:#e7dfd1;
+  --ink:#1f1812; --ink-2:#4a3b2e; --ink-3:#77675a;
+  --line:rgba(70,50,30,.13); --line-2:rgba(70,50,30,.26);
+  --glass:rgba(255,255,255,.9); --glass-2:rgba(255,255,255,.7);
+
+  /* chỉ 1 màu nhấn duy nhất */
+  --accent:#c2611a; --accent-soft:rgba(194,97,26,.08);
+  --sky:#c2611a; --mint:#a86a2a; --cyan:#9b6a2e; --indigo:#8d6330;
+  --violet:#b07436; --amber:#c98b2e; --rose:#c16a45; --lime:#a9803a;
+  --ok:#2f8f5b; --bad:#c0493a;
+
+  /* token kính (giữ cho các rule cũ còn sót) */
+  --glass-tint:rgba(255,255,255,.92);
+  --glass-tint-strong:#fff;
+  --glass-edge:rgba(70,50,30,.16);
+  --glass-edge-soft:rgba(70,50,30,.11);
+  --glass-sheen:none;
+  --glass-depth:none;
+  --glass-shadow:none;
+}
+
+/* ============================================================
+   2. NỀN + TẮT HIỆU ỨNG
+   (:not(#__flat) chỉ dùng để tăng độ ưu tiên, không phần tử nào có id này)
+   ============================================================ */
+html{color-scheme:light!important}
+
+html:not(#__flat){background:#fbf8f3}
+html body:not(#__flat){background:#fbf8f3;color:var(--ink)}
+
+/* nền giấy: phẳng, không quầng sáng, không chuyển động */
+html body:not(#__flat)::before{
+  background:linear-gradient(180deg,#fdfbf7 0%,#f7f2ea 55%,#f1eade 100%);
+  animation:none!important;filter:none;
+}
+html body:not(#__flat)::after{display:none!important}   /* bỏ lưới chấm */
+
+/* các canvas trang trí nền: tắt hoàn toàn (web sáng, không hiệu ứng) */
+#stars, #motes, #fx, #glitter{ display:none !important; }
+
+/* TẮT TOÀN BỘ backdrop-filter (kính lỏng) — trừ 2 nút ở mục 5 */
+html body *:not(#__flat):not(.topbar .tbtn){
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+/* tắt mọi animation trang trí (nhịp, chớp, đuổi sáng) — trừ phần intro */
+html body *:not(.bi-robot):not(.bi-btn):not(.bi-dust):not(.bi-dust i):not(.bi-caret):not(.bi-core):not(.bi-tip):not(.spinner):not(.spin):not(.mod-head):not(.mod-num):not(.mod-title):not(.donebtn):not(#rdIntro *){
+  animation:none!important;
+}
+/* bỏ mọi viền sáng / đổ bóng màu */
+html body :not(#__flat):is(.btn,.bigbtn,.tbtn,.donebtn,.copybtn,.bstat,.hstat,.chip,.rp,.rm-time,.badge,.toast,.mod-num,.rm-dot i){
+  box-shadow:none;
+  text-shadow:none;
+}
+/* gộp màu nhấn theo module về 1 màu */
+html body :not(#__flat):is(.module,.adv-chapter,.lab-sec,.lb-sec){--acc:#c2611a!important}
+
+/* ============================================================
+   3. CHỮ
+   ============================================================ */
+html{font-size:17px}
+
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:1rem;
+  font-weight:400;
+  line-height:1.82;
+  letter-spacing:.002em;
+  color:var(--ink);
+}
+
+/* màu chữ chung */
+html body :not(#__flat):where(h1,h2,h3,h4,h5,p,li,b,strong,em,span,td,th,label,small,summary,a,button):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *):not(.adv-proj):not(.adv-proj *){
+  color:var(--ink-2);
+}
+html body :not(#__flat):where(h1,h2,h3,h4,h5):not(.lb-code *):not(.term *):not(.codeblock *):not(#bitIntro *){
+  color:#191209;
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-weight:800;
+  line-height:1.28;
+  letter-spacing:-.018em;
+}
+html body :not(#__flat):where(p,li,.lead,.lc-sub,.sim-note):not(.lb-code *):not(.term *):not(.codeblock *):not(#bitIntro *){
+  font-weight:400;
+  line-height:1.8;
+}
+html body :not(#__flat) h2{font-size:1.72rem;margin:0 0 14px!important}
+html body :not(#__flat) h3{font-size:1.16rem;margin:32px 0 10px!important}
+html body :not(#__flat) h4{font-size:1.02rem;margin:24px 0 8px!important}
+html body :not(#__flat) p{margin:0 0 16px!important;line-height:1.82}
+html body :not(#__flat) li{margin:8px 0!important;line-height:1.8}
+html body :not(#__flat) ul,html body :not(#__flat) ol{margin:0 0 18px!important;padding-left:24px}
+html body :not(#__flat) strong,html body :not(#__flat) b{font-weight:700;color:#14100b}
+html body :not(#__flat) a{color:#a4520d}
+html body :not(#__flat) a:hover{color:#7c3c06}
+
+html body :not(#__flat):where(.adv-chapter,.module,.pcard,.mindset,.note,.adv-mini,.adv-callout,.rm-body,.mini,.hstat,.whybox) p,
+html body :not(#__flat):where(.adv-chapter,.module,.pcard,.mindset,.note,.adv-mini,.adv-callout,.rm-body,.mini,.hstat,.whybox) li{
+  font-size:.97rem;
+  line-height:1.78;
+}
+
+/* ============================================================
+   4. MẶT PHẲNG GIẤY — trắng, viền mảnh, không đổ bóng
+   ============================================================ */
+html body :not(#__flat):is(
+  .topbar,.sidebar,.module,.module-body,.mod-head,.pcard,.note,.mindset,.whybox,
+  .hstat,.foot-card,.mini,.grid2 > .mini,.grid3 > .mini,.rm-item,.adv-chapter,
+  .adv-mini,.adv-callout,.adv-fig,.demo,.exercise,.readcell,.chartbox,.svgwrap,
+  .wirebox,.lb-topic,.lb-row,.lb-sec,.lb-sim,.sim-side,.lab-card,.lab-side,
+  .lab-wire,.lab-callout,.lab-stage,.sim-stage,.toast,.survey,.admin-panel,
+  .adv-top,.principle,.s-topic,.s-answer,#labOverlay .lb-topic,#labOverlay .lb-row,
+  #labOverlay .lb-sec,#labOverlay .lb-sim,#labOverlay .sim-side
+){
+  background-color:rgba(255,255,255,.92);
+  background-image:none;
+  border:1px solid var(--line);
+  border-radius:4px;
+  box-shadow:none;
+  text-shadow:none;
+}
+html body :not(#__flat):is(.adv-chapter,.rm-item,.mini,.grid2 > .mini,.grid3 > .mini){
+  background-color:rgba(255,255,255,.72);
+}
+/* bảng + chip màu */
+html body :not(#__flat):is(th,thead th){background:#f3ece1;color:#4a3b2e;border-color:var(--line)}
+html body :not(#__flat):is(td){border-color:var(--line)}
+html body :not(#__flat):is(tr:nth-child(even) td){background:#faf7f2}
+html body :not(#__flat):is(.adv-nav a,.lb-topic,.chip.hw,.chip.sw,.chip.acc,.abadge,.lb-badge){
+  color:#8a4a09;
+  border-color:rgba(194,97,26,.28);
+  background:rgba(194,97,26,.06);
+}
+/* trung hoá các trạng thái "đang chọn" còn màu xanh neon của theme cũ */
+html body :not(#__flat):is(.side-lab,.side-adv,button.on,.on,.bit.on,.rm-item.on,
+  .rm-bit.on,.rpbit.on,.lab-filters button.on,.simbtns button.on,.adv-nav a.on,
+  .side-lab:hover,.side-adv:hover){
+  background-color:rgba(194,97,26,.10);
+  background-image:none;
+  color:#6d3806;
+  border-color:rgba(194,97,26,.32);
+  box-shadow:none;
+}
+html body :not(#__flat):is(.hint,.muted,.sub,.dim){color:var(--ink-3)}
+
+/* thanh tiến độ */
+html body :not(#__flat) .progress{background:#c2611a;box-shadow:none}
+
+/* ============================================================
+   5. THANH TRÊN — giấy trắng trong suốt, KHÔNG kính mờ
+   ============================================================ */
+html body .topbar:not(#__flat){
+  background:rgba(255,255,255,.92);
+  border-bottom:1px solid var(--line);
+}
+html body .topbar .tbtn:not(#__flat){
+  background:rgba(255,255,255,.85);
+  border:1px solid rgba(194,97,26,.22);
+  border-radius:8px;
+  color:#33414d;
+  box-shadow:0 1px 3px rgba(60,80,100,.08);
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+html body .topbar .tbtn:not(#__flat):hover{
+  background:rgba(255,255,255,.97);
+  border-color:rgba(194,97,26,.45);
+  color:#8a4a09;
+}
+html body :not(#__flat) .topbar .logo i{
+  background:#c2611a;color:#fff;border:none;
+}
+
+/* ============================================================
+   6. KHỐI CODE — nền tối + màu cú pháp kiểu VS Code
+   ============================================================ */
+html body :not(#__flat):is(.codeblock,.lb-code,.lb-code pre,.term,.codehead,pre.codebox){
+  background-color:#1e1e1e;   /* VS Code Dark+ */
+  color:#d4d4d4!important;
+  border-color:#383838;
+  border-radius:4px;
+  box-shadow:none;
+  text-shadow:none;
+}
+html body :not(#__flat):is(.codeblock pre,.lb-code pre,.term div,.codeblock code){
+  background:transparent;color:#d4d4d4;
+  -webkit-text-fill-color:currentColor!important;
+}
+html body :not(#__flat):is(.lb-code .ch){
+  background:#181818;border-bottom:1px solid #333;color:#ccc;
+}
+html body :not(#__flat):is(.lb-code .ch .fn,.lb-code .ch .lang,.lb-code .ch .cp){color:#9cdcfe}
+html body :not(#__flat):is(.lb-code .line-number){color:#858585;border-right-color:#333}
+/* code nằm trong dòng: nền sáng cho hợp trang */
+html body :not(#__flat):is(code.inl,.kbd){
+  background:rgba(194,97,26,.08);
+  border-color:rgba(194,97,26,.2);
+  color:#8a4a09;
+}
+
+/* khối pre/code mặc định: nền tối + chữ sáng (giữ tương phản đọc được) */
+html body :not(#__flat) pre{
+  background-color:#12161f;
+  color:#d6deeb;
+  border:1px solid rgba(255,255,255,.08);
+}
+html body :not(#__flat) pre code{
+  background:transparent;
+  color:#d6deeb;
+}
+html body :not(#__flat) .code-line{
+  background:transparent;
+  color:#d6deeb;
+}
+
+/* ============================================================
+   7. NÚT & TRẠNG THÁI ACTIVE
+   ============================================================ */
+html body :not(#__flat):is(.btn,.bigbtn,.donebtn,.copybtn,.page-cta,.page-ghost){
+  background:#fff;
+  border:1px solid var(--line-2);
+  color:#33271d;
+  border-radius:6px;
+  box-shadow:none;
+}
+html body :not(#__flat):is(.btn,.bigbtn,.donebtn,.copybtn):hover{
+  background:#fdf6ec;border-color:rgba(194,97,26,.45);color:#7c3c06;
+}
+html body :not(#__flat):is(.btn.primary,.bigbtn.primary){
+  background:#c2611a;border-color:#c2611a;color:#fff;
+}
+html body :not(#__flat):is(.btn.primary,.bigbtn.primary):hover{background:#a9520f;color:#fff}
+
+/* mục lục trái */
+html body :not(#__flat) .sidebar nav#toc a{
+  font-family:"Segoe UI",system-ui,sans-serif;
+  font-size:.9rem;font-weight:500;line-height:1.55;
+  padding:9px 12px;border-radius:4px;
+  color:var(--ink-2);background:transparent;
+}
+html body :not(#__flat) .sidebar nav#toc a .num{font-size:.72rem;color:var(--ink-3)}
+html body :not(#__flat) .sidebar nav#toc a:hover{background:rgba(194,97,26,.08);color:#7c3c06}
+html body :not(#__flat) .sidebar nav#toc#toc a.active,
+html body :not(#__flat) .sidebar nav#toc#toc a[aria-current="page"]{
+  background:rgba(194,97,26,.11);background-image:none;
+  border-left-color:#c2611a;color:#6d3806;font-weight:700;
+}
+html body :not(#__flat) .sidebar nav#toc#toc a.active .num{color:#8a4a09}
+html body :not(#__flat) .sidebar .brand-sub{
+  background:none;-webkit-text-fill-color:#6d3806!important;color:#6d3806;
+}
+html body :not(#__flat) .mod-num{background:#c2611a;color:#fff;border-radius:6px}
+html body :not(#__flat) .rm-dot i{border-color:rgba(194,97,26,.4);color:#8a4a09;background:rgba(194,97,26,.08)}
+html body :not(#__flat) .rm-item.done .rm-dot i{background:#c2611a;color:#fff}
+html body :not(#__flat) .rp{color:#8a4a09}
+
+/* ============================================================
+   8. BO GÓC PHẲNG
+   ============================================================ */
+html body :not(#__flat):is(
+  .pcard,.foot-card,.lab-card,.adv-mini,.grid2 > .mini,.grid3 > .mini,.mini,
+  .hstat,.whybox,.note,.demo,.exercise,.readcell,.chartbox,.svgwrap,.wirebox,
+  .rm-item,.s-topic,.s-answer,.mod-head,.adv-chapter,.foot-hero,.admin-panel,.survey,
+  .principle,.module,.module-body,.adv-callout,.adv-fig,.adv-tablewrap,
+  .lb-topic,.lb-row,.lb-sec,.lb-sim,.sim-side,.lab-wire,.lab-callout,
+  .lab-stage,.sim-stage,.adv-shell,.adv-top,.adv-nav,.adv-publisher,.adv-stat,
+  .topbar,.sidebar,.toast,.checklist,.rm-body,.spec,.card,
+  pre,code.inl,.kbd,table
+){ border-radius:4px; }
+
+html body :not(#__flat):is(
+  .btn,.bigbtn,.donebtn,.copybtn,.simbtns button,.lab-filters button,
+  .lab-pager button,.adv-close,.lab-back,.tabbtn,.theme-toggle,.toast button
+){ border-radius:6px; }
+
+html body :not(#__flat):is(
+  .rm-dot i,.rm-dot,.led,.m2btn,.foot-ava,.toast i,.pstep i,.wire-legend i,
+  .live i,.side-h i,.wlegend i,.lab-stage-foot i,.rip,.rip-core,.drop,.po,
+  .esp32-electron,.orbit-reset,.bi-dust i,.bi-caret,.survey .done-wrap .ck
+){ border-radius:50%; }
+
+html body :not(#__flat):is(.lb-row .r-n,.lb-topic .r-n){border-radius:6px}
+html body :not(#__flat):is(.bi-bubble){border-radius:18px}
+html body :not(#__flat):is(.bi-btn,.bi-replay){border-radius:999px}
+
+/* ============================================================
+   8b. XƯỞNG CHẾ TẠO + CÁC PHẦN ADV/LAB — LIGHT NHẤT QUÁN
+   (theo yêu cầu: mọi nền đều sáng, không tối, không teal, không kính)
+   LƯU CHỈ: .lab-code / .term / pre / .codeblock / code giữ nền tối VS Code.
+   ============================================================ */
+html body :not(#__flat) .adv,
+html body :not(#__flat) .adv-hero,
+html body :not(#__flat) .adv-chapter,
+html body :not(#__flat) .adv-next,
+html body :not(#__flat) .adv-nav,
+html body :not(#__flat) .adv-publisher,
+html body :not(#__flat) .adv-stat,
+html body :not(#__flat) .adv-callout,
+html body :not(#__flat) .adv-fig,
+html body :not(#__flat) .adv-mini,
+html body :not(#__flat) .adv-shell,
+html body :not(#__flat) .adv-top,
+html body :not(#__flat) .adv-overlay,
+html body :not(#__flat) .lab-overlay,
+html body :not(#__flat) .lab-home,
+html body :not(#__flat) .lab-hero,
+html body :not(#__flat) .lab-detail,
+html body :not(#__flat) .lab-stage,
+html body :not(#__flat) .lab-wire,
+html body :not(#__flat) .lab-callout,
+html body :not(#__flat) .lab-filters,
+html body :not(#__flat) .lab-pager,
+html body :not(#__flat) .lab-stats,
+html body :not(#__flat) .lab-featured-project,
+html body :not(#__flat) .lab-card,
+html body :not(#__flat) .lab-sec,
+html body :not(#__flat) .lab-sim,
+html body :not(#__flat) .lab-side,
+html body :not(#__flat) .lab-topic,
+html body :not(#__flat) .lab-row{
+  background-color:#faf7f2;
+  background-image:none;
+  border:1px solid var(--line);
+  color:#3b2c21;
+}
+html body :not(#__flat) .lab-hero,
+html body :not(#__flat) .adv-hero{
+  background-color:#f6f1e7;
+  background-image:linear-gradient(180deg,rgba(250,247,242,.92),rgba(243,234,216,.92));
+}
+html body :not(#__flat) .lab-stage,
+html body :not(#__flat) .lab-wire,
+html body :not(#__flat) .lab-sim,
+html body :not(#__flat) .lab-detail,
+html body :not(#__flat) .lab-home{
+  background-color:#f6f1e7;
+}
+
+/* ============================================================
+   8c. HERO ENTRANCE — header chương (theo Taste Skill:
+   hero entrance mỗi màn hình + 1-2 moments)
+   Header .mod-head của mỗi chặng (M0..PL) phồng lên nhẹ
+   từ dưới lên (fade + translate) theo thứ tự: số chặng → tiêu đề → nút.
+   ============================================================ */
+html body :not(#__flat) .module .mod-head{
+  animation:bitHeroIn .8s cubic-bezier(.22,.61,.36,1) forwards!important;
+  opacity:0;
+}
+html body :not(#__flat) .module .mod-head .mod-num{
+  animation:bitHeroIn .7s .06s cubic-bezier(.22,.61,.36,1) forwards!important;
+  opacity:0;
+}
+html body :not(#__flat) .module .mod-head .mod-title{
+  animation:bitHeroIn .8s .14s cubic-bezier(.22,.61,.36,1) forwards!important;
+  opacity:0;
+}
+html body :not(#__flat) .module .mod-head .mod-title h2{
+  animation:bitHeroIn .8s .22s cubic-bezier(.22,.61,.36,1) forwards!important;
+  opacity:0;
+}
+html body :not(#__flat) .module .mod-head .mod-title p{
+  animation:bitHeroIn .8s .3s cubic-bezier(.22,.61,.36,1) forwards!important;
+  opacity:0;
+}
+html body :not(#__flat) .module .mod-head .donebtn{
+  animation:bitHeroIn .8s .38s cubic-bezier(.22,.61,.36,1) forwards!important;
+  opacity:0;
+}
+@keyframes bitHeroIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   8d. KHÔI PHỤC ĐỘ RÕ — CHỈ phần THỰC HÀNH (lab) + ESP THƯỢNG TẦNG (adv)
+   (không đụng phần khác; nền sáng giữ nguyên)
+   - Sơ đồ SVG mô phỏng electron: nền tối kiểu VS Code để chữ sáng
+     (fill #eafffb / #fff8e1 / #9fb3d6...) hiện rõ, sát thực tế.
+   - Badge/chip: chữ nâu đậm trên nền cam nhạt; nhãn A0..A11 chữ trắng.
+   ============================================================ */
+html body :not(#__flat) #labOverlay svg,
+html body :not(#__flat) #advOverlay svg,
+html body :not(#__flat) :is(.lab, .adv) svg{
+  background-color:#12161f;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:6px;
+}
+html body :not(#__flat) :is(#labOverlay, #advOverlay, .lab, .adv) svg text{
+  font-weight:700;
+}
+html body :not(#__flat) #advOverlay .ak b{
+  color:#fff;
+  background:#a86a2a;
+  text-shadow:none;
+}
+html body :not(#__flat) :is(#labOverlay, #advOverlay) :is(.abadge,.lb-badge,.lb-topic,.lb-row,.lab-filters button,.lab-pager button,.adv-nav a),
+html body :not(#__flat) :is(.ls-quick-actions .ls-qbtn, .ls-quick-actions .ls-qbtn span){
+  color:#6d3806;
+  font-weight:700;
+}
+html body :not(#__flat) .ls-sub{color:#5c4a38;font-weight:600}
+
+/* ============================================================
+   9. MÀN HÌNH HẸP
+   ============================================================ */
+@media (max-width:900px){
+  main{padding:0 20px 80px}
+  .adv-chapter{padding:20px 18px}
+}
+
+/* Giam nhat cho hero entrance */
+@media (prefers-reduced-motion:reduce){
+  html body :not(#__flat) .module .mod-head,
+  html body :not(#__flat) .module .mod-head .mod-num,
+  html body :not(#__flat) .module .mod-head .mod-title,
+  html body :not(#__flat) .module .mod-head .mod-title h2,
+  html body :not(#__flat) .module .mod-head .mod-title p,
+  html body :not(#__flat) .module .mod-head .donebtn{
+    animation:none!important;opacity:1;
+  }
+}
+
+/* ============================================================
+   10. CHỮ & MÀU SÁCH — THEME SÁNG: chữ rõ, dễ nhìn, KHÔNG mờ
+   Mọi panel/mock/demo/lab/adv/lb nền sáng -> chữ nội dung phải
+   là màu đậm (nâu sách / xám đen), tương phản rõ ràng.
+   LƯU CHỈ: khối code / terminal / VS Code giữ chữ sáng trên nền tối.
+   ============================================================ */
+html body :not(#__flat) h6{color:#1f1812}
+html body :not(#__flat) .lab-card .lc-title{color:#241b12}
+html body :not(#__flat) .lab-card .lc-go{color:#8a4a09}
+html body :not(#__flat) .lab-hero .lstats b,
+html body :not(#__flat) .lab-hero .lstat b,
+html body :not(#__flat) .lab-hero .lstat-num,
+html body :not(#__flat) .lab-hero .lstat{color:#241b12}
+html body :not(#__flat) .lab-stats b{color:#241b12}
+html body :not(#__flat) .lb-stats b{color:#241b12}
+html body :not(#__flat) .lb-topic .t-title{color:#241b12}
+html body :not(#__flat) .lb-row .r-t{color:#241b12}
+html body :not(#__flat) .lb-sec h3,
+html body :not(#__flat) .lb-sec b,
+html body :not(#__flat) .lb-sec strong{color:#241b12}
+html body :not(#__flat) .lab-sec h3,
+html body :not(#__flat) .lab-sec b,
+html body :not(#__flat) .lab-sec strong,
+html body :not(#__flat) .lab-sec code{color:#8a4a09}
+html body :not(#__flat) .lab-try b{color:#241b12}
+html body :not(#__flat) .adv-chapter code{color:#8a4a09}
+html body :not(#__flat) .adv-chapter h3,
+html body :not(#__flat) .adv-chapter b,
+html body :not(#__flat) .adv-chapter strong{color:#241b12}
+html body :not(#__flat) .adv-mini b{color:#241b12}
+html body :not(#__flat) .adv-fig .cap{color:var(--ink-3)}
+html body :not(#__flat) .wirebox .wh h4{color:#241b12}
+html body :not(#__flat) .wirebox .wire-legend button:hover,
+html body :not(#__flat) .wirebox .wire-legend button.on{color:#7c3c06}
+html body :not(#__flat) .lab-filters .lsearch{color:#4a3b2e;background:#f6f1e7;border-color:var(--line-2)}
+html body :not(#__flat) .lab-filters button.on{color:#fff;background:#8a4a09;border-color:transparent;font-weight:800}
+html body :not(#__flat) .lp-btns button:hover{color:#7c3c06}
+html body :not(#__flat) .lp-btns button.on{color:#fff;background:#8a4a09;border-color:transparent;font-weight:800}
+html body :not(#__flat) .lab-back:hover{color:#7c3c06}
+html body :not(#__flat) .lb-back:hover{color:#7c3c06}
+html body :not(#__flat) .adv-next button:hover{color:#7c3c06}
+html body :not(#__flat) .adv-nav a:hover{color:#7c3c06}
+html body :not(#__flat) .foot-links button:hover,
+html body :not(#__flat) .foot-links a:hover{color:#7c3c06}
+html body :not(#__flat) .adv-close:hover{color:#a03d2a}
+html body :not(#__flat) .adv-hero .astats b{color:#241b12}
+html body :not(#__flat) .foot-hero .fname{color:#241b12}
+html body :not(#__flat) .foot-hero .fzalo:hover{color:#7c3c06}
+html body :not(#__flat) .sidebar a:hover{color:#7c3c06}
+html body :not(#__flat) .sidebar a.active{color:#6d3806}
+html body :not(#__flat) .simbtns button,
+html body :not(#__flat) .simbtns button:hover,
+html body :not(#__flat) .simbtns button.on{color:#33271d}
+html body :not(#__flat) .simbtns button:hover{background:#f6f1e7;border-color:rgba(194,97,26,.45)}
+html body :not(#__flat) .simbtns button.on{background:rgba(194,97,26,.12);border-color:rgba(194,97,26,.35)}
+html body :not(#__flat) .rm-item .rm-body b{color:#241b12}
+html body :not(#__flat) .statrow span b{color:#241b12}
+html body :not(#__flat) .pstep.on b{color:#241b12}
+html body :not(#__flat) .bit.on{color:#7c3c06}
+html body :not(#__flat) .bit.hi{color:#8a4a09}
+html body :not(#__flat) .addr.scan{color:#7c3c06}
+html body :not(#__flat) .addr.found{color:#2f8f5b}
+html body :not(#__flat) .kv b{color:#241b12}
+html body :not(#__flat) .linklist b{color:#241b12}
+html body :not(#__flat) .admin-panel .x:hover{color:#241b12}
+html body :not(#__flat) .admin-panel .row button:hover,
+html body :not(#__flat) .admin-panel .row a:hover{color:#7c3c06}
+html body :not(#__flat) .foot-card .nm{color:#241b12}
+html body :not(#__flat) .foot-card a.zalo:hover{color:#7c3c06}
+html body :not(#__flat) .survey .x:hover{color:#241b12}
+html body :not(#__flat) .survey .opt button:hover{color:#7c3c06}
+html body :not(#__flat) .survey .opt button.sel{color:#7c3c06}
+html body :not(#__flat) .survey .nav .skip:hover{color:#7c3c06}
+html body :not(#__flat) .ak{color:#8a4a09}
+html body :not(#__flat) .lab-pager button.on{color:#7c3c06}
+html body :not(#__flat) .lab-wire .wlegend button{color:#8a4a09}
+html body :not(#__flat) .adv-chapter pre code,
+html body :not(#__flat) .lab-sec pre code,
+html body :not(#__flat) .lab-code pre code,
+html body :not(#__flat) pre code{
+  color:#d6deeb;
+}
+
+/* ============================================================
+   11. LIQUID GLASS iOS 26 — mục lục & bài tập phòng thực hành
+   Hiệu ứng "kính lỏng" mượt như iOS 26, nền vẫn sáng của theme
+   "Trang giấy". Áp dụng cho mục lục sidebar và các nút bài tập
+   trong phòng thực hành để người dùng bấm vào dễ chịu & có cảm giác.
+   ============================================================ */
+html body :not(#__flat) .sidebar nav#toc a{
+  background:rgba(255,255,255,.40);
+  border:1px solid rgba(255,255,255,.60);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 10px 30px rgba(70,50,30,.07);
+}
+html body :not(#__flat) .sidebar nav#toc a:hover,
+html body :not(#__flat) .sidebar nav#toc a:focus-visible{
+  background:rgba(255,255,255,.60);
+  border-color:rgba(194,97,26,.38);
+  transform:translateX(3px);
+}
+html body :not(#__flat) .sidebar nav#toc a.active{
+  background:rgba(255,255,255,.72);
+  border-color:rgba(194,97,26,.42);
+}
+html body :not(#__flat) .lb-topic{
+  background:rgba(255,255,255,.40);
+  border:1px solid rgba(255,255,255,.60);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 12px 30px rgba(70,50,30,.08);
+}
+html body :not(#__flat) .lb-topic:hover{
+  transform:translateY(-2px);
+  background:rgba(255,255,255,.60);
+  border-color:rgba(194,97,26,.40);
+}
+html body :not(#__flat) .lb-row{
+  background:rgba(255,255,255,.38);
+  border:1px solid rgba(255,255,255,.58);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  backdrop-filter:blur(14px) saturate(140%);
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+html body :not(#__flat) .lb-row:hover{
+  transform:translateX(3px);
+  background:rgba(255,255,255,.62);
+  border-color:rgba(194,97,26,.40);
+}
+html body :not(#__flat) .lab-card{
+  background:rgba(255,255,255,.40);
+  border:1px solid rgba(255,255,255,.58);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  backdrop-filter:blur(14px) saturate(140%);
+}
+html body :not(#__flat) .lab-card:hover{
+  transform:translateY(-3px);
+  background:rgba(255,255,255,.62);
+  border-color:rgba(194,97,26,.42);
+}
+html body :not(#__flat) .lab-try div{
+  background:rgba(255,255,255,.38);
+  border:1px solid rgba(255,255,255,.58);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  backdrop-filter:blur(14px) saturate(140%);
+}
+
+
+
+/* ============================================================
+   10. LAB & WORKSHOP SIDEBAR WORKSPACE — TƯƠNG THÍCH THEME GIẤY
+   ============================================================ */
+html body :not(#__flat) .lab-sidebar{
+  background-color:#f6f1e9;
+  border-right:1px solid var(--line);
+}
+html body :not(#__flat) .ls-header{
+  background-color:#efe8dc;
+  border-bottom:1px solid var(--line);
+}
+html body :not(#__flat) .ls-group-head{
+  background-color:#efe8dc;
+  color:#1f1812;
+}
+html body :not(#__flat) .ls-group-head:hover{
+  background-color:#e7dfd1;
+}
+html body :not(#__flat) .ls-group-head.active-topic{
+  background-color:rgba(217,123,46,.18);
+  border-color:rgba(217,123,46,.45);
+  color:#92400e;
+}
+html body :not(#__flat) .ls-item{
+  color:#4a3b2e;
+}
+html body :not(#__flat) .ls-item:hover{
+  background-color:#efe8dc;
+  color:#1f1812;
+}
+html body :not(#__flat) .ls-item.active{
+  background-color:rgba(217,123,46,.16);
+  color:#92400e;
+  border-left-color:#d97b2e;
+  font-weight:700;
+}
+html body :not(#__flat) .repo-badge-card{
+  background:linear-gradient(135deg,rgba(217,123,46,.14),rgba(14,165,233,.08));
+  border:1px solid rgba(217,123,46,.4);
+}
+html body :not(#__flat) .repo-badge-card .rb-title{
+  color:#1f1812;
+}
+html body :not(#__flat) .repo-badge-card .rb-link{
+  color:#b45309;
+  text-decoration:underline!important;
+  cursor:pointer!important;
+}
+html body :not(#__flat) .repo-badge-card .rb-btn{
+  background-color:#d97b2e;
+  color:#ffffff;
+  cursor:pointer!important;
+}
+html body :not(#__flat) .repo-badge-card .rb-btn:hover{
+  background-color:#b45309;
+}
+html body :not(#__flat) .ltab-btn{
+  background-color:#efe8dc;
+  color:#4a3b2e;
+}
+html body :not(#__flat) .ltab-btn.active{
+  background-color:rgba(217,123,46,.2);
+  border-color:#d97b2e;
+  color:#92400e;
+}
+
+
+/* ============================================================
+   11. BOOST ƯU TIÊN MÀU CHỮ — CHỈ lab/adv + phần thực hành
+   (mọi :not() đặt NGAY TRÊN phần tử đích để không tạo cấp descendant thừa)
+   ============================================================ */
+html body #advOverlay .ak b:not(#__flat):not(.lb-code):not(.term):not(.codeblock):not(#bitIntro){
+  color:#ffffff;
+  background:#8a4a09;
+  text-shadow:none;
+}
+html body :is(#labOverlay,#advOverlay) :is(.abadge,.lb-badge,.lb-topic,.lb-row,.lab-filters button,.lab-pager button,.adv-nav a):not(#__flat):not(.lb-code):not(.term):not(.codeblock):not(#bitIntro){
+  color:#6d3806;
+  font-weight:700;
+}
+html body :is(.ls-quick-actions .ls-qbtn, .ls-quick-actions .ls-qbtn span):not(#__flat):not(.lb-code):not(.term):not(.codeblock):not(#bitIntro){
+  color:#6d3806;
+  font-weight:700;
+}
+html body .ls-sub:not(#__flat):not(.lb-code):not(.term):not(.codeblock):not(#bitIntro){
+  color:#5c4a38;
+  font-weight:600;
+}

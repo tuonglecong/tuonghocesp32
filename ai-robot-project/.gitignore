@@ -1,0 +1,19 @@
+# PlatformIO build temporary files
+*.o
+*.elf
+*.hex
+*.bin
+*./lst
+
+# Log files
+*.log
+
+# IDE specific files
+.vscode/
+.idea/
+
+# Environment
+.env
+
+# Uploaded files
+*.fat

@@ -1,0 +1,1007 @@
+/* ============================================================================
+   minimal-hc.css — Giao diện trắng tinh (#FFFFFF), tối giản khung viền
+   - Nền trang chính, Lab, Adv: trắng tinh #FFFFFF, chữ đen/xám đậm tương phản cao
+   - Màu nhấn & trạng thái được chọn thống nhất: nâu ấm (#8c5a2b / #6e4520)
+   - Gỡ bỏ khung bo tròn thừa trên thẻ chia cột, section, nhãn pill
+   - Giữ nền be ấm (#f7efe5) cho khung cảnh báo/lưu ý/mẹo, checkbox & nút hoàn thành
+   - KHÔNG đụng tới .sim-stage, canvas mô phỏng, iframe mô phỏng hay .led
+   ========================================================================== */
+
+:root {
+  --bg-page: #ffffff;
+  --bg: #ffffff;
+  --bg-0: #ffffff;
+  --bg-1: #ffffff;
+  --bg-2: #f8fafc;
+  --bg-3: #e2e8f0;
+  --bg-card: #ffffff;
+
+  --text: #0f172a;
+  --ink: #0f172a;
+  --text-body: #1e293b;
+  --ink-2: #1e293b;
+  --text-muted: #475569;
+  --ink-3: #475569;
+  --text-accent: #6e4520;
+  --text-accent-strong: #6e4520;
+
+  --accent: #8c5a2b;
+  --accent-deep: #6e4520;
+  --accent-soft: #f7efe5;
+  --accent-border: #c9a986;
+  --sky: #8c5a2b;
+  --mint: #8c5a2b;
+  --cyan: #8c5a2b;
+  --indigo: #6e4520;
+  --violet: #6e4520;
+  --amber: #8c5a2b;
+  --rose: #b91c1c;
+  --lime: #15803d;
+  --ok: #15803d;
+  --bad: #b91c1c;
+
+  --line: #e2e8f0;
+  --line-2: #cbd5e1;
+
+  --card-bg: #ffffff;
+  --card-border: 0;
+  --card-radius: 0;
+  --card-shadow: none;
+
+  --chip-bg: transparent;
+  --chip-border: 0;
+  --chip-ink: #0f172a;
+
+  --glass: #ffffff;
+  --glass-2: #ffffff;
+  --glass-bg: #ffffff;
+  --glass-blur: none;
+  --glass-border: 1px solid #e2e8f0;
+  --glass-tint: #ffffff;
+  --glass-tint-strong: #ffffff;
+  --glass-edge: #e2e8f0;
+  --glass-edge-soft: #e2e8f0;
+  --glass-sheen: none;
+  --glass-depth: none;
+  --glass-shadow: none;
+
+  --radius-card: 6px;
+  --radius-ctrl: 4px;
+  --radius-pill: 4px;
+
+  --ios-glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.80) 0%, rgba(248, 250, 252, 0.48) 55%, rgba(255, 255, 255, 0.68) 100%);
+  --ios-glass-bg-on: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(245, 240, 235, 0.50) 55%, rgba(255, 255, 255, 0.78) 100%);
+  --ios-glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.96), inset 0 -1px 1px rgba(15, 23, 42, 0.05), 0 3px 10px rgba(15, 23, 42, 0.05);
+  --ios-glass-shadow-on: inset 0 1px 1px rgba(255, 255, 255, 0.98), inset 0 -1px 1px rgba(140, 90, 43, 0.08), 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* 1. Nền trắng tinh #FFFFFF tuyệt đối & tắt hiệu ứng */
+html,
+html:not(#__flat),
+html body:not(#__flat),
+html body:not(#__flat) .layout,
+html body:not(#__flat) main,
+html body:not(#__flat) .wrap,
+html body:not(#__flat) #labOverlay#labOverlay.lab,
+html body:not(#__flat) #advOverlay,
+html body:not(#__flat) .lab-main-area,
+html body:not(#__flat) .adv-shell {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #0f172a !important;
+}
+
+html body:not(#__flat)::before,
+html body:not(#__flat)::after,
+#labOverlay .lb-hero-v2::after,
+#labOverlay .lb-crumb-bar::before,
+#labOverlay .lb-crumb-bar::after {
+  display: none !important;
+  content: none !important;
+  animation: none !important;
+}
+
+html body.lock,
+html:has(body.lock) {
+  overflow: hidden !important;
+}
+
+body *:not(.sim-stage):not(.sim-stage *):not(canvas):not(.lb-sim-frame):not(.led):not(.led *):not(.toc-ring):not(.topbar):not(.topbar *):not(.adv-top):not(.adv-top *):not(.mod-head):not(button):not(.btn):not(.tbtn):not(.ltab-btn):not(.rb-btn):not(.fzalo):not(.ls-item):not(.adv-toc__link):not(.li-toc-item) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+h1, h2, h3, h4, p, li, b, strong {
+  text-shadow: none !important;
+}
+
+body *:not(.sim-stage):not(.sim-stage *):not(canvas):not(.lb-sim-frame):not(.rpbar i) {
+  animation: none !important;
+}
+
+/* 2. 3 thanh điều hướng trên cùng: kính lỏng trong suốt iOS cố định đầu trang,
+      nội dung cuộn phía sau mờ dần qua lớp kính */
+html body:not(#__flat) .topbar,
+html body:not(#__flat) #labOverlay#labOverlay.lab .adv-top,
+html body:not(#__flat) #advOverlay .adv-top {
+  position: fixed !important;
+  top: 10px !important;
+  left: 16px !important;
+  right: 16px !important;
+  width: auto !important;
+  max-width: 1360px !important;
+  margin: 0 auto !important;
+  z-index: 220 !important;
+  padding: 10px 18px !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+  background-image: none !important;
+  backdrop-filter: blur(0.8px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(0.8px) saturate(135%) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px rgba(15, 23, 42, 0.04),
+    0 8px 24px rgba(15, 23, 42, 0.05) !important;
+}
+
+@supports (backdrop-filter: url(#ios-liquid-refract)) {
+  html body:not(#__flat) .topbar,
+  html body:not(#__flat) #labOverlay#labOverlay.lab .adv-top,
+  html body:not(#__flat) #advOverlay .adv-top {
+    backdrop-filter: url(#ios-liquid-refract) blur(0.4px) saturate(var(--lq-sat, 135%)) !important;
+    -webkit-backdrop-filter: url(#ios-liquid-refract) blur(0.4px) saturate(var(--lq-sat, 135%)) !important;
+  }
+}
+
+#labOverlay:not(.show) .adv-top,
+#advOverlay:not(.show) .adv-top {
+  display: none !important;
+}
+
+@media (max-width: 700px) {
+  html body:not(#__flat) .topbar,
+  html body:not(#__flat) #labOverlay#labOverlay.lab .adv-top,
+  html body:not(#__flat) #advOverlay .adv-top {
+    top: 8px !important;
+    left: 10px !important;
+    right: 10px !important;
+    padding: 8px 12px !important;
+    border-radius: 14px !important;
+  }
+}
+
+html body:not(#__flat) .layout {
+  padding-top: 78px !important;
+}
+
+html body:not(#__flat) .adv-shell {
+  padding-top: 84px !important;
+}
+
+/* Nút & icon bên trong 3 thanh kính: cũng trong suốt kiểu kính lỏng iOS */
+html body:not(#__flat) .topbar .tbtn,
+html body:not(#__flat) .topbar .logo i,
+html body:not(#__flat) #labOverlay .adv-top .ltab-btn,
+html body:not(#__flat) #labOverlay .adv-top .adv-close,
+html body:not(#__flat) #labOverlay .adv-top .at i,
+html body:not(#__flat) #advOverlay .adv-top .adv-close,
+html body:not(#__flat) #advOverlay .adv-top .at i {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+  backdrop-filter: blur(0.5px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(0.5px) saturate(135%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.72) !important;
+  border-radius: 12px !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -1px 1px rgba(15, 23, 42, 0.04),
+    0 2px 8px rgba(15, 23, 42, 0.05) !important;
+  color: #0f172a !important;
+}
+
+html body:not(#__flat) .topbar .tbtn:hover,
+html body:not(#__flat) #labOverlay .adv-top .ltab-btn:hover,
+html body:not(#__flat) #labOverlay .adv-top .adv-close:hover,
+html body:not(#__flat) #advOverlay .adv-top .adv-close:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.96) !important;
+}
+
+.progress {
+  height: 2px !important;
+  background: #8c5a2b !important;
+}
+
+html body:not(#__flat) .sidebar {
+  background: #ffffff !important;
+  border-right: 1px solid #e2e8f0 !important;
+  top: 78px !important;
+  max-height: calc(100vh - 88px) !important;
+}
+
+html body:not(#__flat) .sidebar nav#toc#toc#toc {
+  position: relative !important;
+  background: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 4px 0 !important;
+}
+
+#toc a,
+html body:not(#__flat) .sidebar nav#toc#toc#toc a {
+  position: relative !important;
+  z-index: 1 !important;
+  color: #1e293b !important;
+  border-radius: 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 7px 10px !important;
+  transition: background-color 0.16s ease, color 0.16s ease !important;
+}
+
+html body:not(#__flat) .sidebar nav#toc#toc#toc .toc-ring {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  z-index: 0 !important;
+  border-radius: 12px !important;
+  background: var(--ios-glass-bg) !important;
+  backdrop-filter: blur(14px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  box-shadow: var(--ios-glass-shadow) !important;
+  pointer-events: none !important;
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(.22, 1, .36, 1), width 0.24s ease, height 0.24s ease, opacity 0.15s ease !important;
+}
+
+html body:not(#__flat) .sidebar nav#toc#toc#toc.has-toc-ring a.active,
+html body:not(#__flat) .sidebar nav#toc#toc#toc.has-toc-ring a[aria-current="true"] {
+  background: transparent !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+html body:not(#__flat) .sidebar nav#toc#toc#toc.has-toc-ring a.active .num,
+html body:not(#__flat) .sidebar nav#toc#toc#toc.has-toc-ring a.active .glass-tab__code,
+html body:not(#__flat) .sidebar nav#toc#toc#toc.has-toc-ring a[aria-current="true"] .num,
+html body:not(#__flat) .sidebar nav#toc#toc#toc.has-toc-ring a[aria-current="true"] .glass-tab__code {
+  color: #6e4520 !important;
+  background: transparent !important;
+}
+
+html body:not(#__flat) .sidebar nav#toc#toc#toc a .num,
+html body:not(#__flat) .sidebar nav#toc#toc#toc a .glass-tab__code {
+  color: #475569 !important;
+  background: transparent !important;
+}
+
+#toc a:hover,
+html body:not(#__flat) .sidebar nav#toc#toc#toc a:hover {
+  background: #f7efe5 !important;
+  color: #0f172a !important;
+}
+
+#toc a.active,
+#toc a.is-active,
+#toc a[aria-current="true"],
+html body:not(#__flat) .sidebar nav#toc#toc#toc a.active,
+html body:not(#__flat) .sidebar nav#toc#toc#toc a.is-active,
+html body:not(#__flat) .sidebar nav#toc#toc#toc a[aria-current="true"] {
+  background: #8c5a2b !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  font-weight: 700 !important;
+}
+
+html body:not(#__flat) .sidebar nav#toc#toc#toc a.active .num,
+html body:not(#__flat) .sidebar nav#toc#toc#toc a.active .glass-tab__code,
+html body:not(#__flat) .sidebar nav#toc#toc#toc a[aria-current="true"] .num,
+html body:not(#__flat) .sidebar nav#toc#toc#toc a[aria-current="true"] .glass-tab__code {
+  color: #ffffff !important;
+  background: transparent !important;
+}
+
+/* 3. Gỡ bỏ khung viền & bo tròn của các section lớn — chỉ giữ đường kẻ mảnh */
+html body:not(#__flat) .hero,
+html body:not(#__flat) .module,
+html body:not(#__flat) #labOverlay .lb-hero-v2,
+html body:not(#__flat) #labOverlay .lb-advhero,
+html body:not(#__flat) #labOverlay .lb-sec,
+html body:not(#__flat) #advOverlay .adv-hero,
+html body:not(#__flat) #advOverlay .adv-toc,
+html body:not(#__flat) #advOverlay .adv-chapter,
+html body:not(#__flat) #advOverlay .adv-refs,
+html body:not(#__flat) footer {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  border-radius: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+html body:not(#__flat) .hero {
+  padding: 18px 0 22px !important;
+  margin-bottom: 20px !important;
+}
+
+html body:not(#__flat) #labOverlay .lb-hero-v2 {
+  padding: 12px 0 16px !important;
+  margin-bottom: 16px !important;
+}
+
+html body:not(#__flat) #advOverlay .adv-hero {
+  min-height: auto !important;
+  padding: 16px 0 20px !important;
+}
+
+/* 4. Gỡ bỏ khung viền của các thẻ chia cột thông thường -> chữ thoáng, kẻ mảnh */
+html body:not(#__flat) .grid2 > *,
+html body:not(#__flat) .grid3 > *,
+html body:not(#__flat) .grid2 > .mini,
+html body:not(#__flat) .grid3 > .mini,
+html body:not(#__flat) .mini,
+html body:not(#__flat) .pcard,
+html body:not(#__flat) .principle > *,
+html body:not(#__flat) .s-grid > *,
+html body:not(#__flat) .s-box,
+html body:not(#__flat) .s-box-ok,
+html body:not(#__flat) .s-box-bad,
+html body:not(#__flat) .s-box-soft,
+html body:not(#__flat) .adv-grid2 > *,
+html body:not(#__flat) .adv-mini,
+html body:not(#__flat) .readcell,
+html body:not(#__flat) .lb-modrow,
+html body:not(#__flat) .lb-hwsw-card,
+html body:not(#__flat) .lb-topic,
+html body:not(#__flat) .practice-row,
+html body:not(#__flat) .practice-adv-cta,
+html body:not(#__flat) .rm-item,
+html body:not(#__flat) .adv-refs__link,
+html body:not(#__flat) #labOverlay .practice-bar,
+html body:not(#__flat) #labOverlay .repo-badge-card,
+html body:not(#__flat) #labOverlay .lb-crumb-bar,
+html body:not(#__flat) #labOverlay .lb-pager {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-top: 1px solid #e2e8f0 !important;
+  border-radius: 0 !important;
+  padding: 12px 4px !important;
+}
+
+html body:not(#__flat) #labOverlay .lb-crumb-bar,
+html body:not(#__flat) #labOverlay .lb-pager {
+  border-top: 0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 8px 0 !important;
+}
+
+html body:not(#__flat) #labOverlay .practice-row:hover,
+html body:not(#__flat) .rm-item:hover,
+html body:not(#__flat) #labOverlay .lb-topic:hover {
+  background: #f8fafc !important;
+}
+
+/* 5. Biến nhãn pill bo tròn thành tiêu đề chữ in đậm gọn gàng, không đóng khung */
+.k, .tag, .badge, .abadge, .pc-badge, .pc-kicker, .rd-pin-chip,
+.mindset b.lbl,
+.note::before, .note.warn::before, .note.info::before, .note.tip::before,
+#labOverlay .lb-eyebrow,
+#labOverlay .lb-advchips span,
+#labOverlay .ls-badge-adv,
+#labOverlay .pr-num,
+#labOverlay .lb-modpin,
+.mod-num,
+.rm-dot i {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+#labOverlay .lb-advchips span,
+.tag {
+  color: #475569 !important;
+  font-weight: 600 !important;
+  margin-right: 10px !important;
+}
+
+/* 6. Thẻ code inline & công thức — màu xanh kỹ thuật rõ nét như IDE */
+code:not(pre code),
+code.inl,
+kbd {
+  background: #f1f5f9 !important;
+  color: #0369a1 !important;
+  font-family: ui-monospace, Consolas, monospace !important;
+  font-weight: 600 !important;
+  border: 0 !important;
+  border-radius: 4px !important;
+  padding: 1px 5px !important;
+}
+
+.formula {
+  background: #f8fafc !important;
+  border: 0 !important;
+  border-left: 3px solid #0369a1 !important;
+  border-radius: 4px !important;
+  color: #0f172a !important;
+  font-family: ui-monospace, Consolas, monospace !important;
+  padding: 10px 14px !important;
+}
+
+p b, p strong, li b, li strong {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+/* 7. CHỈ ĐÁNH DẤU CẠNH ĐẬM MÀU + NỀN BE CHO CẢNH BÁO AN TOÀN THẬT SỰ CẦN THIẾT */
+html body:not(#__flat) .note.warn,
+html body:not(#__flat) .warn,
+html body:not(#__flat) .s-box-warn,
+html body:not(#__flat) .rd-pin-warning,
+html body:not(#__flat) .adv-callout.warn {
+  background: #faf4ec !important;
+  background-image: none !important;
+  border: 1px solid #e6d5c1 !important;
+  border-left: 3px solid #8c5a2b !important;
+  border-radius: 5px !important;
+  padding: 12px 16px !important;
+  color: #1f1812 !important;
+}
+
+/* Các khối lưu ý/mẹo/tư duy thông thường -> chỉ dùng chữ đen đậm & kẻ mảnh, không đóng khung màu */
+html body:not(#__flat) .note.info,
+html body:not(#__flat) .note.tip,
+html body:not(#__flat) .mindset,
+html body:not(#__flat) .whybox,
+html body:not(#__flat) .adv-callout.tip,
+html body:not(#__flat) .adv-callout.deep,
+html body:not(#__flat) #labOverlay .lb-knowbox,
+html body:not(#__flat) #labOverlay .lb-quote {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-top: 1px solid #e2e8f0 !important;
+  border-radius: 0 !important;
+  padding: 12px 0 !important;
+  color: #1e293b !important;
+}
+
+html body:not(#__flat) .mindset b.lbl,
+html body:not(#__flat) .note.info::before,
+html body:not(#__flat) .note.tip::before,
+html body:not(#__flat) #labOverlay .lb-knowbox b {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+
+/* Bảng dữ liệu: bỏ nền be ở tiêu đề bảng, chỉ dùng chữ đen đậm & đường kẻ mảnh */
+html body:not(#__flat) table thead,
+html body:not(#__flat) table thead tr,
+html body:not(#__flat) table thead th,
+html body:not(#__flat) .lb-risk thead th,
+html body:not(#__flat) .adv-tablewrap thead th {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  border-bottom: 1.5px solid #cbd5e1 !important;
+  border-radius: 0 !important;
+}
+
+html body:not(#__flat) table tbody td {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+html body:not(#__flat) table tbody td:first-child,
+html body:not(#__flat) table tbody td b {
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+input[type="checkbox"] {
+  accent-color: #8c5a2b;
+}
+
+.checklist li::before,
+#labOverlay .lb-fix li::before {
+  background: #f2e5d5 !important;
+  border: 1px solid #b08963 !important;
+  color: #5c3818 !important;
+  border-radius: 4px !important;
+}
+
+.rm-item.done .rm-dot i {
+  background: var(--ios-glass-bg-on) !important;
+  border: 1.5px solid rgba(140, 90, 43, 0.56) !important;
+  color: #5c3818 !important;
+  border-radius: 6px !important;
+  padding: 2px 6px !important;
+}
+
+/* 8. Chữ đen / xám đậm tương phản cao */
+h1, h2, h3, h4,
+#labOverlay h1, #labOverlay h2, #labOverlay h3,
+#advOverlay h1, #advOverlay h2, #advOverlay h3 {
+  color: #0f172a !important;
+}
+
+h1 em, h2 em,
+#labOverlay h1 em,
+#advOverlay h1 em {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #8c5a2b !important;
+  color: #8c5a2b !important;
+  font-style: normal !important;
+}
+
+p, li, td, th, span, label,
+#labOverlay p, #labOverlay li,
+#advOverlay p, #advOverlay li {
+  color: #1e293b;
+}
+
+#labOverlay .lb-sec h3::before {
+  display: none !important;
+}
+
+/* 9 & 10. TOÀN BỘ NÚT BẤM & CHỌN TÙY CHỌN — KÍNH LỎNG TRONG SUỐT KIỂU iOS */
+.seg,
+#labOverlay .sim-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+html body:not(#__flat) button,
+html body:not(#__flat) .btn,
+html body:not(#__flat) .btn.ghost,
+html body:not(#__flat) .tbtn,
+html body:not(#__flat) .adv-close,
+html body:not(#__flat) .bigbtn,
+html body:not(#__flat) .donebtn,
+html body:not(#__flat) .fzalo,
+html body:not(#__flat) .seg button,
+html body:not(#__flat) .simbtns button,
+html body:not(#__flat) #labOverlay .ltab-btn,
+html body:not(#__flat) #labOverlay .lab-nav-toggle,
+html body:not(#__flat) #labOverlay .lb-back,
+html body:not(#__flat) #labOverlay .lb-pager button,
+html body:not(#__flat) #labOverlay .sim-btn,
+html body:not(#__flat) #labOverlay .sim-audio-toggle,
+html body:not(#__flat) #labOverlay .sim-seg button {
+  background: var(--ios-glass-bg) !important;
+  backdrop-filter: blur(12px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(175%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--ios-glass-shadow) !important;
+  color: #0f172a !important;
+  font-weight: 600 !important;
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+html body:not(#__flat) button:hover:not(:disabled),
+html body:not(#__flat) .btn:hover,
+html body:not(#__flat) .tbtn:hover,
+html body:not(#__flat) .fzalo:hover,
+html body:not(#__flat) .seg button:hover,
+html body:not(#__flat) .simbtns button:hover,
+html body:not(#__flat) #labOverlay .ltab-btn:hover,
+html body:not(#__flat) #labOverlay .lb-back:hover,
+html body:not(#__flat) #labOverlay .lb-pager button:hover:not(:disabled),
+html body:not(#__flat) #labOverlay .sim-seg button:hover {
+  background: var(--ios-glass-bg-on) !important;
+  border-color: rgba(140, 90, 43, 0.28) !important;
+  color: #0f172a !important;
+}
+
+html body:not(#__flat) button:active:not(:disabled),
+html body:not(#__flat) .btn:active,
+html body:not(#__flat) .tbtn:active,
+html body:not(#__flat) .fzalo:active {
+  transform: scale(0.975) !important;
+  box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Trạng thái ĐANG CHỌN / CHÍNH / ĐÃ BẬT — Kính lỏng trong suốt giảm tông nâu */
+html body:not(#__flat) .btn.primary,
+html body:not(#__flat) .rb-btn,
+html body:not(#__flat) .cp,
+html body:not(#__flat) .copybtn,
+html body:not(#__flat) .donebtn.on,
+html body:not(#__flat) .seg button.on,
+html body:not(#__flat) .simbtns button.on,
+html body:not(#__flat) #labOverlay .sim-seg button.on,
+html body:not(#__flat) #labOverlay .sim-seg button.active,
+html body:not(#__flat) #labOverlay .sim-seg button[aria-pressed="true"],
+html body:not(#__flat) #labOverlay .sim-audio-toggle[aria-pressed="true"],
+html body:not(#__flat) #labOverlay .ltab-btn.active {
+  background: var(--ios-glass-bg-on) !important;
+  backdrop-filter: blur(14px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(185%) !important;
+  border: 1px solid rgba(140, 90, 43, 0.34) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--ios-glass-shadow-on) !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+/* 11. Thanh đo điện áp / tiến độ dùng màu nâu nhấn */
+.moist {
+  background: #e2e8f0 !important;
+  border-radius: 4px !important;
+}
+
+.moist i,
+.rpbar i {
+  background: #8c5a2b !important;
+}
+
+.rpbar {
+  background: #e2e8f0 !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+}
+
+/* LED mô phỏng: tắt rõ ràng khi .off */
+.led {
+  transition: box-shadow 0.15s ease, filter 0.15s ease, opacity 0.15s ease !important;
+}
+
+.led.off {
+  opacity: 0.32 !important;
+  filter: grayscale(0.75) brightness(0.75) !important;
+  box-shadow: none !important;
+}
+
+/* 12. Tab & mục lục Lab / Adv */
+#labOverlay .lab-sidebar {
+  background: #ffffff !important;
+  border-right: 1px solid #e2e8f0 !important;
+}
+
+#labOverlay .ls-item.active,
+.adv-toc__link.is-active,
+#labOverlay .li-toc-item.active {
+  background: var(--ios-glass-bg-on) !important;
+  backdrop-filter: blur(14px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(185%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.16) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--ios-glass-shadow) !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+#labOverlay .ls-item.active *,
+.adv-toc__link.is-active *,
+#labOverlay .li-toc-item.active * {
+  color: #0f172a !important;
+}
+
+/* 13. Khối code 100% chuẩn màu VS Code Dark+ */
+pre,
+.lb-code pre,
+html body:not(#__flat) pre,
+html body:not(#__flat) .codebox pre,
+html body:not(#__flat) #labOverlay .lb-code pre {
+  background: #1e1e1e !important;
+  color: #d4d4d4 !important;
+  border: 1px solid #3c3c3c !important;
+  border-radius: 6px !important;
+}
+
+html body:not(#__flat) .codehead,
+html body:not(#__flat) .lb-code .ch,
+html body:not(#__flat) details.codebox > summary {
+  background: #252526 !important;
+  color: #cccccc !important;
+  border-bottom: 1px solid #3c3c3c !important;
+}
+
+pre code,
+.lb-code pre code,
+html body:not(#__flat) pre code {
+  background: transparent !important;
+  color: #d4d4d4 !important;
+  padding: 0 !important;
+}
+
+html body:not(#__flat) pre code .tk-pre,
+html body:not(#__flat) pre code .tk-p,
+html body:not(#__flat) pre code .tk-ctrl,
+html body:not(#__flat) #labOverlay .lb-code pre .tk-pre,
+html body:not(#__flat) #labOverlay .lb-code pre .tk-ctrl { color: #c586c0 !important; }
+
+html body:not(#__flat) pre code .tk-k,
+html body:not(#__flat) pre code .tk-kw,
+html body:not(#__flat) #labOverlay .lb-code pre .tk-kw { color: #569cd6 !important; font-weight: 400 !important; }
+
+html body:not(#__flat) pre code .tk-type,
+html body:not(#__flat) #labOverlay .lb-code pre .tk-type { color: #4ec9b0 !important; }
+
+html body:not(#__flat) pre code .tk-fn,
+html body:not(#__flat) #labOverlay .lb-code pre .tk-fn { color: #dcdcaa !important; }
+
+html body:not(#__flat) pre code .tk-macro,
+html body:not(#__flat) #labOverlay .lb-code pre .tk-macro { color: #4fc1ff !important; }
+
+html body:not(#__flat) pre code .tk-s,
+html body:not(#__flat) pre code .tk-str,
+html body:not(#__flat) #labOverlay .lb-code pre .tk-str { color: #ce9178 !important; }
+
+html body:not(#__flat) pre code .tk-n,
+html body:not(#__flat) pre code .tk-num,
+html body:not(#__flat) #labOverlay .lb-code pre .tk-num { color: #b5cea8 !important; }
+
+html body:not(#__flat) pre code .tk-c,
+html body:not(#__flat) pre code .tk-comm,
+html body:not(#__flat) #labOverlay .lb-code pre .tk-comm { color: #6a9955 !important; font-style: italic !important; }
+
+/* 14. Khung mô phỏng (giữ nguyên canvas/iframe bên trong .sim-stage) */
+html body:not(#__flat) #labOverlay .lb-sim,
+html body:not(#__flat) .demo {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 6px !important;
+}
+
+html body:not(#__flat) #labOverlay .sim-side,
+html body:not(#__flat) #labOverlay .sim-ro > div {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 5px !important;
+}
+
+/* 15. Sơ đồ luồng (Phần 1) & Khối Phần cứng / Phần mềm (Phần 2) */
+.lb-flow-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: 6px 0;
+}
+
+.lb-flow-svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+
+.lb-hwsw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 860px) {
+  .lb-hwsw-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.lb-hwsw-head {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #6e4520;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.lb-hwsw-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lb-hwsw-item dt {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.lb-hwsw-item dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #1e293b;
+}
+
+/* 16. Thanh tiêu đề từng chặng (.mod-head) dạng kính lỏng iOS + sửa lỗi ẩn tiêu đề từ bit-theme */
+html body:not(#__flat):not(#__flat):not(#__flat) .module .mod-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 12px 16px !important;
+  margin: 0 0 18px 0 !important;
+  min-height: 0 !important;
+  background: var(--ios-glass-bg) !important;
+  backdrop-filter: blur(16px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--ios-glass-shadow) !important;
+  position: relative !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html body:not(#__flat) .mod-head::after {
+  display: none !important;
+  content: none !important;
+}
+
+html body:not(#__flat):not(#__flat):not(#__flat) .module .mod-head .mod-num {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 2px 8px !important;
+  background: rgba(15, 23, 42, 0.06) !important;
+  color: #0f172a !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  border-radius: 6px !important;
+  font-size: 0.85rem !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+}
+
+html body:not(#__flat):not(#__flat):not(#__flat) .module .mod-head .mod-title {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html body:not(#__flat):not(#__flat):not(#__flat) .module .mod-head .mod-title .k {
+  display: none !important;
+}
+
+html body:not(#__flat):not(#__flat):not(#__flat) .module .mod-head .mod-title h2 {
+  margin: 0 !important;
+  font-size: 1.2rem !important;
+  line-height: 1.3 !important;
+  color: #0f172a !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html body:not(#__flat):not(#__flat):not(#__flat) .module .mod-head .mod-title p {
+  margin: 2px 0 0 !important;
+  font-size: 0.88rem !important;
+  color: #475569 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html body:not(#__flat):not(#__flat):not(#__flat) .module .mod-head .donebtn {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* 17. Thanh cuộn xám nhạt tối giản */
+html,
+body,
+.sidebar,
+#labOverlay .lab-main-area,
+#labOverlay .lab-sidebar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar,
+#labOverlay .lab-main-area::-webkit-scrollbar,
+#labOverlay .lab-sidebar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+.sidebar::-webkit-scrollbar-track,
+#labOverlay .lab-main-area::-webkit-scrollbar-track,
+#labOverlay .lab-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+.sidebar::-webkit-scrollbar-thumb,
+#labOverlay .lab-main-area::-webkit-scrollbar-thumb,
+#labOverlay .lab-sidebar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+.sidebar::-webkit-scrollbar-thumb:hover,
+#labOverlay .lab-main-area::-webkit-scrollbar-thumb:hover,
+#labOverlay .lab-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* 18. Thẻ đồ án chủ đề & khung ảnh đại diện tối giản */
+html body:not(#__flat) #labOverlay .project-card {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+}
+
+html body:not(#__flat) #labOverlay .project-card:hover {
+  border-color: #c9a986 !important;
+}
+
+html body:not(#__flat) #labOverlay .project-card .pc-art {
+  background: #faf6f0 !important;
+  background-image: none !important;
+  border-right: 1px solid #e2e8f0 !important;
+}
+
+html body:not(#__flat) #labOverlay .project-card .pc-go {
+  color: #8c5a2b !important;
+  font-weight: 700 !important;
+}
+
+/* 19. Bỏ sticky trong suốt của dải "18 bài thực hành" để không đè lên danh sách khi cuộn */
+html body:not(#__flat) #labOverlay .practice-bar {
+  position: static !important;
+  background: #ffffff !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 6px 0 12px !important;
+  margin: 0 0 16px !important;
+}
+
+html body:not(#__flat) #labOverlay .practice-bar span {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+}
+
+/* 20. Phòng thực hành full-width + giữ cuộn mượt đi qua phía sau thanh kính lỏng */
+html body:not(#__flat) #labOverlay .lab-app-body {
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: 100vh !important;
+  width: 100% !important;
+  overflow: hidden !important;
+}
+
+html body:not(#__flat) #labOverlay .lab-main-area {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding-top: 78px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+}

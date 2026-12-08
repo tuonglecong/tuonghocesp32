@@ -1,0 +1,166 @@
+/* ============================================================
+   liquid-glass.css — LỚP GIAO DIỆN KÍNH LỎNG iOS 26
+   Chỉ thêm lớp "lg-glass" cho các thành phần điều hướng.
+   KHÔNG sửa logic, KHÔNG xoá nội dung, mọi tên đều có tiền tố lg-/--lg-.
+   ============================================================ */
+
+:root {
+  /* Độ mờ của nội dung trôi qua dưới kính */
+  --lg-blur: 4px;            /* 2–8px. Nhỏ = trong, lớn = đục */
+  --lg-saturate: 1.6;        /* 1.3–1.8 */
+  --lg-brightness: 1.08;     /* 1.0–1.15 */
+  --lg-contrast: 1.05;
+
+  /* Độ trong của mặt kính */
+  --lg-tint: rgba(255, 255, 255, 0.07);    /* 0.04–0.12, KHÔNG quá 0.15 */
+  --lg-tint-dark: rgba(20, 20, 30, 0.18);  /* 0.10–0.25, dùng cho nền sáng */
+
+  /* Khúc xạ ở mép */
+  --lg-displace-scale: 60;   /* 30–150. Desktop 60, mobile 30 */
+  --lg-edge-width: 14px;     /* 10–20px */
+  --lg-aberration: 4;        /* 2–8 */
+
+  /* Viền + ánh sáng */
+  --lg-rim-light: rgba(255, 255, 255, 0.55);
+  --lg-rim-dark: rgba(255, 255, 255, 0.12);
+  --lg-shadow: 0 8px 32px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.10);
+
+  /* Hình dạng */
+  --lg-radius: 22px;         /* thanh: 999px, thẻ: 22–28px */
+
+  /* Chuyển động */
+  --lg-ease: cubic-bezier(0.175, 0.885, 0.32, 1.4);
+  --lg-duration: 0.35s;
+
+  /* Trạng thái */
+  --lg-blur-hover: 5px;
+  --lg-rim-hover: rgba(255, 255, 255, 0.65);
+  --lg-tint-selected: rgba(255, 122, 26, 0.14);
+  --lg-glow-selected: 0 0 22px rgba(255, 122, 26, 0.25);
+}
+
+/* Nền kính: class được JS gắn vào phần tử điều hướng.
+   position:relative + isolation:isolate cần thiết để ::before/::after bám
+   vào đúng phần tử và không tràn ra ngoài (đã báo trước trong bước 0). */
+.lg-glass {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--lg-radius);
+  transition: transform var(--lg-duration) var(--lg-ease),
+              opacity var(--lg-duration) var(--lg-ease);
+}
+
+/* LỚP 1 — KÍNH: là lớp DUY NHẤT có backdrop-filter.
+   z-index âm được dùng thay vì 0/1 để chữ gốc (không được bọc thẻ mới
+   theo luật 3) luôn nằm TRÊN kính và giữ nét sắc. */
+html body .lg-glass:not(#__flat)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  border-radius: var(--lg-radius);
+  background: var(--lg-tint);
+  backdrop-filter: var(--lg-filter, url(#lg-distortion)) blur(var(--lg-blur))
+                   saturate(var(--lg-saturate)) brightness(var(--lg-brightness))
+                   contrast(var(--lg-contrast));
+  -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 3))
+                   saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+}
+
+/* LỚP 2 — VIỀN SÁNG + BÓNG NỘI */
+html body .lg-glass:not(#__flat)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: var(--lg-radius);
+  box-shadow:
+    inset 2px 2px 1px 0 var(--lg-rim-light),
+    inset -1px -1px 1px 0 var(--lg-rim-dark),
+    inset 0 0 12px rgba(255, 255, 255, 0.08),
+    var(--lg-shadow);
+}
+
+/* LỚP 3 — nội dung thật: chỉ tách lớp, không đổi màu chữ */
+
+/* Hover / focus — chỉ animate transform + opacity */
+.lg-glass:hover,
+.lg-glass:focus-visible {
+  --lg-blur: var(--lg-blur-hover);
+  --lg-rim-light: var(--lg-rim-hover);
+  transform: scale(1.02);
+}
+
+/* Nhấn — nảy lò xo nhẹ */
+.lg-glass:active { transform: scale(0.97); }
+
+/* Mục đang chọn */
+.lg-glass.lg-selected {
+  --lg-tint: var(--lg-tint-selected);
+}
+html body :not(#__flat) .lg-glass.lg-selected::after {
+  box-shadow:
+    inset 2px 2px 1px 0 var(--lg-rim-light),
+    inset -1px -1px 1px 0 var(--lg-rim-dark),
+    inset 0 0 12px rgba(255, 255, 255, 0.08),
+    var(--lg-shadow),
+    var(--lg-glow-selected);
+}
+
+/* Thanh sticky co lại khi cuộn (chỉ đổi tint + bóng, không đổi padding
+   để giữ nguyên layout theo luật 6) */
+.lg-glass.lg-scrolled { --lg-tint: rgba(255, 255, 255, 0.10); }
+html body :not(#__flat) .lg-glass.lg-scrolled::after {
+  box-shadow:
+    inset 2px 2px 1px 0 var(--lg-rim-light),
+    inset -1px -1px 1px 0 var(--lg-rim-dark),
+    inset 0 0 12px rgba(255, 255, 255, 0.08),
+    0 4px 18px rgba(0, 0, 0, 0.16);
+}
+
+/* Dạng thanh viên thuốc cho menu/tab ngang */
+.lg-pill { --lg-radius: 999px; }
+
+/* FALLBACK — Safari/Firefox không hỗ trợ backdrop-filter: url().
+   !important ở đây là BẮT BUỘC để thắng rule
+   `backdrop-filter:none!important` của bit-theme.css dòng 63. */
+@supports not (backdrop-filter: url(#lg-distortion)) {
+  html body .lg-glass:not(#__flat)::before {
+    backdrop-filter: blur(12px) saturate(1.6);
+    -webkit-backdrop-filter: blur(12px) saturate(1.6);
+  }
+}
+html.lg-no-filter body .lg-glass:not(#__flat)::before {
+  backdrop-filter: blur(12px) saturate(1.6);
+  -webkit-backdrop-filter: blur(12px) saturate(1.6);
+}
+
+/* MOBILE < 768px — giảm khúc xạ, bỏ tán sắc, chỉ 1 lượt displacement */
+@media (max-width: 767px) {
+  :root { --lg-displace-scale: 30; --lg-blur: 3px; --lg-blur-hover: 4px; }
+  html body .lg-glass:not(#__flat)::before {
+    backdrop-filter: url(#lg-distortion-lite) blur(var(--lg-blur))
+                     saturate(var(--lg-saturate)) brightness(var(--lg-brightness));
+    -webkit-backdrop-filter: blur(calc(var(--lg-blur) * 3)) saturate(var(--lg-saturate));
+  }
+}
+
+/* Giảm trong suốt — tắt kính, nền đặc để vẫn đọc được chữ */
+@media (prefers-reduced-transparency: reduce) {
+  html body .lg-glass:not(#__flat)::before {
+    background: rgba(30, 20, 12, 0.92);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  html body .lg-glass:not(#__flat)::after { box-shadow: var(--lg-shadow); }
+}
+
+/* Giảm chuyển động — tắt scale/nảy */
+@media (prefers-reduced-motion: reduce) {
+  .lg-glass,
+  .lg-glass:hover,
+  .lg-glass:focus-visible,
+  .lg-glass:active { transform: none !important; transition: none !important; }
+}

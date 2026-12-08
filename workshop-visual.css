@@ -1,0 +1,310 @@
+/* ============================================================
+   workshop-visual.css — XƯỞNG CHẾ TẠO (chỉ đồ án đầu + khung chung)
+   Phần 1: sơ đồ co vừa khung.  Phần 2: tiêu đề rõ ràng.
+   Mọi tên mới dùng tiền tố rd-/--rd-. Không đụng chữ, id, class,
+   menu, link, logic mô phỏng, intro robot, class lg-, scroll-spy.
+   Đuôi :not(...) lặp cấu trúc rule của bit-theme.css để thắng !important.
+   ============================================================ */
+:root {
+  /* RD — bảng màu sơ đồ kiểu bản vẽ kỹ thuật (nền sáng) */
+  --rd-scene-bg-1: #F6F9FE;
+  --rd-scene-bg-2: #DFEAF8;
+  --rd-grid-minor: rgba(40,90,150,.10);
+  --rd-grid-major: rgba(40,90,150,.20);
+  --rd-zone-stroke: #4F78B0;
+  --rd-zone-title: #1B365D;
+  --rd-ink: #12233B;
+  --rd-ink-soft: #3A506E;
+  --rd-shadow: drop-shadow(0 6px 10px rgba(15,35,70,.28));
+
+  --rd-ws-sidebar: 288px;
+  --rd-ws-kicker: #5C2E06;      /* 10.63:1 trên kem */
+  --rd-ws-card: #6B2F00;        /* 9.67:1 trên kem */
+  --rd-ws-heading: #1A1A1A;     /* 15.27:1 trên kem */
+  --rd-ws-tab: #1A1A1A;
+  --rd-ws-tab-bg: #EFE8DC;
+  --rd-ws-tab-on-bg: #8A4A12;
+  --rd-ws-tab-on-fg: #FFFFFF;
+}
+
+/* Chế độ tối RIÊNG (không đổi chế độ sáng ở trên). */
+html[data-theme="dark"] #labOverlay .sim-stage {
+  --rd-scene-bg-1: #0E1B2E;
+  --rd-scene-bg-2: #071221;
+  --rd-grid-minor: rgba(150,190,240,.10);
+  --rd-grid-major: rgba(150,190,240,.20);
+  --rd-zone-stroke: #7FB0E0;
+  --rd-zone-title: #123A66;
+  --rd-ink: #EAF2FF;
+  --rd-ink-soft: #B9C9DE;
+}
+
+/* ---------- PHẦN 1 — SƠ ĐỒ VỪA KHUNG ---------- */
+/* e. Bố cục 2 cột: minmax(0,1fr) là bắt buộc */
+html body #labOverlay .lab-app-body:not(#__flat) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+@media (max-width: 700px) {
+  html body #labOverlay .lab-app-body:not(#__flat) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* c. Khung chứa: width 100%, aspect-ratio theo canvas 1200x720 = 5/3 */
+html body #labOverlay .sim-stage:not(#__flat):not([data-no-orbit]) {
+  width: 100% !important;
+  aspect-ratio: 5 / 3 !important;
+  max-height: calc(100vh - 140px) !important;
+  overflow: visible !important;   /* chỉ chuyển hidden sau khi rd-fitted */
+}
+/* overflow:hidden CHỈ SAU KHI sơ đồ đã co vừa (class do workshop-visual.js thêm) */
+html body #labOverlay .sim-stage.rd-fitted:not(#__flat):not([data-no-orbit]) {
+  overflow: hidden !important;
+}
+
+/* b. Canvas/SVG co theo bề rộng khung, giữ nguyên tỉ lệ (chữ không méo) */
+html body #labOverlay .sim-stage canvas:not(#__flat):not(.sim-cv),
+html body #labOverlay .sim-stage svg:not(#__flat) {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  transform: none !important;     /* bỏ scale cố định nếu có */
+}
+
+/* d. Dưới 700px: SVG giữ min-width để không thu nhỏ chữ, cuộn trong khung */
+@media (max-width: 700px) {
+  html body #labOverlay .sim-stage svg:not(#__flat),
+  html body #labOverlay .sim-stage canvas:not(#__flat):not(.sim-cv) {
+    min-width: 640px !important;   /* giữ chữ >= 12px sau khi co, không thu nhỏ */
+  }
+  html body #labOverlay .sim-stage:not(#__flat):not([data-no-orbit]),
+  html body #labOverlay .sim-stage.rd-fitted:not(#__flat):not([data-no-orbit]) {
+    overflow-x: auto !important;
+  }
+}
+
+/* ---------- PHẦN 2 — TIÊU ĐỀ ---------- */
+/* Nhãn nhỏ viết hoa: 13px / 800 / .08em / #5C2E06 */
+html body #labOverlay .li-kicker:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *),
+html body #labOverlay .li-model-cap:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *),
+html body #labOverlay .lb-eyebrow:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: var(--rd-ws-kicker);
+}
+
+/* Tiêu đề thẻ: 17px / 800 / #6B2F00 */
+html body #labOverlay .li-start.li-warn > b:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--rd-ws-card);
+}
+
+/* h2: 26px / 700 ; h3: 20px / 700, cùng #2B1D12 */
+html body #labOverlay .lb-advhero h2:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--rd-ws-heading);
+}
+html body #labOverlay h3:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--rd-ws-heading);
+}
+
+/* Nút thanh trên: 15px / 600 / #2B1D12 ; đang chọn = nền #8A4A12, chữ trắng */
+html body #labOverlay .ltab-btn:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--rd-ws-tab);
+  background: var(--rd-ws-tab-bg);
+}
+html body #labOverlay .ltab-btn.active:not(#__flat):not(.lb-code *):not(.term *):not(.codeblock *):not(.adv-chapter pre code *):not(#bitIntro *) {
+  background: var(--rd-ws-tab-on-bg);
+  color: var(--rd-ws-tab-on-fg);
+  font-weight: 700;
+}
+
+/* ---------- RD ESP32 — bo mạch SVG chi tiết ---------- */
+.rd-esp-figure {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  margin: 12px auto 0;
+}
+.rd-esp-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.rd-esp-part {
+  cursor: help;
+  outline: none;
+}
+.rd-esp-part:focus-visible,
+.rd-esp-part:hover {
+  filter: brightness(1.15) drop-shadow(0 0 4px rgba(0,184,212,.9));
+}
+.rd-esp-tip {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  max-width: 92%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #1B365D;
+  color: #FFFFFF;
+  font: 600 14px/1.35 "Segoe UI", system-ui, sans-serif;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+  z-index: 3;
+}
+.rd-esp-tip.is-on { opacity: 1; }
+.rd-esp-glow { animation: rdEspBlink 1s steps(2, start) infinite; }
+@keyframes rdEspBlink { 0%,49% { opacity: .5; } 50%,100% { opacity: .08; } }
+@media (prefers-reduced-motion: reduce) {
+  .rd-esp-glow { animation: none !important; opacity: .5; }
+  .rd-esp-tip { transition: none !important; }
+}
+.rd-wire-flow { animation: rd-flow 1.2s linear infinite; }
+@keyframes rd-flow { to { stroke-dashoffset: -44; } }
+@media (prefers-reduced-motion: reduce) {
+  .rd-wire-flow { animation: none !important; opacity: 0; }
+}
+
+/* ---------- RD CHIP MODEL — vi mạch trong thẻ MÔ HÌNH CON CHIP ---------- */
+#labOverlay .li-model svg[role="img"] {
+  cursor: pointer;
+  outline: none;
+}
+.rd-chip-flow-line {
+  stroke-dasharray: 5 26;
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.rd-chip-ring {
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+#labOverlay .li-model svg.is-active .rd-chip-body {
+  filter: drop-shadow(0 0 14px rgba(0,229,255,.6));
+}
+#labOverlay .li-model svg.is-active .rd-chip-ring {
+  opacity: 1;
+  filter: drop-shadow(0 0 14px rgba(0,229,255,.6));
+}
+#labOverlay .li-model svg.is-active .rd-chip-flow-line {
+  opacity: 1;
+  animation: rd-chip-run 1.6s linear infinite !important;   /* thắng rule animation:none!important của bit-theme.css */
+}
+@keyframes rd-chip-run { to { stroke-dashoffset: -62; } }
+@media (prefers-reduced-motion: reduce) {
+  .rd-chip-flow-line { animation: none !important; }
+  #labOverlay .li-model svg.is-active .rd-chip-flow-line { animation: none !important; opacity: 0; }
+}
+
+/* ---------- RD BOARD — áp 100% phong cách chip cho sơ đồ giải phẫu board ---------- */
+.svgwrap svg[aria-label*="giải phẫu board"] {
+  cursor: pointer;
+  outline: none;
+}
+.svgwrap svg[aria-label*="giải phẫu board"].is-active .rd-board-body {
+  filter: drop-shadow(0 0 14px rgba(0,229,255,.6));
+}
+.svgwrap svg[aria-label*="giải phẫu board"].is-active .rd-board-ring {
+  opacity: 1;
+  filter: drop-shadow(0 0 14px rgba(0,229,255,.6));
+}
+.svgwrap svg[aria-label*="giải phẫu board"].is-active .rd-chip-flow-line {
+  opacity: 1;
+  animation: rd-chip-run 1.6s linear infinite !important;
+}
+.rd-board-ring { opacity: 0; transition: opacity .2s ease; }
+/* Chữ khắc laser trên thân board: giữ đúng cỡ/màu như chip (thắng rule chung) */
+.svgwrap svg[aria-label*="giải phẫu board"] text.rd-board-title {
+  font: 800 28px ui-monospace, Consolas, monospace;
+  fill: #FFFFFF; opacity: .9; letter-spacing: .12em;
+}
+.svgwrap svg[aria-label*="giải phẫu board"] text.rd-board-sub {
+  font: 600 13px ui-monospace, Consolas, monospace;
+  fill: #FFFFFF; opacity: .65;
+}
+.svgwrap svg[aria-label*="giải phẫu board"] text.rd-board-mod {
+  font: 700 11px ui-monospace, Consolas, monospace;
+  fill: #E8EEF5; stroke: none;
+}
+/* Nhãn ngoài: đậm, màu xanh đậm, có đường chỉ dẫn */
+.svgwrap svg[aria-label*="giải phẫu board"] .rd-board-label {
+  font: 700 13px ui-monospace, Consolas, monospace;
+  fill: #1B365D; stroke: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .svgwrap svg[aria-label*="giải phẫu board"].is-active .rd-chip-flow-line { animation: none !important; opacity: 0; }
+}
+
+/* ---------- RD PINOUT — không viền sáng; khi rê chuột electron xanh chạy tới chân GPIO ---------- */
+.rd-pin{width:100%}
+.rd-pin-stage{position:relative;width:100%;border-radius:12px;overflow:hidden;cursor:pointer;outline:none;background:#ffffff}
+.rd-pin-stage img{display:block;width:100%;height:auto}
+.rd-pin-stage:focus-visible{outline:3px solid #8A4A12;outline-offset:3px}
+/* Lớp SVG chồng lên ảnh: các electron chạy từ chip ra từng chân GPIO (y hệt chip thực hành) */
+.rd-pin-flow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity .28s ease}
+.rd-pin-stage:hover .rd-pin-flow,.rd-pin-stage:focus-visible .rd-pin-flow{opacity:1}
+.rd-pin-chip{fill:none;stroke:#00A9C9;stroke-width:2;stroke-dasharray:6 8;opacity:.55;
+  filter:drop-shadow(0 0 6px rgba(0,229,255,.35))}
+.rd-pin-traces path{fill:none;stroke:#00A9C9;stroke-width:1.6;opacity:.42}
+.rd-pin-flowlines path{fill:none;stroke:#00E5FF;stroke-width:2.4;stroke-linecap:round;
+  stroke-dasharray:5 26;opacity:0;transition:opacity .2s ease}
+html body .rd-pin-stage:not(#__flat):hover .rd-pin-flowlines path,
+html body .rd-pin-stage:not(#__flat):focus-visible .rd-pin-flowlines path{
+  opacity:1;animation:rd-chip-run 1.6s linear infinite !important}
+.rd-pin-ends circle{fill:#00E5FF;opacity:0;transition:opacity .2s ease;filter:drop-shadow(0 0 4px rgba(0,229,255,.7))}
+.rd-pin-stage:hover .rd-pin-ends circle,.rd-pin-stage:focus-visible .rd-pin-ends circle{opacity:.95}
+@keyframes rd-pin-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+html body .rd-pin-stage:not(#__flat):hover .rd-pin-chip,
+html body .rd-pin-stage:not(#__flat):focus-visible .rd-pin-chip{animation:rd-pin-pulse 1.8s ease-in-out infinite !important}
+
+.rd-pin-legend{margin:18px 0 12px;padding:16px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid var(--line,rgba(70,50,30,.16))}
+.rd-pin-legend h4{margin:0 0 6px;font-size:16px;color:#1B365D}
+.rd-legend-note{margin:0 0 12px;font-size:13px;color:#4a3b2e}
+.rd-legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.rd-legend li{display:flex;align-items:flex-start;gap:9px;
+  font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:13px;font-weight:500;line-height:1.55}
+.rd-legend li i{flex:0 0 14px;width:14px;height:14px;border-radius:4px;background:var(--c);
+  margin-top:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+/* Nhãn và chữ giải thích: CÙNG font / cỡ / độ đậm, chỉ khác màu.
+   Thêm html body :not(#__flat) để thắng rule !important của bit-theme.css. */
+html body :not(#__flat) .rd-legend.rd-legend.rd-legend.rd-legend.rd-legend li b{
+  flex:0 0 92px;white-space:nowrap;
+  font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:13px;font-weight:500;line-height:1.55;
+  color:var(--t,#1B365D);
+}
+html body :not(#__flat) .rd-legend.rd-legend.rd-legend.rd-legend.rd-legend li span{
+  flex:1 1 auto;text-align:left;
+  font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+  font-size:13px;font-weight:500;line-height:1.55;
+  color:#241C14;
+}
+.rd-pin-legend{background:rgba(255,255,255,.9)}
+.rd-legend-note{color:#241C14}
+.rd-legend-star{margin:12px 0 0;font-size:12.5px;color:#8a2b12}
+.rd-pin-warning{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:rgba(217,123,46,.10);border:1px solid rgba(217,123,46,.45)}
+.rd-pin-warning>b{color:#a4520d;font-size:14px}
+.rd-pin-warning p{margin:6px 0 0;font-size:13px;line-height:1.65;color:#4a3b2e}
+@media(max-width:820px){.rd-legend{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  html body .rd-pin-stage:not(#__flat):hover .rd-pin-flowlines path,
+  html body .rd-pin-stage:not(#__flat):focus-visible .rd-pin-flowlines path{animation:none!important;opacity:.85}
+  .rd-pin-stage:hover .rd-pin-chip,.rd-pin-stage:focus-visible .rd-pin-chip{animation:none!important}
+}
