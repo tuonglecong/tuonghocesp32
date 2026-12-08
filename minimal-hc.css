@@ -723,6 +723,25 @@ html body:not(#__flat) pre code {
   padding: 0 !important;
 }
 
+html body:not(#__flat) #labOverlay .lb-code pre .code-line,
+html body:not(#__flat) #labOverlay .lb-code pre .line-code,
+html body:not(#__flat) pre code .code-line,
+html body:not(#__flat) pre code .line-code {
+  color: #d4d4d4 !important;
+}
+
+html body:not(#__flat) #labOverlay .lb-code pre .line-number,
+html body:not(#__flat) pre code .line-number {
+  display: inline-block !important;
+  min-width: 2.6em;
+  padding-right: 12px;
+  margin-right: 12px;
+  text-align: right;
+  color: #6e7681 !important;
+  border-right: 1px solid #333;
+  user-select: none;
+}
+
 html body:not(#__flat) pre code .tk-pre,
 html body:not(#__flat) pre code .tk-p,
 html body:not(#__flat) pre code .tk-ctrl,

@@ -3627,7 +3627,7 @@ body::after{
 
 </style>
 <link rel="stylesheet" href="theme-unified.css?v=3">
-<link rel="stylesheet" href="minimal-hc.css?v=23">
+<link rel="stylesheet" href="minimal-hc.css?v=24">
 
 <style id="liquid-glass-refine">
 /* ============================================================================
@@ -13404,7 +13404,7 @@ void loop() {
     var keywords = /^(?:if|else|for|while|do|switch|case|break|continue|return|const|static|volatile|constexpr|struct|enum|class|public|private|true|false|nullptr|sizeof|auto|namespace|using|typedef|try|catch|throw|new|delete)$/;
     var controls = /^(?:if|else|for|while|do|switch|case|break|continue|return|default|goto|sizeof|try|catch|throw|new|delete)$/;
     var types = /^(?:void|bool|char|short|int|long|float|double|signed|unsigned|uint8_t|uint16_t|uint32_t|uint64_t|int8_t|int16_t|int32_t|int64_t|size_t|String|String\s*)$/;
-    var tokenPattern = /\/\/.*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?(?:[uUlLfF]*)\b|\b[A-Z][A-Z0-9_]{2,}\b|\b[A-Za-z_]\w*(?=\s*\()/g;
+    var tokenPattern = /\/\/.*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?(?:[uUlLfF]*)\b|\b[A-Z][A-Z0-9_]{2,}\b|\b[A-Za-z_]\w*\b/g;
     function lineHtml(line) {
       var directive = line.match(/^(\s*#\s*[A-Za-z_]\w*)/);
       var prefix = directive ? '<span class="tk-pre">' + esc(directive[1]) + '</span>' : '';
@@ -13429,8 +13429,10 @@ void loop() {
           out += '<span class="tk-type">' + esc(val) + '</span>';
         } else if (/^[A-Z][A-Z0-9_]{2,}$/.test(val)) {
           out += '<span class="tk-macro">' + esc(val) + '</span>';
-        } else {
+        } else if (/^\s*\(/.test(remainder.slice(last))) {
           out += '<span class="tk-fn">' + esc(val) + '</span>';
+        } else {
+          out += esc(val);
         }
       }
       if (last < remainder.length) out += esc(remainder.slice(last));
